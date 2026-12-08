@@ -1,0 +1,5 @@
+[
+  { "file": "llm-wiki.md", "title": "LLM Wiki 的资料整理工作流", "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f", "tags": ["LLM Wiki", "来源追溯"], "original": "karpathy.md" },
+  { "file": "rag.md", "title": "RAG 如何为生成提供证据", "url": "https://arxiv.org/abs/2005.11401v4", "tags": ["RAG", "来源追溯"], "original": "rag.pdf" },
+  { "file": "citations.md", "title": "如何评估模型生成的引用", "url": "https://aclanthology.org/2023.emnlp-main.398/", "tags": ["RAG", "质量评估"], "original": "citations.pdf" }
+]

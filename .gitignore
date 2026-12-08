@@ -1,0 +1,10 @@
+.env
+data/
+node_modules/
+.work/
+__pycache__/
+starter/originals/*.download
+starter/originals/karpathy.md
+starter/originals/rag.pdf
+starter/text/rag.txt
+showcase/llm-wiki.tar.gz

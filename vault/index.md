@@ -1,0 +1,896 @@
+# 溯知 Wiki · 从检索到可追溯知识
+
+426 份资料，451 个知识页。
+
+## 综合页
+
+- [向量检索如何进入 RAG 管线](wiki/517eb7e8-1bdb-4a1e-8407-efae5175aff3.md) · 5 份来源
+- [本地模型服务：接口、上下文和结果验证](wiki/0afc55c5-7a04-4980-91de-2bbd2ab3f89d.md) · 4 份来源
+- [如何把检索质量与回答质量分开评估](wiki/84f927d7-9dc4-4a57-baca-963255663487.md) · 2 份来源
+- [GraphRAG 查询方式：Local、Global 和 DRIFT](wiki/5d936fee-6a7b-4a78-b527-d612cde71958.md) · 4 份来源
+- [从资料库到可追溯 Wiki：一条完整工作流](wiki/f69bbbe4-5e35-4fb1-9454-e6d7dc2a92f7.md) · 3 份来源
+
+## 主题页
+
+- [多模态](wiki/5f5da30b-f7ee-4c87-8aa6-982533d168c7.md) · 32 份来源
+- [Hugging Face Transformers](wiki/bd69943b-8d14-4fc3-be68-8323e4d020c5.md) · 224 份来源
+- [文档导入](wiki/663b9ff5-ed9e-4732-8cb6-fefd43b88ca9.md) · 96 份来源
+- [索引管线](wiki/37aa29df-d39b-4e37-a704-ba981cd37825.md) · 157 份来源
+- [文本生成](wiki/6c09ad88-a834-4ed5-bff1-08c3d1093c18.md) · 93 份来源
+- [成本与性能](wiki/2346aaeb-0444-4e47-8a05-818c2dd7e30d.md) · 102 份来源
+- [模型训练](wiki/a13ba24d-fc33-4ca1-acc4-d3c53ce34785.md) · 61 份来源
+- [质量评估](wiki/fc499214-ede5-4e66-93f1-c812554c1240.md) · 40 份来源
+- [模型服务](wiki/5e7a6f6c-5667-4f28-a888-cccd796b1152.md) · 171 份来源
+- [检索策略](wiki/f12bfdc8-5bc5-4e14-83c2-30ae3c50048f.md) · 67 份来源
+- [嵌入与向量检索](wiki/2c1e7986-eca1-4b5c-a104-905c1d3600c4.md) · 26 份来源
+- [结构化输出](wiki/d1aa1f53-512e-4c21-ab32-97794cab7706.md) · 34 份来源
+- [智能体](wiki/1438d4ed-0f1e-44f4-bed0-686a0f1f2c81.md) · 24 份来源
+- [知识图谱](wiki/67c7077e-c5ac-4eb4-aa7e-9c7909056738.md) · 37 份来源
+- [RAG](wiki/c90f4c49-a48d-480a-8edb-a7f6319b1300.md) · 39 份来源
+- [Ollama](wiki/f59d9dc2-5aaa-4797-ad1e-4757b248771a.md) · 49 份来源
+- [LlamaIndex](wiki/b9ed0daf-93e9-4c56-a7a6-578967c90d04.md) · 128 份来源
+- [GraphRAG](wiki/b32931ee-206f-4fca-99da-5f32c5007b5c.md) · 22 份来源
+- [来源追溯](wiki/04da17f0-7cd9-4441-ae40-c67c1f941ef1.md) · 4 份来源
+- [LLM Wiki](wiki/ecaaa481-6b20-4974-afb4-7965a6a34164.md) · 1 份来源
+
+## 来源页
+
+- [Hugging Face Transformers · Dynamic weight loading](wiki/79c236c8-c57d-49ed-8b9f-7a0f87fa99c4.md) · 1 份来源
+- [Hugging Face Transformers · Video Processor · video\_processors](wiki/367524b6-277a-423f-b467-b8df0b764b8d.md) · 1 份来源
+- [Hugging Face Transformers · Troubleshoot](wiki/c878276c-53de-4322-861d-5404b4d45604.md) · 1 份来源
+- [Hugging Face Transformers · Fine-tuning](wiki/5a4252a4-ff29-4cb2-8189-5068995b1bbb.md) · 1 份来源
+- [Hugging Face Transformers · Trainer features](wiki/eaa6843c-abc1-4d0c-a268-d5e6bab5505c.md) · 1 份来源
+- [Hugging Face Transformers · Subclassing Trainer methods](wiki/9a9bd20f-477b-43b3-8cd1-11d517bb745b.md) · 1 份来源
+- [Hugging Face Transformers · Callbacks · trainer\_callbacks](wiki/681d2533-ca80-4da6-86d1-f47e87ddcea4.md) · 1 份来源
+- [Hugging Face Transformers · Trainer · trainer](wiki/6f234b5b-0a93-4201-a821-63062069ec68.md) · 1 份来源
+- [Hugging Face Transformers · torch.compile for training](wiki/2872b269-2484-4fa0-adea-367e709ebb51.md) · 1 份来源
+- [Hugging Face Transformers · Tokenization algorithms](wiki/841b3b84-56c9-467d-abf4-8949602413bc.md) · 1 份来源
+- [Hugging Face Transformers · Writing model tests](wiki/4684c41d-42ea-409a-a52a-12d042ea0a78.md) · 1 份来源
+- [Hugging Face Transformers · Tensor parallelism for training](wiki/051daa72-8ffd-4f07-a426-8ea43f53391b.md) · 1 份来源
+- [Hugging Face Transformers · Zero-shot object detection](wiki/d2ce6c64-c991-4c10-a5cd-79310b2071e7.md) · 1 份来源
+- [Hugging Face Transformers · Zero-shot image classification](wiki/e98695b2-0461-4bd0-84b4-a3077d43b038.md) · 1 份来源
+- [Hugging Face Transformers · Visual question answering](wiki/3922d760-44df-4b4f-afc3-1775c61cf7ed.md) · 1 份来源
+- [Hugging Face Transformers · Visual document retrieval](wiki/aa073ab7-1ee2-4f84-afa3-2daf854d980c.md) · 1 份来源
+- [Hugging Face Transformers · Video-text-to-text](wiki/c0bf4699-24c4-4638-9c0b-cd9ac0afd9bc.md) · 1 份来源
+- [Hugging Face Transformers · Video classification](wiki/ac79d574-82e3-4b98-8d66-27aad92a65b9.md) · 1 份来源
+- [Hugging Face Transformers · Translation](wiki/07e896a7-4333-4218-9b07-e23d3251be25.md) · 1 份来源
+- [Hugging Face Transformers · Training Vision Models using Backbone API](wiki/eaf4da80-5792-465c-b3d5-fbd53be722e2.md) · 1 份来源
+- [Hugging Face Transformers · Token classification](wiki/d7503266-6f2e-4607-a2d2-d3bcf5309152.md) · 1 份来源
+- [Hugging Face Transformers · Text to speech](wiki/a64e1205-d692-432e-91fa-8cc56585d89f.md) · 1 份来源
+- [Hugging Face Transformers · Summarization](wiki/e134c1ba-cf2a-4826-842f-ff0a874e4409.md) · 1 份来源
+- [Hugging Face Transformers · Text classification](wiki/e962aefa-ff4e-4c71-a911-f408f0305eaf.md) · 1 份来源
+- [Hugging Face Transformers · Image Segmentation](wiki/52dc463c-639c-4e81-99e2-1165d490018c.md) · 1 份来源
+- [Hugging Face Transformers · Prompt engineering](wiki/d5901cff-8289-4f79-b16d-fdf9a7d19bd5.md) · 1 份来源
+- [Hugging Face Transformers · Object detection](wiki/d057f585-9e7e-4586-85e9-a0cf174e7550.md) · 1 份来源
+- [Hugging Face Transformers · Multiple choice](wiki/bb7fe690-af9c-4433-a092-9edef9147cb6.md) · 1 份来源
+- [Hugging Face Transformers · Monocular depth estimation](wiki/fd9b1ea0-3991-4ca7-96b0-e5bcd30743f8.md) · 1 份来源
+- [Hugging Face Transformers · Masked language modeling](wiki/8eec1d4c-8959-4cf8-8d2a-f5e431961fd0.md) · 1 份来源
+- [Hugging Face Transformers · Mask generation](wiki/bc0fb2ea-a404-49cf-812f-17de57e8dafa.md) · 1 份来源
+- [Hugging Face Transformers · Causal language modeling](wiki/55c5266b-10fc-4ad6-b068-555d7263151d.md) · 1 份来源
+- [Hugging Face Transformers · Knowledge distillation for computer vision](wiki/bf1f38a0-5fd4-419d-9fb0-41541468904f.md) · 1 份来源
+- [Hugging Face Transformers · Keypoint matching](wiki/90a7aced-e3ba-4f22-adf0-08fd9589f747.md) · 1 份来源
+- [Hugging Face Transformers · Keypoint Detection](wiki/8e2387f9-c4d0-4565-8a93-cf3a2c433ec6.md) · 1 份来源
+- [Hugging Face Transformers · Instance segmentation](wiki/e554338d-8825-44fe-b727-8240d654ea19.md) · 1 份来源
+- [Hugging Face Transformers · Image-text-to-text](wiki/640a6f82-72e2-461a-a9a1-824848e8532f.md) · 1 份来源
+- [Hugging Face Transformers · Image feature extraction](wiki/f6666b22-4137-40db-a227-5237749c1d89.md) · 1 份来源
+- [Hugging Face Transformers · Image classification](wiki/9a31895a-77cd-4c93-931c-56cab1d355a7.md) · 1 份来源
+- [Hugging Face Transformers · Image captioning](wiki/59282746-c01b-471e-af46-65bd8eb05897.md) · 1 份来源
+- [Hugging Face Transformers · Document question answering](wiki/331ccfd4-e0d8-4363-b7c9-c99b5d5203e0.md) · 1 份来源
+- [Hugging Face Transformers · Audio-text-to-text](wiki/b7d285d6-60d6-4db8-81b5-dadd1c749616.md) · 1 份来源
+- [Hugging Face Transformers · Audio classification](wiki/40e26f56-abbc-4783-b3c8-27280dc5ad33.md) · 1 份来源
+- [Hugging Face Transformers · Automatic speech recognition](wiki/d3fe2e01-4217-4faf-8a50-536e5b62eb15.md) · 1 份来源
+- [Hugging Face Transformers · Multimodal Generation](wiki/6f75d7c5-406a-45f3-9a1d-a1d0b905a5fe.md) · 1 份来源
+- [Hugging Face Transformers · tiny-agents](wiki/f6d1e0f7-6714-44ca-848e-751f474fb961.md) · 1 份来源
+- [Hugging Face Transformers · Server optimizations](wiki/cd1c3d70-a6fd-4c73-bb9a-000519f2e3f0.md) · 1 份来源
+- [Hugging Face Transformers · Serve CLI](wiki/c41ce6a8-3aa0-4511-8811-e16b06a062e0.md) · 1 份来源
+- [Hugging Face Transformers · Open WebUI](wiki/d8b194ad-ded5-4124-976f-1361743a8196.md) · 1 份来源
+- [Hugging Face Transformers · Cursor](wiki/7e0a42b2-0ab5-4cf9-b617-a5aac0e3b8ff.md) · 1 份来源
+- [Hugging Face Transformers · Exporting to production](wiki/f9c3853c-ec98-4b92-be27-b9f57f7c3492.md) · 1 份来源
+- [Hugging Face Transformers · Quicktour](wiki/e7709c2e-5cd0-413d-bf3a-48d0623efeb3.md) · 1 份来源
+- [Hugging Face Transformers · VPTQ](wiki/71e7a34f-c0cf-49c4-bd2b-a0519912a6ef.md) · 1 份来源
+- [Hugging Face Transformers · torchao](wiki/b81936e3-f1a7-47b0-b235-4ef1f4fe026f.md) · 1 份来源
+- [Hugging Face Transformers · Keep modules in full precision](wiki/2e67307e-e5a5-409b-956a-b68eab12bb02.md) · 1 份来源
+- [Hugging Face Transformers · SINQ](wiki/010eaf72-36b1-404b-b506-fb2c0d56b1e5.md) · 1 份来源
+- [Hugging Face Transformers · Choose a method](wiki/c7c3b0e9-1102-4a09-980f-093b8bb856d7.md) · 1 份来源
+- [Hugging Face Transformers · Save and share a model](wiki/16344c0d-e72b-4697-a643-b6467e71bdd9.md) · 1 份来源
+- [Hugging Face Transformers · Quark](wiki/11cf27a7-1393-41a9-b263-9097acd7b11c.md) · 1 份来源
+- [Hugging Face Transformers · Quanto](wiki/0b333159-14aa-46ee-b3c0-165e1365e2c2.md) · 1 份来源
+- [Hugging Face Transformers · Quantization · Overview](wiki/3e88767a-4c79-4832-9b1d-1d4326785929.md) · 1 份来源
+- [Hugging Face Transformers · NVFP4](wiki/1690fcec-4763-4e99-bc79-91b20773de07.md) · 1 份来源
+- [Hugging Face Transformers · MXFP4](wiki/27d22ab0-c9e5-4b82-99e1-f862c6aefd56.md) · 1 份来源
+- [Hugging Face Transformers · Metal](wiki/e32a0007-8f87-411c-b49e-04cd35cc124c.md) · 1 份来源
+- [Hugging Face Transformers · HQQ](wiki/0ea8b10c-e352-4f3c-82a3-4cb152179510.md) · 1 份来源
+- [Hugging Face Transformers · HIGGS](wiki/1319c60d-5401-47a4-b564-a1f1684a9fbb.md) · 1 份来源
+- [Hugging Face Transformers · GPTQ](wiki/0c8e3c14-c614-4da7-976f-a7d98351f969.md) · 1 份来源
+- [Hugging Face Transformers · GGUF](wiki/600cc147-3bbc-40c0-9873-d84019d0d905.md) · 1 份来源
+- [Hugging Face Transformers · FP-Quant](wiki/4f9db809-afd3-4974-93c9-162daea4dd7b.md) · 1 份来源
+- [Hugging Face Transformers · Four Over Six](wiki/3e1a3ee3-191b-409e-b99d-68da567f4119.md) · 1 份来源
+- [Hugging Face Transformers · Fine-tune a model](wiki/bf19404c-7ca9-49c2-83fe-7d3a38fd19af.md) · 1 份来源
+- [Hugging Face Transformers · Fine-grained FP8](wiki/7557c874-102d-4c6c-849c-57e04009a0df.md) · 1 份来源
+- [Hugging Face Transformers · FBGEMM](wiki/168f2fb7-0d21-4ebe-ab91-32c9f7d01c0c.md) · 1 份来源
+- [Hugging Face Transformers · EETQ](wiki/55493074-526c-4ea5-8e7a-a0185888e8c4.md) · 1 份来源
+- [Hugging Face Transformers · Dequantize a model](wiki/6c5da147-56fe-4e6d-9d1a-6ca59f96ddba.md) · 1 份来源
+- [Hugging Face Transformers · Contribute](wiki/da5a8d1e-45a3-4d18-bc2c-45754036624f.md) · 1 份来源
+- [Hugging Face Transformers · Quantization concepts](wiki/cbf0bec6-e706-43d3-bf54-4b61e7cae274.md) · 1 份来源
+- [Hugging Face Transformers · compressed-tensors](wiki/00abf32d-7edf-4ee9-a414-83a247341087.md) · 1 份来源
+- [Hugging Face Transformers · Compile a model](wiki/26bfb407-a16f-42db-8a08-9e8265c2bae5.md) · 1 份来源
+- [Hugging Face Transformers · Bitsandbytes](wiki/931d96d0-1578-4d9f-bd10-3e07d2d8a6db.md) · 1 份来源
+- [Hugging Face Transformers · BitNet](wiki/0470cca1-f2b8-4a04-beec-a044d3cc5057.md) · 1 份来源
+- [Hugging Face Transformers · AWQ](wiki/b4fe5586-9b79-4b00-913a-741119ebe823.md) · 1 份来源
+- [Hugging Face Transformers · AutoRound](wiki/732255fc-b53f-4712-903d-ff4656f858cb.md) · 1 份来源
+- [Hugging Face Transformers · AQLM](wiki/61fd39fb-be05-4d5c-8aaa-9207fd872748.md) · 1 份来源
+- [Hugging Face Transformers · Processors · processors](wiki/3b21323f-6c5c-4c1a-9360-cbe7ebf92835.md) · 1 份来源
+- [Hugging Face Transformers · Pull request checks](wiki/1152ddba-a11e-4292-be20-14bf3b6a5b7c.md) · 1 份来源
+- [Hugging Face Transformers · Web server inference](wiki/b5371a5d-02bb-4eab-8caa-8dc2ecb0775f.md) · 1 份来源
+- [Hugging Face Transformers · Machine learning apps](wiki/db4f0e34-10ab-4a66-985f-dd609c874b5b.md) · 1 份来源
+- [Hugging Face Transformers · Philosophy](wiki/f535d8bb-2bbd-4067-8289-722cc57d41f2.md) · 1 份来源
+- [Hugging Face Transformers · Perplexity of fixed-length models](wiki/4d4c03bb-67ef-4c45-bfa1-60fb76fc42f9.md) · 1 份来源
+- [Hugging Face Transformers · Parallelism methods](wiki/ba918a67-1bfa-4d5f-a12d-b9a84aac3d39.md) · 1 份来源
+- [Hugging Face Transformers · torch.compile for inference](wiki/859508bd-721a-4365-8310-b288fca9cc3a.md) · 1 份来源
+- [Hugging Face Transformers · Tensor parallelism for inference](wiki/46b35179-805c-4b6b-a6ea-37bd060a6589.md) · 1 份来源
+- [Hugging Face Transformers · Parameter-efficient fine-tuning](wiki/9ba4944f-d559-47e5-99fc-c892f1f74c21.md) · 1 份来源
+- [Hugging Face Transformers · Paged attention](wiki/56b34969-9bb8-43c9-8508-eada10aa6f0a.md) · 1 份来源
+- [Hugging Face Transformers · Padding-free training](wiki/7fa0af36-bd21-4389-9226-3671356d9fcc.md) · 1 份来源
+- [Hugging Face Transformers · Optimizers and schedulers](wiki/34ee69f4-2d38-468d-9131-c83d9db6b8a3.md) · 1 份来源
+- [Hugging Face Transformers · Optimization Overview](wiki/0e81548c-2acb-4771-9abe-652800d2dcdc.md) · 1 份来源
+- [Hugging Face Transformers · NVIDIA GPU](wiki/51e9adad-21aa-4970-9ac7-6f49d6f8e388.md) · 1 份来源
+- [Hugging Face Transformers · Multimodal processors](wiki/6b949d1e-f5dc-4246-8b81-af7009d62d7c.md) · 1 份来源
+- [Hugging Face Transformers · Monkey patching (experimental feature)](wiki/ce8f5276-0df3-45b5-a89b-613ff894f98a.md) · 1 份来源
+- [Hugging Face Transformers · Add a model with modular transformers](wiki/fc235044-5f09-410e-a278-5ef958103f2c.md) · 1 份来源
+- [Hugging Face Transformers · Models timeline](wiki/8fa4a02a-1b7e-4ae0-b361-169e41636d75.md) · 1 份来源
+- [Hugging Face Transformers · Loading models](wiki/d6feeceb-be72-4b36-acbf-75150e64d8ac.md) · 1 份来源
+- [Hugging Face Transformers · Model structure rules](wiki/5df54d85-0a6b-49d1-89fd-861c9b1b11ea.md) · 1 份来源
+- [Hugging Face Transformers · Sharing](wiki/800a27fc-a192-44e0-9d98-5660f31143b7.md) · 1 份来源
+- [Hugging Face Transformers · Tracing model intermediate outputs](wiki/2d2e7e17-5417-43d8-acbb-306a9ed761a2.md) · 1 份来源
+- [Hugging Face Transformers · GPU memory usage](wiki/66c43a45-c275-4852-a29d-bff3fc851628.md) · 1 份来源
+- [Hugging Face Transformers · Whisper](wiki/aa07dba2-e5d6-4763-87ab-83fbc15245b9.md) · 1 份来源
+- [Hugging Face Transformers · Vision Transformer (ViT)](wiki/004275ca-0531-4b1b-ae39-cfccf9f0efd7.md) · 1 份来源
+- [Hugging Face Transformers · T5](wiki/f61fc2f8-561e-4630-98e6-2485a54b4acd.md) · 1 份来源
+- [Hugging Face Transformers · RoBERTa](wiki/d21e0cc1-42be-4da5-b5fc-a2302f37aa85.md) · 1 份来源
+- [Hugging Face Transformers · RAG](wiki/396dea47-0eb0-41a8-b272-8240d1e633ac.md) · 1 份来源
+- [Hugging Face Transformers · Qwen2](wiki/df22af48-0604-4c4d-89bd-4d39b3091107.md) · 1 份来源
+- [Hugging Face Transformers · Phi](wiki/8e1c2f35-f4a6-4cd2-970e-56965da5f24f.md) · 1 份来源
+- [Hugging Face Transformers · Mistral](wiki/9aa8861d-ffe6-4562-8ff3-1e16548ec3d3.md) · 1 份来源
+- [Hugging Face Transformers · Longformer](wiki/5e625262-c775-45bb-ba69-462db091419f.md) · 1 份来源
+- [Hugging Face Transformers · Llama](wiki/6e3d23dd-1772-4217-ae77-b7ff106ab8f3.md) · 1 份来源
+- [Hugging Face Transformers · GPT-2](wiki/bacb6ce3-007a-4cd2-9e3f-625a8c6b9ed6.md) · 1 份来源
+- [Hugging Face Transformers · Gemma](wiki/b135db95-d173-4f03-bbf1-5cd5f33b7a33.md) · 1 份来源
+- [Hugging Face Transformers · Falcon](wiki/f2ce76bc-a52b-49b1-ad42-aadbdeff19fe.md) · 1 份来源
+- [Hugging Face Transformers · ELECTRA](wiki/ea0c78f7-2e11-40ab-b6d4-25d27f1b0b17.md) · 1 份来源
+- [Hugging Face Transformers · DistilBERT](wiki/16fe548f-ac8b-4a65-a967-5a3033e05fff.md) · 1 份来源
+- [Hugging Face Transformers · ColPali](wiki/9c359755-4f95-4bdc-81ee-c0b0f2bce946.md) · 1 份来源
+- [Hugging Face Transformers · CLIP](wiki/349c5bed-e1c4-4489-b47f-1f711328d44a.md) · 1 份来源
+- [Hugging Face Transformers · BLOOM](wiki/5bd6dfb1-88cb-4409-b09f-1bd3e8cef184.md) · 1 份来源
+- [Hugging Face Transformers · BERT](wiki/d7df4796-2d52-4b5f-86c4-1b49329d2b8a.md) · 1 份来源
+- [Hugging Face Transformers · BART](wiki/6d1e5d01-8278-44b2-8085-1776bdf66ba1.md) · 1 份来源
+- [Hugging Face Transformers · Mixed precision training](wiki/7649dfba-8b85-4869-aa3c-02f258564e02.md) · 1 份来源
+- [Hugging Face Transformers · Video processor](wiki/c10909aa-faaa-4d21-8477-3f41faef4701.md) · 1 份来源
+- [Hugging Face Transformers · Trainer](wiki/6d812b82-fa08-422c-990d-8667304da1b3.md) · 1 份来源
+- [Hugging Face Transformers · Tokenizer](wiki/1ae6c6b4-7bf1-43a7-be9a-e71717e3bcc3.md) · 1 份来源
+- [Hugging Face Transformers · Generation](wiki/fbd60216-ad0f-428f-b24b-3941a67d35dc.md) · 1 份来源
+- [Hugging Face Transformers · Quantization](wiki/db290fe0-df6b-4396-9050-a6d43f7de012.md) · 1 份来源
+- [Hugging Face Transformers · Processors](wiki/d4b8c335-497e-4082-abac-ff71cf6525c2.md) · 1 份来源
+- [Hugging Face Transformers · Pipelines](wiki/f58e3c32-5fe4-4121-84d6-f9369ba69b03.md) · 1 份来源
+- [Hugging Face Transformers · PEFT](wiki/12b5f95c-8861-4d0b-8449-b013cc12cd0a.md) · 1 份来源
+- [Hugging Face Transformers · Model outputs](wiki/51692d1a-69de-4848-85fb-f249443867db.md) · 1 份来源
+- [Hugging Face Transformers · Models](wiki/4c058e9b-60a7-4b05-ace5-53d7683a417a.md) · 1 份来源
+- [Hugging Face Transformers · Logging](wiki/b21d5ac6-eb07-4dc2-896c-a074eba0f643.md) · 1 份来源
+- [Hugging Face Transformers · Image processor](wiki/b1db5c55-9319-4416-8553-9cde6102c67b.md) · 1 份来源
+- [Hugging Face Transformers · ExecuTorch · executorch](wiki/fbaa3ef9-e7db-4feb-b5f6-5ace600f7bbe.md) · 1 份来源
+- [Hugging Face Transformers · DeepSpeed](wiki/8f075e19-0fa3-45e4-853e-78a286f1782e.md) · 1 份来源
+- [Hugging Face Transformers · Data collator](wiki/acd6f618-22d6-4321-9686-31ccae7d7714.md) · 1 份来源
+- [Hugging Face Transformers · Main Classes · Configuration](wiki/ad25bff2-4ad7-4124-a84a-42b894943a9c.md) · 1 份来源
+- [Hugging Face Transformers · Callbacks](wiki/2fcf46a9-a6d4-4686-b9ef-56f2c8f38573.md) · 1 份来源
+- [Hugging Face Transformers · Backbone](wiki/65100456-e1e4-4720-aba3-9bf87efbc142.md) · 1 份来源
+- [Hugging Face Transformers · Optimizing LLMs for Speed and Memory](wiki/7d2a8010-9f36-410d-9427-3fdc80c585f1.md) · 1 份来源
+- [Hugging Face Transformers · Text generation](wiki/2c0e4d6e-2264-4a5b-a85a-3384432fd72e.md) · 1 份来源
+- [Hugging Face Transformers · Kernels for training](wiki/6ff0bc61-4679-4d08-9bf0-b97f1e1527f5.md) · 1 份来源
+- [Hugging Face Transformers · Intel GPU](wiki/5d069a79-5aff-4247-b939-314117516091.md) · 1 份来源
+- [Hugging Face Transformers · Intel Gaudi](wiki/91c4b959-e551-409c-9f6d-9b7068c6db0f.md) · 1 份来源
+- [Hugging Face Transformers · Installation](wiki/b7ee37e3-6637-4a10-825d-a2d028fe95f9.md) · 1 份来源
+- [Hugging Face Transformers · Transformers](wiki/067a6caa-479b-4895-9e54-8dfc16bb84a2.md) · 1 份来源
+- [Hugging Face Transformers · Image processors](wiki/c213153a-7b25-4c87-980c-ae3de7943f1e.md) · 1 份来源
+- [Hugging Face Transformers · Hyperparameter search](wiki/cf82edb0-54bb-43ee-9541-5efa8a471ac0.md) · 1 份来源
+- [Hugging Face Transformers · Customizing model components](wiki/899c0057-b440-432f-8ad3-a64831db9888.md) · 1 份来源
+- [Hugging Face Transformers · Per-layer configurations](wiki/91fecac2-e7bf-42b9-8a70-163cc8b75c6e.md) · 1 份来源
+- [Hugging Face Transformers · Hardware](wiki/a76f7cad-d307-43ba-90f6-88c6e83ca5fb.md) · 1 份来源
+- [Hugging Face Transformers · Gradient checkpointing](wiki/6200c67e-b5bb-4c6c-98f7-459efb2a5892.md) · 1 份来源
+- [Hugging Face Transformers · Gradient accumulation](wiki/37a4b1f9-8998-4135-9fa4-0745f7e8ebbc.md) · 1 份来源
+- [Hugging Face Transformers · Google TPU](wiki/c4cddf78-eb66-4ee6-9dec-37e9280fc20f.md) · 1 份来源
+- [Hugging Face Transformers · Glossary](wiki/8c1b8977-3ab3-44ed-bb5c-b9dd4662d1ca.md) · 1 份来源
+- [Hugging Face Transformers · Generation features](wiki/49042c67-f984-4bb6-b243-3fb4e6441c98.md) · 1 份来源
+- [Hugging Face Transformers · Fusion mapping (experimental feature)](wiki/559d51f8-110b-467f-9bab-055e9d4626f3.md) · 1 份来源
+- [Hugging Face Transformers · FSDP2](wiki/0f0925ad-9ab8-420a-8edd-076809249bc5.md) · 1 份来源
+- [Hugging Face Transformers · Feature extractors](wiki/ea9cbc12-ce38-4e85-a48f-fed8a165fe65.md) · 1 份来源
+- [Hugging Face Transformers · Tokenizers](wiki/f01dfba6-2165-49cf-afc5-93c49ef1c95c.md) · 1 份来源
+- [Hugging Face Transformers · Quantizing exports](wiki/65d8661b-f39e-4039-8645-19e0a26861a5.md) · 1 份来源
+- [Hugging Face Transformers · Extending the exporters](wiki/0f87168d-17a1-4356-9e11-8d32647adad7.md) · 1 份来源
+- [Hugging Face Transformers · Exporters](wiki/f47b05bb-070a-4ec3-b246-53d9dfcb6017.md) · 1 份来源
+- [Hugging Face Transformers · Experts backends](wiki/33bdedb5-5bb5-4928-b9e9-dd2bf3c3e93e.md) · 1 份来源
+- [Hugging Face Transformers · Expert parallelism](wiki/55da6e24-f0ac-4444-8e5e-7718f5d9d41b.md) · 1 份来源
+- [Hugging Face Transformers · Ulysses sequence parallelism](wiki/9e17d1f8-3e99-40ee-bb2a-b72a0df4203a.md) · 1 份来源
+- [Hugging Face Transformers · DeepSpeed ZeRO](wiki/38c67b26-c1e2-47ad-bea1-e297b20cbe73.md) · 1 份来源
+- [Hugging Face Transformers · Debugging](wiki/95f06c56-be9a-4bb8-8487-b7588317a06f.md) · 1 份来源
+- [Hugging Face Transformers · DDP](wiki/bd514713-50d2-4fe1-a5eb-f78e41136744.md) · 1 份来源
+- [Hugging Face Transformers · Data collators](wiki/2781d50f-f7af-41db-b66f-64cd70edde32.md) · 1 份来源
+- [Hugging Face Transformers · Customizing tokenizers](wiki/906f70a9-f432-4334-a2a7-0d05da956e6b.md) · 1 份来源
+- [Hugging Face Transformers · Customizing models](wiki/2b107965-ad4e-41e1-8a0e-4943a6067da6.md) · 1 份来源
+- [Hugging Face Transformers · CPU](wiki/32810ef2-0a87-46cd-adfc-cdf1174b55a1.md) · 1 份来源
+- [Hugging Face Transformers · Chat basics](wiki/9d5da3cf-813b-4dc9-b895-c3f27a8ce2f5.md) · 1 份来源
+- [Hugging Face Transformers · Continuous batching architecture](wiki/7125f155-aa9e-4b4b-be0c-0de89fb7d92a.md) · 1 份来源
+- [Hugging Face Transformers · Continuous batching](wiki/a9427afe-c03c-4c90-a148-e17df0269e18.md) · 1 份来源
+- [Hugging Face Transformers · vLLM](wiki/78887be4-48c6-414b-9dd1-4fb2da9bd599.md) · 1 份来源
+- [Hugging Face Transformers · Unsloth](wiki/ebada0e3-1879-47d3-a67f-5b5c35b2f835.md) · 1 份来源
+- [Hugging Face Transformers · TRL](wiki/da5d8141-0feb-41a8-8104-17fa725e8bb2.md) · 1 份来源
+- [Hugging Face Transformers · Building a compatible model backend for inference](wiki/b3311698-f37d-4b53-ba0d-ef24424e008a.md) · 1 份来源
+- [Hugging Face Transformers · torchtitan](wiki/826b7a1a-1cb0-4c2d-a3ac-bb2233f7fc7d.md) · 1 份来源
+- [Hugging Face Transformers · TensorRT-LLM](wiki/7cad75b5-1176-409d-b5f1-45c16f573a0b.md) · 1 份来源
+- [Hugging Face Transformers · SGLang](wiki/a5988e16-1d94-4f05-aebb-854336fcbbe4.md) · 1 份来源
+- [Hugging Face Transformers · NeMo Automodel · nemo\_automodel\_pre](wiki/3621dfa9-957c-46f1-a405-1b8fc8b2c373.md) · 1 份来源
+- [Hugging Face Transformers · NeMo Automodel](wiki/dbf3df02-6b9f-44a6-9ab6-21e4a149ff4e.md) · 1 份来源
+- [Hugging Face Transformers · Nanotron](wiki/e32f4770-b18a-4e97-b439-0b212dd3e91c.md) · 1 份来源
+- [Hugging Face Transformers · MLX](wiki/3e304143-1d41-4741-be86-9d08cb63b8ab.md) · 1 份来源
+- [Hugging Face Transformers · llama.cpp](wiki/eae879ce-57c8-4953-8664-dcabc03b7cf2.md) · 1 份来源
+- [Hugging Face Transformers · LiteRT](wiki/0fe656bc-abfd-4235-907c-671ff9e5c04f.md) · 1 份来源
+- [Hugging Face Transformers · ExecuTorch](wiki/8bd8ba95-4c97-4b39-9719-6815594a7ce6.md) · 1 份来源
+- [Hugging Face Transformers · Candle](wiki/b58d632b-99ea-48d4-8ce8-ebec1b56b199.md) · 1 份来源
+- [Hugging Face Transformers · Axolotl](wiki/f17b2d5d-826f-4da9-86e2-0b3628787709.md) · 1 份来源
+- [Hugging Face Transformers · Writing a chat template](wiki/da26f282-c732-4c9f-8829-3aef72d0a467.md) · 1 份来源
+- [Hugging Face Transformers · Multimodal chat templates](wiki/dc9c04e4-2cc7-4dfe-85e3-a82c8b2557c7.md) · 1 份来源
+- [Hugging Face Transformers · Response Parsing](wiki/ac4cbee7-c3bb-469b-945b-987d01b18fb5.md) · 1 份来源
+- [Hugging Face Transformers · Tool use](wiki/e06d8f85-1d93-48c9-a79c-8847a105d709.md) · 1 份来源
+- [Hugging Face Transformers · Chat message patterns](wiki/9c6565ad-a5e6-441f-87aa-7e9759436c6b.md) · 1 份来源
+- [Hugging Face Transformers · How caching works](wiki/d70de1b0-0398-4b79-86bc-05517aa2eef7.md) · 1 份来源
+- [Hugging Face Transformers · Backbones](wiki/54763c69-f3ff-4768-a05a-ad1615b0049c.md) · 1 份来源
+- [Hugging Face Transformers · AWS Trainium](wiki/e1649a0b-4df8-4f6a-8934-a2a1c7de5300.md) · 1 份来源
+- [Hugging Face Transformers · Auto-generating docstrings](wiki/ac8e4b48-4d0c-4ec2-8072-ffaaaa9d073a.md) · 1 份来源
+- [Hugging Face Transformers · Attention backends](wiki/2e4a473c-dd8d-4ac9-9e62-852634ac4d7e.md) · 1 份来源
+- [Hugging Face Transformers · Assisted decoding](wiki/de98055f-9642-439e-9f80-df37aace00ae.md) · 1 份来源
+- [Hugging Face Transformers · Apple Silicon](wiki/8666eb0f-e565-4df3-9de3-6ac8de325bcc.md) · 1 份来源
+- [Hugging Face Transformers · AMD GPU](wiki/051cd8c1-84f2-475e-a502-d6568e851334.md) · 1 份来源
+- [Hugging Face Transformers · Add vision processing components](wiki/8cf6264d-8355-4237-96c4-005acf72c44a.md) · 1 份来源
+- [Hugging Face Transformers · Adding a new pipeline](wiki/f0201e54-9375-499b-b6bd-00e8e3ec0e9c.md) · 1 份来源
+- [Hugging Face Transformers · Legacy model contribution](wiki/574e48be-dcb5-4930-a01a-522038fe5614.md) · 1 份来源
+- [Hugging Face Transformers · Add audio processing components](wiki/f8014812-a179-456b-9094-78fc4ae81431.md) · 1 份来源
+- [Hugging Face Transformers · Accelerate](wiki/7eaedb35-d32e-4caf-8766-f78609c1123e.md) · 1 份来源
+- [Ollama · Windows](wiki/29303f2e-77e2-4481-9120-19312929082e.md) · 1 份来源
+- [Ollama · Troubleshooting](wiki/30f6eb53-63de-46f1-b12f-cf7f3d5e337f.md) · 1 份来源
+- [Ollama · Template](wiki/0ff4daf8-67b3-42e2-912c-d89e5767e787.md) · 1 份来源
+- [Ollama · Quickstart](wiki/69db7f3e-f870-4065-b25d-771af4f559c9.md) · 1 份来源
+- [Ollama · macOS](wiki/69b7432b-bfc0-4c13-bc74-cf58c2c712ba.md) · 1 份来源
+- [Ollama · Linux](wiki/4d558258-4cb1-445f-80db-3dfc36713c03.md) · 1 份来源
+- [Ollama · VS Code](wiki/04baefee-a60f-4b41-bd05-036d0999fbc5.md) · 1 份来源
+- [Ollama · Pi](wiki/383162ff-6de6-44de-8774-52cd73003283.md) · 1 份来源
+- [Ollama · OpenClaw](wiki/6210b2de-e38c-4b9a-811f-c75124af8a12.md) · 1 份来源
+- [Ollama · NemoClaw](wiki/95910bf1-e251-434d-98bc-81fad7c6e796.md) · 1 份来源
+- [Ollama · n8n](wiki/240267b8-d9da-49fd-b332-6e604ea18ca0.md) · 1 份来源
+- [Ollama · marimo](wiki/1bfd0287-2ea1-4192-82e3-c9e2d42e067e.md) · 1 份来源
+- [Ollama · Hermes Agent](wiki/2c5f2f3d-d19d-4328-93fa-c7c52244b2f8.md) · 1 份来源
+- [Ollama · Hermes Desktop](wiki/89488a26-a195-462d-8eb9-55d4b395956f.md) · 1 份来源
+- [Ollama · DeepSeek Harness](wiki/8f0d5157-30d7-4d1c-95fa-cb0983b900db.md) · 1 份来源
+- [Ollama · Copilot CLI](wiki/2f1d6512-d351-43b4-be63-2a79efc4f78d.md) · 1 份来源
+- [Ollama · Codex CLI](wiki/2a223e1a-f156-444f-b4b2-231d10201e17.md) · 1 份来源
+- [Ollama · Cline CLI](wiki/ea4b7bce-90dd-4307-b90b-d7489963b249.md) · 1 份来源
+- [Ollama · Claude Desktop](wiki/0df1fb49-83c0-4836-acc0-ed77f4abd34b.md) · 1 份来源
+- [Ollama · Claude Code](wiki/a33880be-51f9-41fa-b58c-964466c02b9b.md) · 1 份来源
+- [Ollama · ChatGPT Desktop](wiki/8f7135cb-4ded-4eb4-9f75-2f7596165d60.md) · 1 份来源
+- [Ollama · Importing a Model](wiki/12008097-a279-4d31-b1bb-af1a62c08a03.md) · 1 份来源
+- [Ollama · Hardware support](wiki/155352fa-ca40-4d56-a228-23ddcc5ca55c.md) · 1 份来源
+- [Ollama · Local FAQ](wiki/66de7098-35db-4dce-8957-3620b43dd721.md) · 1 份来源
+- [Ollama · Development](wiki/26568fbf-9fbc-4c6a-b2e2-cdf83e087a19.md) · 1 份来源
+- [Ollama · Models](wiki/f5762fd1-c06c-477a-b9d4-7b9a51a69988.md) · 1 份来源
+- [Ollama · Cloud FAQ](wiki/87a6f2f2-85fb-4ae9-a44b-9e2a03b4dc36.md) · 1 份来源
+- [Ollama · Creating an API key](wiki/18e4d318-3fb6-4813-8fa2-8c3f3bb0a2ed.md) · 1 份来源
+- [Ollama · Cloud](wiki/6ed35732-7355-4886-b420-a34c5862de6a.md) · 1 份来源
+- [Ollama · CLI Reference](wiki/1cce8d50-8a5e-4565-852c-3f24ba2292ef.md) · 1 份来源
+- [Ollama · Web search](wiki/5f1e36eb-5151-4ad8-b71a-387e89fa3d9a.md) · 1 份来源
+- [Ollama · Tool calling](wiki/5842aefa-a184-4e07-94e7-d555f8ac5b83.md) · 1 份来源
+- [Ollama · Thinking](wiki/50612a56-12f9-4ab8-a969-04ede88b1b25.md) · 1 份来源
+- [Ollama · Speech](wiki/2c273272-ded1-4efd-bb75-83f1a2e277b1.md) · 1 份来源
+- [Ollama · Decision](wiki/053a282a-acb5-4668-8fe7-2257b6b4438c.md) · 1 份来源
+- [Ollama · Usage](wiki/f8bf7006-b81f-4dac-9d3a-93bd496d0e3e.md) · 1 份来源
+- [Ollama · Api · Introduction](wiki/d253cce8-6034-41d0-8a05-9bd31b761833.md) · 1 份来源
+- [Ollama · Errors](wiki/8c7cf9ba-f17d-4b08-aa0e-8a539c00585d.md) · 1 份来源
+- [Ollama · Cloud usage](wiki/4fda0d99-4512-4159-a7be-b60cc91674a3.md) · 1 份来源
+- [Ollama · Balance](wiki/0fcfef2b-caf0-41ce-95c6-eb296ee0af3e.md) · 1 份来源
+- [Ollama · Authentication](wiki/a376206b-23cd-4a71-96a7-4824bc26f530.md) · 1 份来源
+- [Ollama · Anthropic compatibility](wiki/b2236b8e-8d94-4327-8374-063d1ad0141c.md) · 1 份来源
+- [Ollama · API](wiki/1bf605ff-8512-4668-a02d-2a187810a9fb.md) · 1 份来源
+- [LlamaIndex · Question-Answering (RAG)](wiki/c644fc00-ef70-496c-a25a-da6a45e68c37.md) · 1 份来源
+- [LlamaIndex · Prompting](wiki/bc722bd5-7b4d-4771-9a33-848a1c183465.md) · 1 份来源
+- [LlamaIndex · Multi-modal](wiki/28382c36-2b50-42b5-835e-2eedc36f6775.md) · 1 份来源
+- [LlamaIndex · Fine-tuning · fine\_tuning](wiki/fe0a463b-9869-4287-a1a3-4d13eced4641.md) · 1 份来源
+- [LlamaIndex · Structured Data Extraction](wiki/d0541aa3-7874-4c3c-b1df-6845ac9ad515.md) · 1 份来源
+- [LlamaIndex · Chatbots](wiki/c53ca365-9d01-440e-bf05-9e775d8d46e0.md) · 1 份来源
+- [LlamaIndex · Using LLMs · using\_llms](wiki/24a5f91a-dba2-4b6c-90af-6e9025a7c1ca.md) · 1 份来源
+- [LlamaIndex · Tracing and Debugging](wiki/6cc6f6e0-818c-4bdb-927e-209cdf256b4a.md) · 1 份来源
+- [LlamaIndex · Storing · index](wiki/66838b18-dc9c-4c40-9dfa-539e50cc21e9.md) · 1 份来源
+- [LlamaIndex · Querying · index](wiki/35f7d9f3-c0cb-44bb-bee9-b72e278b46ce.md) · 1 份来源
+- [LlamaIndex · Finding Data Connectors](wiki/42e2c2ad-59b4-4ccd-bf7a-d543d44efec1.md) · 1 份来源
+- [LlamaIndex · Loading from LlamaParse](wiki/d16ef47f-cf09-499d-85c2-ccfce2195f08.md) · 1 份来源
+- [LlamaIndex · Loading Data (Ingestion)](wiki/3b9dacb6-1a65-49c4-b436-c16657d371ef.md) · 1 份来源
+- [LlamaIndex · Indexing · index](wiki/685569b9-58e5-412f-a30d-f659b4a056d9.md) · 1 份来源
+- [LlamaIndex · Introduction to RAG](wiki/d4871cd7-4677-4421-830c-dda0efd154c1.md) · 1 份来源
+- [LlamaIndex · Structured Data](wiki/4c9b27de-4e8b-406d-a9aa-842bfa74957b.md) · 1 份来源
+- [LlamaIndex · A Guide to Extracting Terms and Definitions](wiki/f5e56026-dc9c-4a9f-9d72-1058d25233eb.md) · 1 份来源
+- [LlamaIndex · Q&A patterns](wiki/7664b2ef-5774-46f4-98ec-4935d2f9c5b2.md) · 1 份来源
+- [LlamaIndex · Putting It All Together](wiki/c206e993-9d32-4f56-b27e-64974941013d.md) · 1 份来源
+- [LlamaIndex · How to Build a Chatbot](wiki/5d848fd4-06c9-48b0-9831-da7ad33f6616.md) · 1 份来源
+- [LlamaIndex · Full-Stack Web Application](wiki/122dda18-92df-4564-a879-a266b154bf16.md) · 1 份来源
+- [LlamaIndex · A Guide to Building a Full-Stack LlamaIndex Web App with Delphic](wiki/a69a1415-4962-400a-a844-09bc4ce939d7.md) · 1 份来源
+- [LlamaIndex · A Guide to Building a Full-Stack Web App with LLamaIndex](wiki/7c1547c1-57c6-4f83-8743-f801928669f6.md) · 1 份来源
+- [LlamaIndex · Agents · agents](wiki/88f29545-998f-4053-9f3c-8323fdd6b343.md) · 1 份来源
+- [LlamaIndex · Privacy and Security](wiki/3f676469-80d5-4f6d-a14c-caa6d70d2183.md) · 1 份来源
+- [LlamaIndex · Building an LLM application](wiki/0dc680d4-af15-452c-b532-56e7ceb38df6.md) · 1 份来源
+- [LlamaIndex · Structured Prediction](wiki/8fc429e0-3000-4398-b69a-80e4bfc83e13.md) · 1 份来源
+- [LlamaIndex · Using Structured LLMs](wiki/8b5d8c64-0999-4516-a418-fa01b0f36054.md) · 1 份来源
+- [LlamaIndex · Structured Input](wiki/1100b4e1-3c72-4711-90c6-1a4dab10451c.md) · 1 份来源
+- [LlamaIndex · Low-level structured data extraction](wiki/d3992f1a-35b4-4a72-bdf8-e7b33c04aef6.md) · 1 份来源
+- [LlamaIndex · Introduction to Structured Data Extraction](wiki/2acee8d7-9031-4a7a-acbf-8c60751f033d.md) · 1 份来源
+- [LlamaIndex · Evaluating](wiki/5c2e44e6-ad4d-41d2-aa10-deb12bd5b8e4.md) · 1 份来源
+- [LlamaIndex · Cost Analysis](wiki/4ccdcba4-a3d4-4157-aed9-cc7deb07cb08.md) · 1 份来源
+- [LlamaIndex · Using existing tools](wiki/2bcc7ffe-69d8-4ae5-a628-a8d96cb7c811.md) · 1 份来源
+- [LlamaIndex · Using Structured Output](wiki/52b5f5b5-36d0-464b-9b9d-25336bafe4c7.md) · 1 份来源
+- [LlamaIndex · Streaming output and events](wiki/7feb01ce-c126-45f6-9c68-2f0214654a5f.md) · 1 份来源
+- [LlamaIndex · Maintaining state](wiki/5769afac-a1c8-4adc-9734-42d9b084828a.md) · 1 份来源
+- [LlamaIndex · Multi-agent patterns in LlamaIndex](wiki/0369ff27-acf6-492d-bcf1-93d7370cfe93.md) · 1 份来源
+- [LlamaIndex · Building an agent](wiki/14faa575-16dd-42d6-8cde-556a6956ba5a.md) · 1 份来源
+- [LlamaIndex · Human in the loop](wiki/1f19f184-42c9-4d4c-b52f-602f570ff4ff.md) · 1 份来源
+- [LlamaIndex · RAG Failure Mode Checklist](wiki/3c01bbd9-9180-4ffb-be8b-6c9582433b0a.md) · 1 份来源
+- [LlamaIndex · Building Performant RAG Applications for Production](wiki/cf0d362a-e20c-4ecf-9387-a38b2eb484b6.md) · 1 份来源
+- [LlamaIndex · Fine-tuning](wiki/1e7b722d-e785-488c-906c-c1e52b10079c.md) · 1 份来源
+- [LlamaIndex · Evaluation](wiki/17359764-8083-4285-8980-a98b14485726.md) · 1 份来源
+- [LlamaIndex · End-to-End Evaluation](wiki/a34314aa-a7f1-43e1-9821-ae8a3b14ab08.md) · 1 份来源
+- [LlamaIndex · Component Wise Evaluation](wiki/b35e582f-4b7d-4a33-81c4-25bea8aa9e57.md) · 1 份来源
+- [LlamaIndex · Writing Custom Modules](wiki/e62069c6-68b7-4b0b-848a-82da7dc0c712.md) · 1 份来源
+- [LlamaIndex · Building RAG from Scratch (Lower-Level)](wiki/a587a906-ff07-4a22-95f0-73202715334e.md) · 1 份来源
+- [LlamaIndex · Basic Strategies](wiki/666b320c-9ae5-40fd-ad3d-f3967e7a319a.md) · 1 份来源
+- [LlamaIndex · Agentic strategies](wiki/0bc615a8-c00e-4959-8e51-6a48b5eb676a.md) · 1 份来源
+- [LlamaIndex · Query Transformations](wiki/0c4581e0-892d-42d8-930b-542b2289509e.md) · 1 份来源
+- [LlamaIndex · Advanced Retrieval Strategies](wiki/1ee34462-6f9a-4232-8275-828dc706f0d1.md) · 1 份来源
+- [LlamaIndex · Configuring Settings](wiki/265fd537-8d88-4ee5-9bc7-856229a64bed.md) · 1 份来源
+- [LlamaIndex · Index Stores](wiki/eb423219-0a89-4449-a0a5-4fa4576400cc.md) · 1 份来源
+- [LlamaIndex · Storing](wiki/354837f0-8351-480b-807f-ea41eb82527f.md) · 1 份来源
+- [LlamaIndex · Document Stores](wiki/539117c5-82b2-4e06-9fe0-237dae9de145.md) · 1 份来源
+- [LlamaIndex · Customizing Storage](wiki/60c17a75-5a1a-48f1-b950-27c0a33c2d26.md) · 1 份来源
+- [LlamaIndex · Chat Stores](wiki/7b002b3b-e35c-428d-b542-eb137e3bc218.md) · 1 份来源
+- [LlamaIndex · (Deprecated) Query Engines + Pydantic Outputs](wiki/3e138240-ae33-464a-94a3-da400d071b7e.md) · 1 份来源
+- [LlamaIndex · Pydantic Programs](wiki/a3fc4379-c4a2-4491-bab7-071d3445cbfb.md) · 1 份来源
+- [LlamaIndex · Output Parsing Modules](wiki/ca46b064-2f43-44ef-a1da-336dc618f750.md) · 1 份来源
+- [LlamaIndex · Structured Outputs](wiki/e444c722-7db6-4611-8b1a-4368c165f47e.md) · 1 份来源
+- [LlamaIndex · Routers](wiki/83579494-2e89-4779-8ba5-0dff35c0520f.md) · 1 份来源
+- [LlamaIndex · Retriever Modules](wiki/aed13467-876a-401f-95d9-50d8a08165d4.md) · 1 份来源
+- [LlamaIndex · Retriever](wiki/6cd88ebd-aa35-4037-812f-07ca9429c7f4.md) · 1 份来源
+- [LlamaIndex · Response Synthesis Modules](wiki/0445f446-c965-4b96-8a5e-7c2e9098236b.md) · 1 份来源
+- [LlamaIndex · Response Synthesizer](wiki/f25195af-e503-44cb-914a-6582ee1ec786.md) · 1 份来源
+- [LlamaIndex · Node Postprocessor Modules](wiki/30d8b298-470f-4cdc-965b-2dab7c05729f.md) · 1 份来源
+- [LlamaIndex · Node Postprocessor](wiki/1b9dfa1e-b87b-4f82-aaa4-75fccefb81f7.md) · 1 份来源
+- [LlamaIndex · Querying](wiki/39456aef-f095-4456-97f5-6e3f3fe24cd0.md) · 1 份来源
+- [LlamaIndex · Instrumentation](wiki/4580f98a-1ead-4a6e-b907-9eaf1a5973a1.md) · 1 份来源
+- [LlamaIndex · Observability](wiki/dc9074df-6619-48bb-868b-598b4cab8c4b.md) · 1 份来源
+- [LlamaIndex · Callbacks](wiki/60bdc6ea-f6c2-4472-857b-1c5cd6db00cb.md) · 1 份来源
+- [LlamaIndex · Prompt Usage Pattern](wiki/46d1a866-b003-4ae1-9856-1a5742ee7fc2.md) · 1 份来源
+- [LlamaIndex · Prompts](wiki/2d8d9541-424a-4031-929c-a7afe7fa31ee.md) · 1 份来源
+- [LlamaIndex · Multi-modal models](wiki/c918ed34-6088-4498-b08a-028d0aec926f.md) · 1 份来源
+- [LlamaIndex · Customizing LLMs within LlamaIndex Abstractions](wiki/f898bd19-7e87-4f83-899f-406fa0036f01.md) · 1 份来源
+- [LlamaIndex · Available LLM integrations](wiki/0d3c900e-01c3-42c4-bf87-79293aa3cd4c.md) · 1 份来源
+- [LlamaIndex · Using local models](wiki/d80eb1c9-57c3-4e68-b391-0575ad0a9930.md) · 1 份来源
+- [LlamaIndex · Using LLMs](wiki/17f42075-c3f5-4c66-81bc-f7265d144406.md) · 1 份来源
+- [LlamaIndex · LlamaCloud MCP Servers & Tools](wiki/f1a1e633-62bc-45b8-beaf-06c26fd38d71.md) · 1 份来源
+- [LlamaIndex · Model Context Protocol (MCP)](wiki/a498b0df-345c-4d28-8121-4d59dbc88044.md) · 1 份来源
+- [LlamaIndex · SimpleDirectoryReader](wiki/d2161a67-21a1-4ba1-a6b0-a020d033ec45.md) · 1 份来源
+- [LlamaIndex · Node Parser Modules](wiki/cc218a1b-5566-4b44-a13a-d511e1ddd76c.md) · 1 份来源
+- [LlamaIndex · Node Parser Usage Pattern](wiki/f38cfeb1-27e8-4fcf-8764-a8311bbc19d1.md) · 1 份来源
+- [LlamaIndex · Transformations](wiki/a895f102-7e30-4efb-b8a5-93137ec14c1e.md) · 1 份来源
+- [LlamaIndex · Ingestion Pipeline](wiki/26700a45-e51c-4fb2-95b4-a5f3bd49bf65.md) · 1 份来源
+- [LlamaIndex · Defining and Customizing Nodes](wiki/32417123-bb47-4418-9c3f-685b88b90442.md) · 1 份来源
+- [LlamaIndex · Metadata Extraction Usage Pattern](wiki/3e5e5f37-228c-412d-9b37-1f08f54e069c.md) · 1 份来源
+- [LlamaIndex · Defining and Customizing Documents](wiki/d28d573f-e807-4764-bc82-a9b42b4813a0.md) · 1 份来源
+- [LlamaIndex · Documents / Nodes](wiki/f11167dc-ff2c-4b63-afed-6a2e07619719.md) · 1 份来源
+- [LlamaIndex · Module Guides · modules](wiki/c86e6a5a-0e09-4d4d-933a-5ed8bbbaadd2.md) · 1 份来源
+- [LlamaIndex · Data Connectors](wiki/7d7bbd6f-f316-4fd4-b153-8e165fc6c546.md) · 1 份来源
+- [LlamaIndex · Using VectorStoreIndex](wiki/88bd5d7d-5436-4a2d-8ed1-a99e049c1f15.md) · 1 份来源
+- [LlamaIndex · LlamaCloudIndex + LlamaCloudRetriever](wiki/0525e853-85a9-4585-9af7-b3207ea56d13.md) · 1 份来源
+- [LlamaIndex · Indexing](wiki/20e984fa-fdaf-44eb-93ff-11b989bd5312.md) · 1 份来源
+- [LlamaIndex · Component Guides](wiki/a3bfaa4a-97a9-47d0-96ed-4df78adc1c24.md) · 1 份来源
+- [LlamaIndex · Usage Pattern (Response Evaluation)](wiki/2d52a162-4b67-428c-a16c-1ddf68c483de.md) · 1 份来源
+- [LlamaIndex · Evaluating Evaluators with \`LabelledEvaluatorDataset\`'s](wiki/2ae2dd89-61ae-4404-add0-f6b4ff74214d.md) · 1 份来源
+- [LlamaIndex · Contributing A \`LabelledRagDataset](wiki/acdb4448-1523-4ab7-82df-b93d5105f8de.md) · 1 份来源
+- [LlamaIndex · Query Engine · Usage Pattern](wiki/f3ccd102-d023-4e4b-9242-858082f34e53.md) · 1 份来源
+- [LlamaIndex · Streaming](wiki/c4ffe83a-e89a-4605-939f-0da62f3fcb3f.md) · 1 份来源
+- [LlamaIndex · Response Modes](wiki/249369bc-bc45-4e51-8e01-49241bdfdc3b.md) · 1 份来源
+- [LlamaIndex · Module Guides](wiki/f5aa6ae7-a7f3-46ed-b686-0bdee4d49290.md) · 1 份来源
+- [LlamaIndex · Chat Engines · Usage Pattern](wiki/f334e6b2-662b-451e-a553-77d4c4abe7c4.md) · 1 份来源
+- [LlamaIndex · Chat Engine](wiki/929ecc96-72b8-4732-bb3a-b895f492560e.md) · 1 份来源
+- [LlamaIndex · Tools](wiki/5053425c-37de-468d-9728-c41459911a97.md) · 1 份来源
+- [LlamaIndex · Memory](wiki/096a4928-1754-4bc1-8473-0c093ec388bb.md) · 1 份来源
+- [LlamaIndex · Agents](wiki/4054bc1d-fb97-4d1d-a97a-6149e729d38d.md) · 1 份来源
+- [LlamaIndex · Starter Tutorial (Using Local LLMs)](wiki/41146348-db86-44e7-ae71-e1cb0e53e5ae.md) · 1 份来源
+- [LlamaIndex · Starter Tutorial (Using OpenAI)](wiki/39de217f-626e-4848-9edd-94a3128880b6.md) · 1 份来源
+- [LlamaIndex · How to read these docs](wiki/6f122570-218c-40db-81f8-edbfdb9b8202.md) · 1 份来源
+- [LlamaIndex · Installation and Setup](wiki/22d433a8-63f6-45e4-8794-b6e385b22c2e.md) · 1 份来源
+- [LlamaIndex · Frequently Asked Questions (FAQ)](wiki/e446f5d8-f433-412c-8d69-2e7f76750af4.md) · 1 份来源
+- [LlamaIndex · Discover LlamaIndex Video Series](wiki/1e52a356-b480-4987-aef1-0a2dd8cecc98.md) · 1 份来源
+- [LlamaIndex · High-Level Concepts](wiki/3d6c8aa9-cb92-4edc-83f2-6c3c51100506.md) · 1 份来源
+- [LlamaIndex · Async Programming in Python](wiki/93796514-ea54-41bf-a224-80649ae2325d.md) · 1 份来源
+- [GraphRAG · Visualizing and Debugging Your Knowledge Graph](wiki/6b897e42-0ee5-4bef-abd3-af6f3f542cca.md) · 1 份来源
+- [GraphRAG · Question Generation ❔](wiki/30fb3028-f407-4d74-83c5-bc1cad346efb.md) · 1 份来源
+- [GraphRAG · Manual Prompt Tuning ⚙️](wiki/b0f5208a-ec7c-4516-b14e-c4f532e930c8.md) · 1 份来源
+- [GraphRAG · Auto Prompt Tuning ⚙️](wiki/9a06c289-754e-4894-b08c-2f44aad0d335.md) · 1 份来源
+- [GraphRAG · Indexing Dataflow](wiki/749d25f7-04f9-4801-9f84-c430a4f63969.md) · 1 份来源
+- [GraphRAG · Bring Your Own Graph](wiki/2ca165b6-c310-474c-ae78-2691bb6dffb1.md) · 1 份来源
+- [GraphRAG · Welcome to GraphRAG](wiki/62549f7a-9d89-4304-940a-2ec3318ada12.md) · 1 份来源
+- [GraphRAG · Getting Started](wiki/a28b970a-5b85-4086-86ca-9ce2f24646b7.md) · 1 份来源
+- [GraphRAG · Development Guide](wiki/2b9ced82-61bd-4d9a-b653-de13ff522f15.md) · 1 份来源
+- [GraphRAG · Default Configuration Mode (using YAML/JSON)](wiki/f41a0a2a-2379-4363-8adf-20a5b1dcd1cc.md) · 1 份来源
+- [GraphRAG · Language Model Selection and Overriding](wiki/cd30c912-7e69-4b62-a32e-1e083f56ac52.md) · 1 份来源
+- [GraphRAG · Configuring GraphRAG Indexing](wiki/00102b3f-0693-4979-b71d-26faad356895.md) · 1 份来源
+- [GraphRAG · Blog Posts](wiki/7a6deb34-707e-49e7-bbaa-88ee2ec07fd4.md) · 1 份来源
+- [Transformers 问答任务](wiki/e7f6abc0-7d01-49fb-97fa-e24401f88386.md) · 1 份来源
+- [Transformers 推理管线](wiki/1529a9bb-883f-4598-8e99-873422e4c3f6.md) · 1 份来源
+- [Transformers 聊天模板](wiki/ade5d19e-2adb-4f3f-b850-713bff2671fa.md) · 1 份来源
+- [Transformers 的生成策略](wiki/8b8ee47b-fa33-426e-ad2e-9d530fe75a6e.md) · 1 份来源
+- [Transformers 的 KV 缓存](wiki/cc36f284-d662-4e12-8c0b-6f43410e112f.md) · 1 份来源
+- [Transformers 的 DPR 模型](wiki/05baf8fe-09ae-4e5c-9a93-2fe2fe80abd0.md) · 1 份来源
+- [Ollama Modelfile](wiki/5b67b760-7806-46c8-8f29-a5f8649aff94.md) · 1 份来源
+- [Ollama API 流式响应](wiki/7543b019-ca7d-4320-a0f0-7ec36d57135e.md) · 1 份来源
+- [Ollama 上下文长度](wiki/e9bedfb8-19db-4036-b3f8-61ec066f0c25.md) · 1 份来源
+- [Ollama 文本嵌入](wiki/67474210-09ca-498d-9a48-aee487d7394f.md) · 1 份来源
+- [Ollama 结构化输出](wiki/b5098143-3afe-4cad-a77b-9a7de17eedd8.md) · 1 份来源
+- [Ollama 的 OpenAI 兼容接口](wiki/623a9e1e-fcbc-4c5f-b5e8-58d48973ed86.md) · 1 份来源
+- [LlamaIndex 持久化与加载](wiki/b4c5cf05-49b2-4de3-a90b-f5a87b9e5bdc.md) · 1 份来源
+- [LlamaIndex 评估指南](wiki/28a34e88-5859-4829-a6b6-791c5043ef06.md) · 1 份来源
+- [LlamaIndex 检索评估](wiki/4aa6309a-eaed-46df-aeda-3d940d3b0d60.md) · 1 份来源
+- [LlamaIndex 向量存储](wiki/80e4f05b-34b3-4306-b602-6ea20332ecb5.md) · 1 份来源
+- [LlamaIndex 重排序](wiki/9cff1467-2379-4399-8ea2-72b5bd701d0f.md) · 1 份来源
+- [LlamaIndex 嵌入模型](wiki/f20e8267-89f1-49ee-b847-c875d6e9ad66.md) · 1 份来源
+- [LlamaIndex 属性图索引](wiki/200d0ec1-361a-44ef-a4a9-4632e6c19f9c.md) · 1 份来源
+- [LlamaIndex 索引类型指南](wiki/2f3891f5-ec0b-4187-bd17-260bc12e88cf.md) · 1 份来源
+- [LlamaIndex 元数据抽取](wiki/75d43540-91a2-4f70-aa05-d13a4846a836.md) · 1 份来源
+- [LlamaIndex 文档去重与更新](wiki/ef2f52cd-4f2c-4ad3-ae6f-3f4cd927f8ac.md) · 1 份来源
+- [LlamaIndex 文档加载与切分](wiki/032bf624-842c-432c-bb16-876eab2bc8f6.md) · 1 份来源
+- [GraphRAG DRIFT Search](wiki/b74a717d-852a-464c-af72-8e926ebb4e66.md) · 1 份来源
+- [GraphRAG Global Search](wiki/d8b6718c-17d8-4980-9729-ca582904a2ca.md) · 1 份来源
+- [GraphRAG Local Search](wiki/a53ea373-9b23-44ed-ad8a-9dca3fb3e1f9.md) · 1 份来源
+- [GraphRAG 查询方式概览](wiki/75b0ad8c-0c23-43ec-8132-0d0ad1d92392.md) · 1 份来源
+- [GraphRAG 索引方法](wiki/f83f34b2-020e-4ffe-92e3-564d7946f840.md) · 1 份来源
+- [GraphRAG 的索引产物](wiki/52e66ba5-acd1-44f5-9aee-54493f57d64e.md) · 1 份来源
+- [GraphRAG 的索引输入](wiki/7fe00ffe-6afa-4f3e-b0c3-456121ab11c0.md) · 1 份来源
+- [GraphRAG 索引架构](wiki/cffae907-46d8-4489-a881-1635056bc70e.md) · 1 份来源
+- [GraphRAG 索引概览](wiki/8b8fd9a4-fdc3-4a50-a1b0-2cbf38def119.md) · 1 份来源
+- [如何评估模型生成的引用](wiki/2643eba7-8298-4286-b719-381e5cacbb86.md) · 1 份来源
+- [RAG 如何为生成提供证据](wiki/90325958-5e0a-4904-ab1d-c76a7c5dea1d.md) · 1 份来源
+- [LLM Wiki 的资料整理工作流](wiki/ccad4048-6288-40bb-86db-f071aaa9301c.md) · 1 份来源
+
+
+## 原始资料
+- [Hugging Face Transformers · Dynamic weight loading](raw/44abf002-45d0-4d24-83bd-afd178758759.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-5001d8573b07.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/weightconverter.md>
+- [Hugging Face Transformers · Video Processor · video\_processors](raw/d6234f57-6488-4f1b-9543-b7ac638e3fad.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8e263463fbd3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/video_processors.md>
+- [Hugging Face Transformers · Troubleshoot](raw/862860e3-c368-482c-ad6e-0e33777377b6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fa723994cbe6.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/troubleshooting.md>
+- [Hugging Face Transformers · Fine-tuning](raw/987b6513-8eae-45ac-b125-d3b587492ff6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6ccdbdc609e9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/training.md>
+- [Hugging Face Transformers · Trainer features](raw/126ddb20-b9c1-4c19-a69f-823a5d11c4a6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-419649bad212.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/trainer_recipes.md>
+- [Hugging Face Transformers · Subclassing Trainer methods](raw/e0492843-4250-48e7-b384-5eba8c7fa110.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c76eee322228.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/trainer_customize.md>
+- [Hugging Face Transformers · Callbacks · trainer\_callbacks](raw/afc13a1d-6551-4134-a1c3-06109765856c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-43c65d9b26d8.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/trainer_callbacks.md>
+- [Hugging Face Transformers · Trainer · trainer](raw/776fd737-fd4e-49ba-8cfc-5a0887d83fc6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-308b3f5c0c24.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/trainer.md>
+- [Hugging Face Transformers · torch.compile for training](raw/89b7b899-edca-483a-96e4-ac7aecfb7f6f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-34f8c2b0276d.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/torch_compile.md>
+- [Hugging Face Transformers · Tokenization algorithms](raw/a3ca7ca7-39e0-4304-9530-eb70893c2421.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d38f429a72f1.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tokenizer_summary.md>
+- [Hugging Face Transformers · Writing model tests](raw/a0b2f77e-aa8f-4839-b213-a14505b33d79.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8dbff5948a81.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/testing.md>
+- [Hugging Face Transformers · Tensor parallelism for training](raw/0ef3fee0-9e6b-42e3-ab92-b54baf866f2a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7dff76c21970.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tensor_parallelism.md>
+- [Hugging Face Transformers · Zero-shot object detection](raw/bd087115-1518-45f5-a45e-5c8b8555e8dc.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-0ea9e29b0eed.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/zero_shot_object_detection.md>
+- [Hugging Face Transformers · Zero-shot image classification](raw/889f44e0-9e53-43ab-b6e4-29607b8ded39.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-86140ad4a223.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/zero_shot_image_classification.md>
+- [Hugging Face Transformers · Visual question answering](raw/b79a9434-607f-44ec-b1c8-01194ec5e8ed.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-359847d1eb0c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/visual_question_answering.md>
+- [Hugging Face Transformers · Visual document retrieval](raw/41431f5c-f1d3-47bb-bebc-dabda36aff7c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d17babde7ecd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/visual_document_retrieval.md>
+- [Hugging Face Transformers · Video-text-to-text](raw/47f80815-4ae9-4aba-8c03-3f7c74bde3f6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-85bf3e19483e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/video_text_to_text.md>
+- [Hugging Face Transformers · Video classification](raw/455ec731-dd1a-49d1-8e8f-cde650408ab5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-3717af3ddec3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/video_classification.md>
+- [Hugging Face Transformers · Translation](raw/72762207-6d50-4003-a290-e357e87c3009.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-e24b2d44356e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/translation.md>
+- [Hugging Face Transformers · Training Vision Models using Backbone API](raw/de2e6e8a-665a-40d2-bc05-06fe3414b6d3.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-930982c70194.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/training_vision_backbone.md>
+- [Hugging Face Transformers · Token classification](raw/4973d8ce-4751-4c9c-a0d1-7ba140ed3345.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-3846e88fa04a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/token_classification.md>
+- [Hugging Face Transformers · Text to speech](raw/8a3545d3-af54-46f6-9d36-f527e07cfa36.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a31a79e96252.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/text-to-speech.md>
+- [Hugging Face Transformers · Summarization](raw/20eea8df-29be-41af-bb7b-ab261888faf2.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-905a22de653b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/summarization.md>
+- [Hugging Face Transformers · Text classification](raw/ebd9c666-e090-4242-9242-d9ae3ddec55b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d724d4d76c53.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/sequence_classification.md>
+- [Hugging Face Transformers · Image Segmentation](raw/44faf943-f80f-477f-9679-1f01eff3125d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7f72df63082e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/semantic_segmentation.md>
+- [Hugging Face Transformers · Prompt engineering](raw/90099844-3a02-4317-867f-2cd577649ee6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-19c0461a798a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/prompting.md>
+- [Hugging Face Transformers · Object detection](raw/18ffa72e-31d2-4a57-ab52-b1a07ad0c751.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-cb39942d3ba7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/object_detection.md>
+- [Hugging Face Transformers · Multiple choice](raw/d215937b-7c52-4b70-b453-35a5288a501c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7aea881c2e14.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/multiple_choice.md>
+- [Hugging Face Transformers · Monocular depth estimation](raw/fef7f88b-0aeb-4471-a2b4-2bcb302daaee.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1208648993af.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/monocular_depth_estimation.md>
+- [Hugging Face Transformers · Masked language modeling](raw/a0067379-f820-4816-912e-629ddfa11787.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6dcb4fa1ef3d.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/masked_language_modeling.md>
+- [Hugging Face Transformers · Mask generation](raw/c86a3bed-7595-4f9c-85f6-213781d7a43e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-88f381552b96.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/mask_generation.md>
+- [Hugging Face Transformers · Causal language modeling](raw/8924ae7e-2c82-4a3f-84c1-b13a030cd4fa.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a2b77d589d53.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/language_modeling.md>
+- [Hugging Face Transformers · Knowledge distillation for computer vision](raw/470b8e01-2fc3-427c-8746-c16d6eb822f6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-42e3dffdedbf.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/knowledge_distillation_for_image_classification.md>
+- [Hugging Face Transformers · Keypoint matching](raw/35d4d266-5bd1-4f16-886e-eae64fc74f3e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-5a6029c4027e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/keypoint_matching.md>
+- [Hugging Face Transformers · Keypoint Detection](raw/d1d5d534-707b-45f7-abb9-158fb0022957.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-03434eeed99f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/keypoint_detection.md>
+- [Hugging Face Transformers · Instance segmentation](raw/08803bf0-03e8-4d8f-a656-fd1f8f2999d6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-523e4cb07ef1.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/instance_segmentation.md>
+- [Hugging Face Transformers · Image-text-to-text](raw/58a7ee5c-a1ca-422d-a063-a2efc63b8cb8.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-14f970313b6b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/image_text_to_text.md>
+- [Hugging Face Transformers · Image feature extraction](raw/9b7e1b95-4ae9-4ad0-bf2e-6af2ec75acd5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b1e978601fb2.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/image_feature_extraction.md>
+- [Hugging Face Transformers · Image classification](raw/1a4dd9f6-d134-4a5b-9d3c-a2d78cd82930.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-10041284ac6e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/image_classification.md>
+- [Hugging Face Transformers · Image captioning](raw/f820a30f-7ba4-49a6-8fd7-4a11645a864f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2fa873a8558e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/image_captioning.md>
+- [Hugging Face Transformers · Document question answering](raw/6471d5f9-2e74-4abd-afc3-2ba6a40f77d7.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-bb8036102756.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/document_question_answering.md>
+- [Hugging Face Transformers · Audio-text-to-text](raw/5a8fa7b6-acb0-417b-b213-6bbab6c34365.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c048a879cc2c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/audio_text_to_text.md>
+- [Hugging Face Transformers · Audio classification](raw/a1633efd-a304-463f-9b35-3063f3ed9dd4.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f126017a7259.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/audio_classification.md>
+- [Hugging Face Transformers · Automatic speech recognition](raw/231b9212-2f66-490c-9067-788d576c74e6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1647f7637dbd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/asr.md>
+- [Hugging Face Transformers · Multimodal Generation](raw/613b2eb3-9eaa-4318-a81f-3c503fa428e4.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1bccb2321719.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/any_to_any.md>
+- [Hugging Face Transformers · tiny-agents](raw/440a865e-92ed-405b-87aa-3ac8b8df60b5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-eac478c98904.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serve-cli/tiny_agents.md>
+- [Hugging Face Transformers · Server optimizations](raw/a3560117-cff6-4507-90df-d40a329c70ef.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b66c8b3322a1.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serve-cli/serving_optims.md>
+- [Hugging Face Transformers · Serve CLI](raw/11a6d95a-128c-4f32-825a-b9905d0d07c7.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8aae3b282634.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serve-cli/serving.md>
+- [Hugging Face Transformers · Open WebUI](raw/e4c21879-cc01-496f-96eb-7691c5b2813d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-88493d241c39.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serve-cli/openweb_ui.md>
+- [Hugging Face Transformers · Cursor](raw/40d597a0-e8d7-4b33-9c5e-92a8f29dd754.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-30dc878d6379.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serve-cli/cursor.md>
+- [Hugging Face Transformers · Exporting to production](raw/70ae4cb7-e97b-45d7-85b0-f3445a1281bc.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2d0500c50aae.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/serialization.md>
+- [Hugging Face Transformers · Quicktour](raw/e9afdee0-339e-4d14-b1c6-d9abdc72be4d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-073aaa795dea.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quicktour.md>
+- [Hugging Face Transformers · VPTQ](raw/aaffe8e9-c6ba-435e-8ed0-61878551d69f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b2f62ccd115f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/vptq.md>
+- [Hugging Face Transformers · torchao](raw/493fbfe1-cebc-4423-a6cf-e3b48d9145ad.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7c72c7b37efc.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/torchao.md>
+- [Hugging Face Transformers · Keep modules in full precision](raw/29c92261-bb2d-43aa-9545-5af4905eec02.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d983c2891492.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/skip_modules.md>
+- [Hugging Face Transformers · SINQ](raw/7e395d6c-aee7-44e7-b5f4-2130a5341e1d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d81062fe0e00.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/sinq.md>
+- [Hugging Face Transformers · Choose a method](raw/6e941f5a-f1b3-4c67-9dd0-5439f5cdf76f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-e57230c1d5eb.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/selecting.md>
+- [Hugging Face Transformers · Save and share a model](raw/f3f3f52c-3204-42c1-a104-2b920f1f1060.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c522cae974b4.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/save.md>
+- [Hugging Face Transformers · Quark](raw/c602f97a-b266-47c7-92b1-f8beb65793db.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8407a7d97f6d.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/quark.md>
+- [Hugging Face Transformers · Quanto](raw/19ae9403-54a2-4299-b5b1-eb0a9e8f1e67.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f717e2c392a4.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/quanto.md>
+- [Hugging Face Transformers · Quantization · Overview](raw/3a1e37f9-8183-49b1-86a0-378c208e8ac7.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ae9b86184063.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/overview.md>
+- [Hugging Face Transformers · NVFP4](raw/2a39d05e-8119-4fc2-b9e6-dfbd4edc60f7.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-dc7d3512718e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/nvfp4.md>
+- [Hugging Face Transformers · MXFP4](raw/3c8ace0c-c52d-433a-99e6-610f59775155.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f220d3edff81.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/mxfp4.md>
+- [Hugging Face Transformers · Metal](raw/ad75ebec-9b74-4631-831d-b9e6c52e2915.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-57ecb3b5e9d1.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/metal.md>
+- [Hugging Face Transformers · HQQ](raw/0b711969-ff31-461a-b36f-1a2fbbcb7727.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-916beed26026.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/hqq.md>
+- [Hugging Face Transformers · HIGGS](raw/0cc873f6-c868-48d1-813d-5e40e3e2f232.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2438afa41ceb.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/higgs.md>
+- [Hugging Face Transformers · GPTQ](raw/8322374c-ed9b-4387-8f2a-9d235091355e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-24f3910ce5ca.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/gptq.md>
+- [Hugging Face Transformers · GGUF](raw/4702077f-5bce-4d54-9d51-8d07b6223d8e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2be13edafb67.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/gguf.md>
+- [Hugging Face Transformers · FP-Quant](raw/67981199-b48f-4347-bb75-8e6bc3599f9e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b743c6fbfc8e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/fp_quant.md>
+- [Hugging Face Transformers · Four Over Six](raw/48b5c50f-4191-448a-bcb5-60096f92dc85.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1bb706e4d8e3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/fouroversix.md>
+- [Hugging Face Transformers · Fine-tune a model](raw/7821296e-ce62-402b-a209-8eee91862a90.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f74a9293f468.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/finetune.md>
+- [Hugging Face Transformers · Fine-grained FP8](raw/d1cf35b3-17b9-44ba-aabe-ae77c409801f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-54839ec6e5a4.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/finegrained_fp8.md>
+- [Hugging Face Transformers · FBGEMM](raw/beac57e5-1924-4459-ab62-0c90989346d9.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-036e6252cd44.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/fbgemm_fp8.md>
+- [Hugging Face Transformers · EETQ](raw/cbdd9f34-6515-4359-93bf-b5f12730ad1f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-762ff1d57a33.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/eetq.md>
+- [Hugging Face Transformers · Dequantize a model](raw/f9fcc5a3-cb1b-4545-a6a1-cb8b399a5344.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-af247340f501.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/dequantize.md>
+- [Hugging Face Transformers · Contribute](raw/b8ad4127-ad33-4671-a54d-e6f3020539da.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-78658b2c1779.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/contribute.md>
+- [Hugging Face Transformers · Quantization concepts](raw/a6b85462-87d7-4fb4-809b-35fcbfce2494.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-cc29a649d9b7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/concept_guide.md>
+- [Hugging Face Transformers · compressed-tensors](raw/b0ff3fe5-d7f4-4b72-ac2b-05a4b069c608.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-26ef2e3affe3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/compressed_tensors.md>
+- [Hugging Face Transformers · Compile a model](raw/b921098a-0084-4d14-8b6e-df5ea573fa50.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6f465c0e223d.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/compile.md>
+- [Hugging Face Transformers · Bitsandbytes](raw/b2de31eb-60af-4b88-99e7-95e6792ffae0.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-741df55506ec.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/bitsandbytes.md>
+- [Hugging Face Transformers · BitNet](raw/3781b3ff-2dfd-4385-a029-a07d0541fb2d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-be60da1f0b52.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/bitnet.md>
+- [Hugging Face Transformers · AWQ](raw/09216e4e-a645-4a37-b642-53f85cb00a4f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-e2451d68dba9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/awq.md>
+- [Hugging Face Transformers · AutoRound](raw/a999fe64-5ff4-4bdd-88f3-93e6230e45e5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-990e49bb7b3c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/auto_round.md>
+- [Hugging Face Transformers · AQLM](raw/74d6bcfd-9d67-466b-8a5d-35118ce15880.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f474a62048c5.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/quantization/aqlm.md>
+- [Hugging Face Transformers · Processors · processors](raw/c95bec10-deb1-4f07-b3f0-abac2fb67464.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9a4763a1bd28.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/processors.md>
+- [Hugging Face Transformers · Pull request checks](raw/265b90cd-e209-43ec-b633-e335a186fad5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-bf1a20737aac.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/pr_checks.md>
+- [Hugging Face Transformers · Web server inference](raw/407b3c13-7f85-4b9e-bb6e-7d35538860a2.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8ec5e05eb370.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/pipeline_webserver.md>
+- [Hugging Face Transformers · Machine learning apps](raw/9e8829ac-91ff-447c-907c-adc975e1570b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-bc2ff6fbd34a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/pipeline_gradio.md>
+- [Hugging Face Transformers · Philosophy](raw/ef58e019-7aea-4067-aac3-229736b4708d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-4c3019f909f8.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/philosophy.md>
+- [Hugging Face Transformers · Perplexity of fixed-length models](raw/b0d1632c-df67-430f-9770-b7af439a5375.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-00c9a5e9b7fa.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/perplexity.md>
+- [Hugging Face Transformers · Parallelism methods](raw/84a1048c-b310-4a90-8c72-5854f41b1500.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d162d74ee599.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/perf_train_gpu_many.md>
+- [Hugging Face Transformers · torch.compile for inference](raw/0307d30f-00e9-4c44-aea9-3d08ed8dc86e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-23a5fb314c63.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/perf_torch_compile.md>
+- [Hugging Face Transformers · Tensor parallelism for inference](raw/b97c66af-7d9e-4e65-8f90-940aa7d7b62d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-50d7cc56f809.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/perf_infer_gpu_multi.md>
+- [Hugging Face Transformers · Parameter-efficient fine-tuning](raw/a8578e01-9672-4272-a41b-173ac5f9e4f3.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1bf3f481445a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/peft.md>
+- [Hugging Face Transformers · Paged attention](raw/a638afb6-7863-4403-995f-b6caf906be74.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-82899de1df7b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/paged_attention.md>
+- [Hugging Face Transformers · Padding-free training](raw/8935e912-3cf8-4dc3-8728-ef073b4e1d7d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-42961d9a44e6.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/padding_free.md>
+- [Hugging Face Transformers · Optimizers and schedulers](raw/d799e5de-dde9-41a9-8898-d8c8c2fba371.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-579cf2231ab7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/optimizers.md>
+- [Hugging Face Transformers · Optimization Overview](raw/5e523b26-3e56-47dd-95a9-199af009517a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-11ade16f6b13.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/optimization_overview.md>
+- [Hugging Face Transformers · NVIDIA GPU](raw/3c5ca9f0-c6da-49a3-8d10-3a714d73c4d1.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ad11d39b2516.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/nvidia_gpu.md>
+- [Hugging Face Transformers · Multimodal processors](raw/ef9ce58e-5831-44b9-92ec-41f52ccd7156.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-bc501ebad623.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/multimodal_processing.md>
+- [Hugging Face Transformers · Monkey patching (experimental feature)](raw/4b2f649c-b10d-411c-83c9-f42ffef50167.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-113ad0a79425.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/monkey_patching.md>
+- [Hugging Face Transformers · Add a model with modular transformers](raw/b091618f-0605-4143-a865-c1086235d46c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2ac53ca24992.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/modular_transformers.md>
+- [Hugging Face Transformers · Models timeline](raw/79944582-52b3-405f-a2be-1a6d5e04ad3e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b431bc301425.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/models_timeline.md>
+- [Hugging Face Transformers · Loading models](raw/7dc59b22-0255-4a4e-a02b-af3fb9927610.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-52f12f8a8176.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/models.md>
+- [Hugging Face Transformers · Model structure rules](raw/a88f9bc7-610c-4ad9-bf63-c80a751c72ef.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6c4c17b7edb8.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/modeling_rules.md>
+- [Hugging Face Transformers · Sharing](raw/d23ee9ad-af1b-4971-a924-4db6ede38b3c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c9e27d2b7f79.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_sharing.md>
+- [Hugging Face Transformers · Tracing model intermediate outputs](raw/ed36ad12-248f-4ff2-8e78-e293381dcb6d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9c5730294e56.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_output_tracing.md>
+- [Hugging Face Transformers · GPU memory usage](raw/4fa93289-0b70-45df-a4e4-5124cb81bc0a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a35cb79e6f83.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_memory_anatomy.md>
+- [Hugging Face Transformers · Whisper](raw/d91d0401-049d-4291-8bd4-47749bcf8624.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9b63a7f63e4c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/whisper.md>
+- [Hugging Face Transformers · Vision Transformer (ViT)](raw/9096e3eb-0e82-48aa-a116-c1b392360452.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fb8c544ad30c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/vit.md>
+- [Hugging Face Transformers · T5](raw/2c460c52-5d4f-4bc1-bd33-10831c07aa3b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ef75f6a648f4.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/t5.md>
+- [Hugging Face Transformers · RoBERTa](raw/a2b4b7e9-b132-4239-a50d-0132fb04eb31.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c9bd4db9ee5f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/roberta.md>
+- [Hugging Face Transformers · RAG](raw/c3087c95-123e-4160-afec-90a4128319c3.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-4d46ba284ffd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/rag.md>
+- [Hugging Face Transformers · Qwen2](raw/532c4926-3aa0-43b8-83b4-9de488adf59d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a7f710a481d5.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/qwen2.md>
+- [Hugging Face Transformers · Phi](raw/cae9fb10-7e8d-4e62-9661-1e96d67d5b48.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-74ab0ba9fffc.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/phi.md>
+- [Hugging Face Transformers · Mistral](raw/14c1cc1a-25fd-4c4b-84ec-3f167b5fe57a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1338d233bb7a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/mistral.md>
+- [Hugging Face Transformers · Longformer](raw/54abc502-92ce-4da1-b3f6-1f4ddfbbe72a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1269defdd91f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/longformer.md>
+- [Hugging Face Transformers · Llama](raw/60e323c9-5151-4794-a785-552f455a397d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7bc2f1545cae.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/llama.md>
+- [Hugging Face Transformers · GPT-2](raw/c3a7b825-f36e-4b92-9d62-e5431110b6df.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6fa0a5fbbfa0.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/gpt2.md>
+- [Hugging Face Transformers · Gemma](raw/c37ebc76-1a26-4ef4-8644-a502cfc375a1.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-079654745a9b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/gemma.md>
+- [Hugging Face Transformers · Falcon](raw/a0a84b86-73fc-4b96-be37-f8a4102784d0.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b60db04ddafe.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/falcon.md>
+- [Hugging Face Transformers · ELECTRA](raw/a9d395ec-a28c-4a50-816a-fd8f68439056.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fcda68cc2e8c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/electra.md>
+- [Hugging Face Transformers · DistilBERT](raw/227e5749-6c3d-4986-900a-d81438a6242a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a3d1e5162029.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/distilbert.md>
+- [Hugging Face Transformers · ColPali](raw/53b0c292-94ff-4777-9222-76e083e69a27.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-36c5b7caf48c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/colpali.md>
+- [Hugging Face Transformers · CLIP](raw/c7a74fa7-b5c4-450e-b7e0-76746626ad9f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-332e4bccf2dd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/clip.md>
+- [Hugging Face Transformers · BLOOM](raw/2d5d76a9-691b-4b98-b949-64532aad9562.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fb30b0f4356e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/bloom.md>
+- [Hugging Face Transformers · BERT](raw/1a8298ad-eeca-44ff-9aa5-100a325efe8d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-0b9be40e9a2b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/bert.md>
+- [Hugging Face Transformers · BART](raw/6fd45c6b-de60-48b7-ae2e-613fedcad5c5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9fe6a2a7b1f2.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/bart.md>
+- [Hugging Face Transformers · Mixed precision training](raw/496007e5-38d0-4c41-b243-98e493182a4c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6047c5c8f0bd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/mixed_precision_training.md>
+- [Hugging Face Transformers · Video processor](raw/b07f19d1-c8be-4af7-8d0a-c9c820cd8b0f.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-16b69561a4f0.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/video_processor.md>
+- [Hugging Face Transformers · Trainer](raw/bfe5a1f5-ba86-41aa-9e9d-a992d37534e9.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8384a6071324.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/trainer.md>
+- [Hugging Face Transformers · Tokenizer](raw/03f6648f-9edd-4162-bf48-05daf94e7058.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-0d462ba28e99.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/tokenizer.md>
+- [Hugging Face Transformers · Generation](raw/9b73d7eb-5c2a-4976-ab25-111ce9297d38.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-cf020becd499.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/text_generation.md>
+- [Hugging Face Transformers · Quantization](raw/2ced0246-65f0-4c7c-a000-2894a864778b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b333388c4a70.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/quantization.md>
+- [Hugging Face Transformers · Processors](raw/691f0be7-b4a0-4276-9776-5f2c72739558.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2e380f00b1a7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/processors.md>
+- [Hugging Face Transformers · Pipelines](raw/3055e063-2148-41fe-966d-fb6a8887a38c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-718f8a685b5f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/pipelines.md>
+- [Hugging Face Transformers · PEFT](raw/9590ace9-f537-469f-bdb2-dab83faad7f1.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fc94952b14ad.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/peft.md>
+- [Hugging Face Transformers · Model outputs](raw/4b54caac-e73a-4015-96e4-9d65bd121f40.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b2f84700b104.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/output.md>
+- [Hugging Face Transformers · Models](raw/2adaf795-e88a-462b-b695-a3dad1391719.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d59a666b082b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/model.md>
+- [Hugging Face Transformers · Logging](raw/4a2c07ed-9f3b-4b87-9698-71198e2c8d29.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-671ea9d02abb.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/logging.md>
+- [Hugging Face Transformers · Image processor](raw/dbcf19db-3222-406f-90ee-501fe1eb36bb.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c17f3d05cfca.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/image_processor.md>
+- [Hugging Face Transformers · ExecuTorch · executorch](raw/60eb34a5-e3df-4233-9eee-2eb2de382c43.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-955ee9ecf050.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/executorch.md>
+- [Hugging Face Transformers · DeepSpeed](raw/54dd912e-78d3-4aac-88a7-a732b93bd43e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-5687b65fc14f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/deepspeed.md>
+- [Hugging Face Transformers · Data collator](raw/0aef60ea-a3bc-423d-92b7-278801d7b5ed.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c2449bd29db6.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/data_collator.md>
+- [Hugging Face Transformers · Main Classes · Configuration](raw/811de2a3-cf3d-4772-9793-89cbe60c5799.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1251966d8de0.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/configuration.md>
+- [Hugging Face Transformers · Callbacks](raw/7cd5055c-7129-4c98-8ad7-d00273bf1e10.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7b4e4f63e803.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/callback.md>
+- [Hugging Face Transformers · Backbone](raw/e750bd8b-672d-4c5e-81ff-0aca984ea374.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-836c2068769a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/main_classes/backbones.md>
+- [Hugging Face Transformers · Optimizing LLMs for Speed and Memory](raw/e0a37872-f847-44c2-b8b1-e669e0072d82.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-36749d279c80.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/llm_tutorial_optimization.md>
+- [Hugging Face Transformers · Text generation](raw/b46afcd8-cead-4c44-b2ea-1c54b2819d1c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-359685fa2a00.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/llm_tutorial.md>
+- [Hugging Face Transformers · Kernels for training](raw/4305ae90-98e5-49a4-ae64-c2d29fab1833.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c83fb0a2ca58.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/kernels.md>
+- [Hugging Face Transformers · Intel GPU](raw/9c7d0bdd-9dac-4307-a72f-467363d32700.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-5f8bd743bb69.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/intel_gpu.md>
+- [Hugging Face Transformers · Intel Gaudi](raw/0e8673ed-79bb-4366-af6b-dd289fcfa58a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-eb451addc0fb.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/intel_gaudi.md>
+- [Hugging Face Transformers · Installation](raw/bc65b2d1-d6be-43a1-83bd-0fd82a47793e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-058934bc3983.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/installation.md>
+- [Hugging Face Transformers · Transformers](raw/a0854544-df27-4c8a-93f1-dcbbc1ebec7d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-97806b10ff30.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/index.md>
+- [Hugging Face Transformers · Image processors](raw/10081ca7-805a-48fb-9a33-f7af9ee3cf8a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-7feaef354255.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/image_processors.md>
+- [Hugging Face Transformers · Hyperparameter search](raw/d59da2a3-c99e-4be5-b7ff-3d947a2b1f14.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-24cbf5197e95.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/hpo_train.md>
+- [Hugging Face Transformers · Customizing model components](raw/d55d5225-27a4-4934-91af-6720ddd64fa9.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9528ef432053.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/how_to_hack_models.md>
+- [Hugging Face Transformers · Per-layer configurations](raw/2ac56e40-7ba5-4805-abb5-f2467c39f323.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-13f792cf67d3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/heterogeneous_configurations.md>
+- [Hugging Face Transformers · Hardware](raw/d7f29b7c-21ba-40e9-bee9-e4f537793cdd.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-555fffca88d9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/hardware.md>
+- [Hugging Face Transformers · Gradient checkpointing](raw/8505f7b5-ffed-4a44-b614-950492b0ac15.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-828220da2ef2.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/grad_checkpointing.md>
+- [Hugging Face Transformers · Gradient accumulation](raw/a5656732-0dc2-4a5d-b6f1-baab6dfc3874.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-be3f5b0728bf.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/grad_accumulation.md>
+- [Hugging Face Transformers · Google TPU](raw/ee740a1f-0f0c-4ddc-85fa-839b032ca1c9.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-af7585eb488e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/google_tpu.md>
+- [Hugging Face Transformers · Glossary](raw/d756de59-05b5-44b9-8216-7f0e9abee144.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-25fcfff31d4c.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/glossary.md>
+- [Hugging Face Transformers · Generation features](raw/3916da27-c73a-408c-a374-a874c24f2eda.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-fafff7f34425.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/generation_features.md>
+- [Hugging Face Transformers · Fusion mapping (experimental feature)](raw/47977f4e-c217-4215-8766-6f80702f29fe.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-19f16a51fa92.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/fusion_mapping.md>
+- [Hugging Face Transformers · FSDP2](raw/baa70790-0698-4e42-bbe0-c775c862e347.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-99b9828fbdaa.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/fsdp.md>
+- [Hugging Face Transformers · Feature extractors](raw/b2e0a846-41fd-4bcf-910f-4f76a6dd73e2.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-0b434b09a519.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/feature_extractors.md>
+- [Hugging Face Transformers · Tokenizers](raw/b00b2fa3-102d-4aa5-90ab-7962acdb8d35.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ce5315035a87.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/fast_tokenizers.md>
+- [Hugging Face Transformers · Quantizing exports](raw/57af8601-e1c1-4bd2-ac02-cbe2bc053497.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c67c42e0d3cc.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/exporters_quantization.md>
+- [Hugging Face Transformers · Extending the exporters](raw/3d1d084f-c5a4-4b62-9b05-c60a57aa47eb.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-1f7be6c2093b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/exporters_extend.md>
+- [Hugging Face Transformers · Exporters](raw/1a97ae17-8a97-41a3-bee3-a3dfafb041a6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-24c4212ff2e9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/exporters.md>
+- [Hugging Face Transformers · Experts backends](raw/e0f49b0c-0c78-4c35-990c-02a392e6bce5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f14a42bed29b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/experts_interface.md>
+- [Hugging Face Transformers · Expert parallelism](raw/5c7a8c40-ca90-41a3-9fbd-268224d18d79.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-511d61148efd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/expert_parallelism.md>
+- [Hugging Face Transformers · Ulysses sequence parallelism](raw/ebb1bc9b-a2a9-426a-9800-f74b2885da72.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-37a3b94d193e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/deepspeed_alst.md>
+- [Hugging Face Transformers · DeepSpeed ZeRO](raw/b53a4657-780e-414d-9f73-68def05e890b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-992322f99f81.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/deepspeed.md>
+- [Hugging Face Transformers · Debugging](raw/14c65341-ceb4-4bf4-8809-31ae5b4a71cf.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-67c3daed2c26.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/debugging.md>
+- [Hugging Face Transformers · DDP](raw/58588669-634f-447f-b25c-5802c705036b.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8e66e8fe449e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/ddp.md>
+- [Hugging Face Transformers · Data collators](raw/d50bb804-eb59-4210-80ed-ab9f81bd9211.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-a02a558af163.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/data_collators.md>
+- [Hugging Face Transformers · Customizing tokenizers](raw/eb83aa6c-4162-438b-b9fe-73ccfd4677e3.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-820ea6457c28.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/custom_tokenizers.md>
+- [Hugging Face Transformers · Customizing models](raw/e75c3c34-fc4e-4879-8180-f69574e54c56.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-80b8d27f4cd0.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/custom_models.md>
+- [Hugging Face Transformers · CPU](raw/b3b984f4-1b71-42e3-b7e4-fb5f4198991e.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ba6eb64f28bc.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/cpu.md>
+- [Hugging Face Transformers · Chat basics](raw/92de3fb4-b3a1-4df0-97d0-a35c889f9564.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c707b6b1b70a.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/conversations.md>
+- [Hugging Face Transformers · Continuous batching architecture](raw/999a76be-4137-4db9-8f5d-9e64b2c570eb.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-220cc5e646db.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/continuous_batching_architecture.md>
+- [Hugging Face Transformers · Continuous batching](raw/7aa24524-21ac-41d7-84e2-58b81cd66794.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-4ec5535b86dc.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/continuous_batching.md>
+- [Hugging Face Transformers · vLLM](raw/32cc79f9-265b-4056-81b9-c44aff7f7b4a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-3361f2641efe.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/vllm.md>
+- [Hugging Face Transformers · Unsloth](raw/f38ef2a1-91a2-4212-8b92-726c6c053d26.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-da5b50c0d7d7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/unsloth.md>
+- [Hugging Face Transformers · TRL](raw/815ac8e3-0894-4dc1-b7e7-220b5b8c1094.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-06e971933f89.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/trl.md>
+- [Hugging Face Transformers · Building a compatible model backend for inference](raw/567eba20-f169-41df-90cb-46903b01f915.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-222804c58432.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/transformers_as_backend.md>
+- [Hugging Face Transformers · torchtitan](raw/4d93a830-7bdd-4048-a8fb-7ed631447721.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6fff4d07b96e.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/torchtitan.md>
+- [Hugging Face Transformers · TensorRT-LLM](raw/e5cc6bfe-a02d-4428-9d30-95cbeafa4fef.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-ecbe4ac76677.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/tensorrt-llm.md>
+- [Hugging Face Transformers · SGLang](raw/8e23f65b-117a-4238-b9f8-0c3baec3183a.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2dd422c54ad3.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/sglang.md>
+- [Hugging Face Transformers · NeMo Automodel · nemo\_automodel\_pre](raw/b35b6e84-2a18-467a-b4b3-7437f5f647dd.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8462b0c83fcd.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/nemo_automodel_pretraining.md>
+- [Hugging Face Transformers · NeMo Automodel](raw/e37739f7-15c3-4faf-87dd-29c372819d58.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b62885066358.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/nemo_automodel_finetuning.md>
+- [Hugging Face Transformers · Nanotron](raw/774c790e-9bb5-4f68-ae8e-5c9e63f0f9c6.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6f18d1cbde02.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/nanotron.md>
+- [Hugging Face Transformers · MLX](raw/ffe48fab-1995-4622-8b45-db4021619814.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c424945584d2.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/mlx.md>
+- [Hugging Face Transformers · llama.cpp](raw/1250eb05-ccd3-4e9b-8624-3f0a5ce41d74.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-792609577493.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/llama_cpp.md>
+- [Hugging Face Transformers · LiteRT](raw/758cb140-6d8e-426d-b9f7-9b5d73dec2f8.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-f5df62ebb388.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/litert.md>
+- [Hugging Face Transformers · ExecuTorch](raw/d2c13e6f-bdaa-4aee-8e6b-34b14f617517.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b925a148eb13.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/executorch.md>
+- [Hugging Face Transformers · Candle](raw/d695a1f5-25df-409d-b0ce-b95172c85a16.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-d82a141af81f.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/candle.md>
+- [Hugging Face Transformers · Axolotl](raw/18471e2d-050e-4296-8f0c-77f2b215a921.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-9e72e82367a0.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/community_integrations/axolotl.md>
+- [Hugging Face Transformers · Writing a chat template](raw/1727a5e0-1bf8-4118-bf66-1632600fcf33.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-16d052b542fb.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_templating_writing.md>
+- [Hugging Face Transformers · Multimodal chat templates](raw/e588d085-4c29-4ffd-9918-f833c126deeb.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-c46e6c6cdbad.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_templating_multimodal.md>
+- [Hugging Face Transformers · Response Parsing](raw/1388aed6-ac5a-4ede-8aa9-eed07932d948.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8a7945bfd3b5.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_response_parsing.md>
+- [Hugging Face Transformers · Tool use](raw/f08a3231-71f1-449e-bea7-8d82c2663790.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-23c00bd080a5.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_extras.md>
+- [Hugging Face Transformers · Chat message patterns](raw/412300d6-28eb-460a-a798-6cff70bd014d.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-8a3093b31e73.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_content_patterns.md>
+- [Hugging Face Transformers · How caching works](raw/6ffef2ea-d114-4f1a-bafd-64b7447bf0b9.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-02ff21ae89f4.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/cache_explanation.md>
+- [Hugging Face Transformers · Backbones](raw/15f30edb-946e-4d3f-a271-693851224653.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2fccf77860ec.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/backbones.md>
+- [Hugging Face Transformers · AWS Trainium](raw/29520d43-1da0-4bc3-8386-d4620dbd183c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-87efff7615b9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/aws_trainium.md>
+- [Hugging Face Transformers · Auto-generating docstrings](raw/7a1d79af-9f1c-4437-a193-e21f3da8852c.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-362ecd9b1d49.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/auto_docstring.md>
+- [Hugging Face Transformers · Attention backends](raw/bec98237-40ae-45c6-8bf7-9859c4c7a1d5.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-be5e79fdf6f7.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/attention_interface.md>
+- [Hugging Face Transformers · Assisted decoding](raw/0782431e-241f-4582-b93f-f319bcdb5954.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-4369bfd267ac.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/assisted_decoding.md>
+- [Hugging Face Transformers · Apple Silicon](raw/817ac3cb-7ad3-47e6-bd9a-7eb90e9885be.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-6830d9211ce9.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/apple_silicon.md>
+- [Hugging Face Transformers · AMD GPU](raw/59b7b08c-f9e7-48fc-9af3-8532e87cf8fa.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-b23e1a5d0345.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/amd_gpu.md>
+- [Hugging Face Transformers · Add vision processing components](raw/4c30bc3a-3a3b-4438-bc8c-fa627975b470.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-294d94b0590b.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/add_vision_processing_components.md>
+- [Hugging Face Transformers · Adding a new pipeline](raw/af2d9cdc-d64e-405c-8c6d-a080e13ea810.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-3430fafc48ae.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/add_new_pipeline.md>
+- [Hugging Face Transformers · Legacy model contribution](raw/b14033de-1818-4c32-a5da-15fb38bb1cd2.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-2f62c95aa5ed.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/add_new_model.md>
+- [Hugging Face Transformers · Add audio processing components](raw/2fcd385a-0532-4722-a078-89da21d5aa22.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-11852f2ee737.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/add_audio_processing_components.md>
+- [Hugging Face Transformers · Accelerate](raw/aea1619f-eca9-473b-b5a2-83acf3ef0368.md) · 原文摘录 · [归档原件](../starter/originals/doc-hf-380cc54d8570.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/accelerate.md>
+- [Ollama · Windows](raw/7db09142-fcd4-4dda-9b34-1a94aa10605b.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-3e0634bf8cfc.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/windows.mdx>
+- [Ollama · Troubleshooting](raw/afaf2ae4-6ba5-4b21-acb4-aab1cdaf416e.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-0631977b3a29.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/troubleshooting.mdx>
+- [Ollama · Template](raw/60fa7f05-7a37-480a-9b80-3bd3055feea9.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-d122b587a627.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/template.mdx>
+- [Ollama · Quickstart](raw/061604e7-6d7d-4357-9a6c-4d04f85e6b8e.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-f1db7c587c0f.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/quickstart.mdx>
+- [Ollama · macOS](raw/f16bb857-1800-4061-baee-5b1f727ed2a8.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-895a3933bb8d.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/macos.mdx>
+- [Ollama · Linux](raw/06272f28-52bf-44bd-9388-703c7036502e.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-7eb61b70884c.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/linux.mdx>
+- [Ollama · VS Code](raw/2495781c-73a0-45db-bebf-41af9475a409.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-8c00141880cf.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/vscode.mdx>
+- [Ollama · Pi](raw/d4112848-30ef-4050-8980-2d35ae7a83a5.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-98dd6dd3052d.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/pi.mdx>
+- [Ollama · OpenClaw](raw/b4dd6dbc-ef75-4c33-b367-d314077a36c2.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-8fb7009de9d5.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/openclaw.mdx>
+- [Ollama · NemoClaw](raw/cd2d60bd-1011-42bd-b8bf-86d39a865b9a.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-3f400fe82f4d.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/nemoclaw.mdx>
+- [Ollama · n8n](raw/4823a2ce-d95f-4822-abec-97e5bc050aed.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-239bf8e5585c.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/n8n.mdx>
+- [Ollama · marimo](raw/ede93ef6-ffd3-4544-ac6e-f62ec33f2a72.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-80663f755e68.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/marimo.mdx>
+- [Ollama · Hermes Agent](raw/ce31bf3d-ec2c-4bf7-a478-c3202e2b31a3.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-c0a009891013.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/hermes.mdx>
+- [Ollama · Hermes Desktop](raw/541facb5-1ab8-4fbc-8f17-6d521c57a93f.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-8d47618d54b8.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/hermes-desktop.mdx>
+- [Ollama · DeepSeek Harness](raw/077544aa-879d-445d-8e01-ab1bd6623d77.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-4feb0047d47b.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/deepseek-harness.mdx>
+- [Ollama · Copilot CLI](raw/b917081e-99aa-48fe-8f4f-8e5bfe2b9534.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-7b02cd187e20.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/copilot-cli.mdx>
+- [Ollama · Codex CLI](raw/356b151b-0692-451b-a911-7e1cfc56c747.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-aa06b773f415.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/codex.mdx>
+- [Ollama · Cline CLI](raw/85c23934-d538-478b-be72-10b24240a145.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-9c45775fbbb2.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/cline-cli.mdx>
+- [Ollama · Claude Desktop](raw/b8763ccf-12a9-4a8b-ab35-21d827bba001.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-f2e588148451.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/claude-desktop.mdx>
+- [Ollama · Claude Code](raw/88c73e54-2173-4d16-bf7b-b2980a0a7a16.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-b898a30d7201.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/claude-code.mdx>
+- [Ollama · ChatGPT Desktop](raw/b52c6a7f-ae9e-4464-9559-a1da5e799f84.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-a982c26a4a93.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/integrations/chatgpt.mdx>
+- [Ollama · Importing a Model](raw/3aa3dba5-eb24-4894-8239-5a00dd0ec74c.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-3f8d66fce40a.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/import.mdx>
+- [Ollama · Hardware support](raw/45aa598c-215c-4722-a172-7aec1f18a0df.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-651a5645e11e.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/gpu.mdx>
+- [Ollama · Local FAQ](raw/c4b93c29-86fb-4df3-bb71-7810aabc74ef.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-5cbca333c2bd.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/faq.mdx>
+- [Ollama · Development](raw/be42f527-d318-4259-8948-a2b3a2b51b87.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-97db29a79153.md) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/development.md>
+- [Ollama · Models](raw/3cc214f7-2d0c-4053-b392-504a22186330.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-9986d1250ed4.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/cloud/models.mdx>
+- [Ollama · Cloud FAQ](raw/a5a8b52f-4e0c-490c-838e-c8e8b480fa88.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-113107b89211.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/cloud/faq.mdx>
+- [Ollama · Creating an API key](raw/906ec142-3c48-451e-a061-3fc99ee90030.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-9ff0b4b00d46.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/cloud/api.mdx>
+- [Ollama · Cloud](raw/37157d06-cb5f-4132-bb28-08a333951942.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-2843172c8ba7.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/cloud.mdx>
+- [Ollama · CLI Reference](raw/14a4fbbe-218f-4326-8521-fd5466a1ea1f.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-6a56a3861d88.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/cli.mdx>
+- [Ollama · Web search](raw/70f5c43d-9539-48ef-a69a-b4bdb03889e3.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-e04d901e4e21.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/web-search.mdx>
+- [Ollama · Tool calling](raw/75c3f875-07b1-4623-bd41-aea40ce33667.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-0100722eb777.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/tool-calling.mdx>
+- [Ollama · Thinking](raw/abd2cbdc-db5c-422f-84df-a3216867b0f5.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-d7314241d26d.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/thinking.mdx>
+- [Ollama · Speech](raw/79c3fad8-6e22-48de-ac8c-88157f8e9670.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-98aeb6fdbf82.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/speech.mdx>
+- [Ollama · Decision](raw/505ce3f3-28b1-47aa-8126-c0ab84600126.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-322323f1ea46.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/decision.mdx>
+- [Ollama · Usage](raw/49de2f68-7fe4-4d96-82b3-f7edf94d7b8f.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-ac37c8bb04a0.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/usage.mdx>
+- [Ollama · Api · Introduction](raw/be7fad44-60ef-4f11-84b0-c9ad954a380d.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-f91d9617d875.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/introduction.mdx>
+- [Ollama · Errors](raw/db094dea-260c-472f-88ca-76bd638c66ea.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-238cb2f70328.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/errors.mdx>
+- [Ollama · Cloud usage](raw/4709f535-9861-4cb6-932d-d4a628446675.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-c28d82be00e7.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/cloud-usage.mdx>
+- [Ollama · Balance](raw/bc4c6f0e-ab05-4d79-b5a0-a9c8ca339ae9.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-d4aa5b9e25d6.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/balance.mdx>
+- [Ollama · Authentication](raw/e4057c2d-b0f6-4be7-a261-72cd0e104ab2.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-8bf695e327df.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/authentication.mdx>
+- [Ollama · Anthropic compatibility](raw/77a3970f-f957-4d92-8a2a-ce63e453304d.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-c6670e2e4cea.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/anthropic-compatibility.mdx>
+- [Ollama · API](raw/a218d915-e1aa-4f66-9065-c9884d910509.md) · 原文摘录 · [归档原件](../starter/originals/doc-ollama-9eddf4dc51bf.md) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api.md>
+- [LlamaIndex · Question-Answering (RAG)](raw/61b112f5-05f9-4153-9295-9a50a1f57481.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a46e14b99191.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/q_and_a.md>
+- [LlamaIndex · Prompting](raw/293e077c-1583-4eda-b79a-d6e1fe30327a.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-6a05ea5a0c71.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/prompting.md>
+- [LlamaIndex · Multi-modal](raw/da66127d-f005-400b-80c4-6213823128c5.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-84ea4ceedf62.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/multimodal.md>
+- [LlamaIndex · Fine-tuning · fine\_tuning](raw/d4da5042-aa56-498b-8679-e99c9443d569.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-41e87f762fae.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/fine_tuning.md>
+- [LlamaIndex · Structured Data Extraction](raw/33dbb16b-c86f-4050-b4b7-f6d4eccedfbe.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-0b2fe79cd30e.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/extraction.md>
+- [LlamaIndex · Chatbots](raw/abcd8d7b-bec3-48d5-b09a-dac825281074.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-422c65dbeaf9.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/use_cases/chatbots.md>
+- [LlamaIndex · Using LLMs · using\_llms](raw/390d7494-34b0-4720-ac1d-831ced4039e0.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-4b1f84e8fe97.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/using_llms.mdx>
+- [LlamaIndex · Tracing and Debugging](raw/c699efe6-958f-451f-aee0-0b111aff3b8e.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-fa5d0678f43b.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/tracing_and_debugging/tracing_and_debugging.md>
+- [LlamaIndex · Storing · index](raw/8703b52b-8a17-4bb0-90ab-8593ea40f2c3.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-e0a547960065.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/storing/index.mdx>
+- [LlamaIndex · Querying · index](raw/35286714-2165-404f-9358-ae0bb24a425a.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-eb15103a9a4d.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/querying/index.mdx>
+- [LlamaIndex · Finding Data Connectors](raw/ad224c83-bba0-4167-aafe-d023e4e22b8b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-165381d52696.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/loading/llamahub.md>
+- [LlamaIndex · Loading from LlamaParse](raw/f5b5c23b-6298-44bf-bb9a-c49be8b7615f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-cc2c71f59a49.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/loading/llamacloud.md>
+- [LlamaIndex · Loading Data (Ingestion)](raw/4fb588db-2273-4809-9776-1c4550aed0bb.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-2daff49a23cc.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/loading/index.md>
+- [LlamaIndex · Indexing · index](raw/91dc59d9-3791-4606-8598-53875d4fceeb.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ba81c8610e78.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/indexing/index.mdx>
+- [LlamaIndex · Introduction to RAG](raw/04bcc9cc-bf3f-4bd3-a13c-d76d873d72fe.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-bc9b0f46c59a.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/rag/index.mdx>
+- [LlamaIndex · Structured Data](raw/55816d5f-909c-4e98-833b-33e73f5a1f77.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-739c5a8257da.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/structured_data/index.md>
+- [LlamaIndex · A Guide to Extracting Terms and Definitions](raw/15b77d9f-309b-41f8-adb2-54280afed01d.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-d89cc5dad3ff.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/q_and_a/terms_definitions_tutorial.md>
+- [LlamaIndex · Q&A patterns](raw/5e70b2cf-b95f-4ac4-94a8-ea962aa02026.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-2085a41e4810.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/q_and_a/index.md>
+- [LlamaIndex · Putting It All Together](raw/fd60aad3-85af-4872-8c8c-57c018c94db0.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-80140817ec25.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/index.md>
+- [LlamaIndex · How to Build a Chatbot](raw/89c91d30-4aa9-4f62-8e1b-2ad9db207eaf.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-3278488580db.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/chatbots/building_a_chatbot.md>
+- [LlamaIndex · Full-Stack Web Application](raw/0cb432ad-fc54-4a20-9112-9cce9ce15675.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-403e1997cd41.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/apps/index.md>
+- [LlamaIndex · A Guide to Building a Full-Stack LlamaIndex Web App with Delphic](raw/5fdcd126-3d19-4e7f-9a4f-78478483fbf4.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-fa5970b607aa.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/apps/fullstack_with_delphic.md>
+- [LlamaIndex · A Guide to Building a Full-Stack Web App with LLamaIndex](raw/0fad91ae-5e1f-4ca9-acad-25226d77d159.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-dfe2771eff3f.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/apps/fullstack_app_guide.md>
+- [LlamaIndex · Agents · agents](raw/e199ab08-218e-48a0-bad2-dcb9a7d7660b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-d2a3e5598159.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/putting_it_all_together/agents.md>
+- [LlamaIndex · Privacy and Security](raw/eef852b2-4b48-4769-afea-828a76c74464.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-c2f8e5fe00dc.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/privacy.md>
+- [LlamaIndex · Building an LLM application](raw/23eafdd9-d1c3-44ec-9c4c-99f4046f66dc.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-0da49e764150.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/index.mdx>
+- [LlamaIndex · Structured Prediction](raw/2fafbf5c-a1df-446c-b07a-c2baf12f014f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-c468a38110cd.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/extraction/structured_prediction.md>
+- [LlamaIndex · Using Structured LLMs](raw/5622761b-f667-417b-ac57-1151be39fff1.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-b746db01c6c1.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/extraction/structured_llms.md>
+- [LlamaIndex · Structured Input](raw/89e59574-1bab-4605-b40c-6a100c1a3977.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-af20751f75f0.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/extraction/structured_input.md>
+- [LlamaIndex · Low-level structured data extraction](raw/f6d564fb-b973-47e0-9b70-86fb57d2d3a5.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-b66a253414c1.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/extraction/lower_level.md>
+- [LlamaIndex · Introduction to Structured Data Extraction](raw/06dbd823-e539-4ec4-8507-d557966b5dd5.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-c943161790ac.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/extraction/index.md>
+- [LlamaIndex · Evaluating](raw/0c84aafc-6dab-45d8-8065-54dee731fb19.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-f9a0f285ba64.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/evaluating/evaluating.md>
+- [LlamaIndex · Cost Analysis](raw/f7050050-91a5-48c8-959f-4428eaf90e7f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-88ed7cb91ae3.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/evaluating/cost_analysis/index.md>
+- [LlamaIndex · Using existing tools](raw/3079e98a-de60-48e2-b1a5-5baffe263b62.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-c6c6158db9f8.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/tools.md>
+- [LlamaIndex · Using Structured Output](raw/5a425e06-01a0-4e8c-8129-408b8bde9740.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-73b28dc1b966.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/structured_output.md>
+- [LlamaIndex · Streaming output and events](raw/441616f4-fda9-400e-ab31-a739c5c99818.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-11f9462a0c33.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/streaming.mdx>
+- [LlamaIndex · Maintaining state](raw/8ca3068e-8261-4e52-8e0b-b3eed2cb4fa6.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-3852b0f0ad45.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/state.md>
+- [LlamaIndex · Multi-agent patterns in LlamaIndex](raw/4fa099c5-8145-42fa-a663-3accd196ce6b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-18455d37732f.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/multi_agent.md>
+- [LlamaIndex · Building an agent](raw/36fe2b07-e3b1-4e91-ae0c-862ab79e0dd8.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-e5b9d9a69281.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/index.mdx>
+- [LlamaIndex · Human in the loop](raw/bc6d2b1a-ee6d-47d8-ae12-e52eaab12b0d.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-0404bb1d00be.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/understanding/agent/human_in_the_loop.md>
+- [LlamaIndex · RAG Failure Mode Checklist](raw/d9c39c3f-a8e4-49ea-9eb9-1f3732f8e424.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-385f013a4b9d.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/rag_failure_mode_checklist.md>
+- [LlamaIndex · Building Performant RAG Applications for Production](raw/d92c7ea0-40c5-4819-900e-a4aeed4dc453.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-499b6b6c0a25.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/production_rag.md>
+- [LlamaIndex · Fine-tuning](raw/d3f39c5d-4877-4bf5-93db-b739b8ab5e8e.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-abcec5693183.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/fine-tuning/fine-tuning.md>
+- [LlamaIndex · Evaluation](raw/c4091fdf-e513-4bf1-a41b-b01505e15f74.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-62ae7f079f3e.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/evaluation/evaluation.md>
+- [LlamaIndex · End-to-End Evaluation](raw/f96a1ab8-99cb-4b19-bc20-554f9f632c8e.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-01d30607e8dd.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/evaluation/e2e_evaluation.md>
+- [LlamaIndex · Component Wise Evaluation](raw/6bd516eb-93b4-4005-ab4f-7b45b42b6dce.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-9d885cf6f487.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/evaluation/component_wise_evaluation.md>
+- [LlamaIndex · Writing Custom Modules](raw/34ca7f37-926d-4e16-8676-71b9cf1566a6.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-510194423dd7.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/custom_modules.md>
+- [LlamaIndex · Building RAG from Scratch (Lower-Level)](raw/05cd8b74-5845-49de-ba76-e9c7fb37cb4c.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-f5bffd7ffb74.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/building_rag_from_scratch.md>
+- [LlamaIndex · Basic Strategies](raw/5d5d0b86-597d-432b-a6da-e62e95fd232b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-34fc54060979.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/basic_strategies/basic_strategies.md>
+- [LlamaIndex · Agentic strategies](raw/c2f809d3-8a9c-45d3-8413-d4e589fb99c9.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-19ed63641158.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/agentic_strategies/agentic_strategies.md>
+- [LlamaIndex · Query Transformations](raw/f35cd49a-e3c0-476e-a73d-3970a6b6896a.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-fdd8ffc39dca.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/advanced_retrieval/query_transformations.md>
+- [LlamaIndex · Advanced Retrieval Strategies](raw/a51b2a40-273e-4fb1-a4e8-dddaae7c1164.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ada95eac3906.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/optimizing/advanced_retrieval/advanced_retrieval.md>
+- [LlamaIndex · Configuring Settings](raw/8031c64d-7846-49ba-a0a6-05514e2110a1.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-6eb9c3d5c215.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/supporting_modules/settings.mdx>
+- [LlamaIndex · Index Stores](raw/23844512-0a1f-46f2-859c-c51e2f7d2eb1.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-49456bcbf0f2.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/index_stores.md>
+- [LlamaIndex · Storing](raw/c870c2b6-9b58-4c69-8581-8b8e40b4d1e9.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-51c49ccc6fbc.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/index.md>
+- [LlamaIndex · Document Stores](raw/e1e894e9-2519-407f-8fef-8068130c5456.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ecb5bf4d5145.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/docstores.md>
+- [LlamaIndex · Customizing Storage](raw/39a55c5b-73b5-47a1-816e-e06da3b8575c.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ab4f732c260c.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/customization.md>
+- [LlamaIndex · Chat Stores](raw/062a41db-f086-4111-bd6b-866a1b2172b8.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-b82f5dd17299.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/chat_stores.md>
+- [LlamaIndex · (Deprecated) Query Engines + Pydantic Outputs](raw/0f788136-8577-40d7-b4a0-cccab6d28c2f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1c36c618f125.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/structured_outputs/query_engine.mdx>
+- [LlamaIndex · Pydantic Programs](raw/4ef4be77-c03d-4a7c-adbf-20dad8754986.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-e8fbe6b9919e.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/structured_outputs/pydantic_program.mdx>
+- [LlamaIndex · Output Parsing Modules](raw/24a7a9cb-7d87-4f67-8430-6f6583134af4.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-d4dd5f6147f5.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/structured_outputs/output_parser.md>
+- [LlamaIndex · Structured Outputs](raw/db59f3a6-0422-40cc-8964-208ccef76451.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-7e5b8810eb9d.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/structured_outputs/index.md>
+- [LlamaIndex · Routers](raw/b85a594b-ea89-4dd3-9962-2febf779653e.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-59924240ce06.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/router/index.md>
+- [LlamaIndex · Retriever Modules](raw/9717ddb7-a091-4298-83e4-0c9d08d5ec54.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-abc1500c41ee.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/retriever/retrievers.md>
+- [LlamaIndex · Retriever](raw/8eb44d93-3ce2-48f9-bf9f-4e7b2c89ab48.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a63d16d69dae.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/retriever/index.mdx>
+- [LlamaIndex · Response Synthesis Modules](raw/f9f83017-5af2-4a5c-8ab0-fe2c3b5cb279.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-461a8c6fc436.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/response_synthesizers/response_synthesizers.md>
+- [LlamaIndex · Response Synthesizer](raw/14b53aec-b248-42b0-9589-5bcc492e20f7.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-eb6b99a80f8c.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/response_synthesizers/index.mdx>
+- [LlamaIndex · Node Postprocessor Modules](raw/baa998c5-2fa7-4a58-9ea8-4240a46d4f59.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-663ed3cceb1a.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/node_postprocessors/node_postprocessors.md>
+- [LlamaIndex · Node Postprocessor](raw/5fca0559-b309-4979-904c-9b16a0a694e4.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-9b5e2fe0654c.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/node_postprocessors/index.mdx>
+- [LlamaIndex · Querying](raw/a755b649-c3e1-427f-b9bf-58c5a0249271.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-25538c9742bd.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/querying/index.md>
+- [LlamaIndex · Instrumentation](raw/26e90b52-286f-4209-a2d1-0936149b311d.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-68186472e15c.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/observability/instrumentation.md>
+- [LlamaIndex · Observability](raw/07701785-6844-4c30-88a8-75af447c8fb0.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-54f3f2a941d4.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/observability/index.md>
+- [LlamaIndex · Callbacks](raw/b0f37dd6-6e1f-465b-99a4-5c56370b10b5.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-3e84e2b76ab6.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/observability/callbacks/index.md>
+- [LlamaIndex · Prompt Usage Pattern](raw/7dc3626d-9a01-4502-989a-e01ab52d74c6.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-02b4e05ce38b.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/prompts/usage_pattern.md>
+- [LlamaIndex · Prompts](raw/10822627-063d-43ca-9458-73a173b9bc4f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-2e9180264d76.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/prompts/index.md>
+- [LlamaIndex · Multi-modal models](raw/603113c2-9483-4601-b75d-3760051c140f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1b283116e871.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/multi_modal.md>
+- [LlamaIndex · Customizing LLMs within LlamaIndex Abstractions](raw/f6d88c13-3062-496b-be56-c0ccc9e89c6b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-520cf0c591c0.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/llms/usage_custom.md>
+- [LlamaIndex · Available LLM integrations](raw/198473ab-983c-4e0d-99e8-925de18a2398.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-7ff42439d83d.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/llms/modules.md>
+- [LlamaIndex · Using local models](raw/226a002f-47c3-40e4-8571-dcc4410aa121.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-c56556b50ff9.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/llms/local.md>
+- [LlamaIndex · Using LLMs](raw/453f6a60-eb2d-4ea2-8ad5-b3f436a0b7e1.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ff4f08c8c259.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/llms.md>
+- [LlamaIndex · LlamaCloud MCP Servers & Tools](raw/acdbac76-cfbf-42b2-9ae6-020a15b6ef59.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-0166da38d6b2.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/mcp/llamacloud_mcp.md>
+- [LlamaIndex · Model Context Protocol (MCP)](raw/265a93e4-af8c-4cdd-9347-e66954e84d4f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1226703e7e03.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/mcp/index.md>
+- [LlamaIndex · SimpleDirectoryReader](raw/92705614-468e-4c14-a729-3c3a3448df7a.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-41899a2ed423.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/simpledirectoryreader.md>
+- [LlamaIndex · Node Parser Modules](raw/c10f0750-7677-431d-8c08-4c7fb9e54f62.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-baa3ec24a861.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/node_parsers/modules.md>
+- [LlamaIndex · Node Parser Usage Pattern](raw/a80988a3-96b1-4bb2-8a5c-8401f6b9453e.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-15def85f9644.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/node_parsers/index.md>
+- [LlamaIndex · Transformations](raw/a10425bd-5fd0-40e3-be0b-637f54c8371d.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1f72884cde2f.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/ingestion_pipeline/transformations.md>
+- [LlamaIndex · Ingestion Pipeline](raw/be97c0ad-af11-4ba8-b330-2ee4a7399ebf.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-931f3ac3a550.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/ingestion_pipeline/index.md>
+- [LlamaIndex · Defining and Customizing Nodes](raw/51231bd6-6cae-4033-85b2-906cb1fa5589.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-29ff8511b377.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_nodes.md>
+- [LlamaIndex · Metadata Extraction Usage Pattern](raw/12793ed1-76f0-4d77-a2db-70243910e3c7.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a7442b3c52b4.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_metadata_extractor.md>
+- [LlamaIndex · Defining and Customizing Documents](raw/561ee0b0-c031-406e-9d4d-1c72999f715b.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1b42f776c25d.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/usage_documents.md>
+- [LlamaIndex · Documents / Nodes](raw/21cb76be-99d4-4159-87e8-d5e3996e1cca.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-402bab176726.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/documents_and_nodes/index.md>
+- [LlamaIndex · Module Guides · modules](raw/c64e1b27-bbe7-45e4-af86-8152c4318f13.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a17ccf989e91.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/connector/modules.md>
+- [LlamaIndex · Data Connectors](raw/0a2e0d3c-b4de-4f14-b590-e3a450e8ead3.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-2eed57332d6d.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/connector/index.mdx>
+- [LlamaIndex · Using VectorStoreIndex](raw/06ff72fd-a7d5-48f4-b5fa-287fab053eef.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-93df604a5aa6.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/vector_store_index.mdx>
+- [LlamaIndex · LlamaCloudIndex + LlamaCloudRetriever](raw/e5160ade-ba29-4944-aa61-0ed6253d5577.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-8d89062ef638.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/llama_cloud_index.md>
+- [LlamaIndex · Indexing](raw/e16febf4-7b17-46f4-ab59-5fc2ae058a92.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-f088120c2221.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/index.md>
+- [LlamaIndex · Component Guides](raw/5ad592b3-f2a9-4cee-954f-ffea43de3fef.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-9e31b15915e6.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/index.md>
+- [LlamaIndex · Usage Pattern (Response Evaluation)](raw/7281fd66-23d5-45e6-aa2b-dad96cb7e7b3.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-de826282b199.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/evaluating/usage_pattern.md>
+- [LlamaIndex · Evaluating Evaluators with \`LabelledEvaluatorDataset\`'s](raw/5a45d36e-10d3-4685-8876-3bdfb5dbc4ff.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-fdb490ccd019.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/evaluating/evaluating_evaluators_with_llamadatasets.md>
+- [LlamaIndex · Contributing A \`LabelledRagDataset](raw/daeb1bae-d903-4d52-8053-d1ebca7d1864.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-8ed6c5ab486e.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/evaluating/contributing_llamadatasets.md>
+- [LlamaIndex · Query Engine · Usage Pattern](raw/c9267043-379b-4c57-8981-3c868e9207b7.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-4e51e5b32e36.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/query_engine/usage_pattern.mdx>
+- [LlamaIndex · Streaming](raw/13a7ef94-bcf1-4b70-b209-f7a8776d7d07.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a9a27d8ba307.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/query_engine/streaming.md>
+- [LlamaIndex · Response Modes](raw/56da08aa-d771-4ade-addd-24f246bdf0ca.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1220f67ffe32.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/query_engine/response_modes.md>
+- [LlamaIndex · Module Guides](raw/4699478c-60ad-4c55-bf84-950ec340dca1.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-b5efb06eb8fb.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/query_engine/modules.md>
+- [LlamaIndex · Chat Engines · Usage Pattern](raw/a9109f9e-aef2-400c-8768-b9e68d2d2c27.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-fe4de72594f7.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/chat_engines/usage_pattern.mdx>
+- [LlamaIndex · Chat Engine](raw/067e2e3b-ae75-43b5-a946-f90d704cdb9a.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-6bd485ffdef5.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/chat_engines/index.mdx>
+- [LlamaIndex · Tools](raw/a8c2eba3-2c2a-4810-ae0d-bee1f01ef7df.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-bbcf4e09c4eb.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/agents/tools.md>
+- [LlamaIndex · Memory](raw/df9005de-2cec-41d9-8ef0-f30add18d573.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-9dcdfc96f313.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/agents/memory.mdx>
+- [LlamaIndex · Agents](raw/4cf95431-9be0-406a-a19a-db5c4587d778.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-24073b37db6c.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/deploying/agents/index.mdx>
+- [LlamaIndex · Starter Tutorial (Using Local LLMs)](raw/aa4b381e-8adf-4026-accd-090fdd453431.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-ea8a4e7ab331.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/starter_example_local.mdx>
+- [LlamaIndex · Starter Tutorial (Using OpenAI)](raw/a77705ae-8f4a-47da-a5af-3b36c8a01705.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-e9763557dccc.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/starter_example.mdx>
+- [LlamaIndex · How to read these docs](raw/ffa494d0-f101-4cea-b1db-52c6f1d057c8.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-950dea847e6c.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/reading.md>
+- [LlamaIndex · Installation and Setup](raw/cba79371-8c09-4802-9ba9-a9f540ba395c.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-6b2598e67bc4.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/installation.mdx>
+- [LlamaIndex · Frequently Asked Questions (FAQ)](raw/cf1cfae0-b26f-44aa-9238-086776708ec2.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-8c31e3a8df03.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/faq.mdx>
+- [LlamaIndex · Discover LlamaIndex Video Series](raw/b0f7e108-f814-409d-91db-068ee3dac58f.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-1299dbf683cf.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/discover_llamaindex.md>
+- [LlamaIndex · High-Level Concepts](raw/729077fd-e706-45c6-b07b-8babba6814eb.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-808af1ee1fc6.mdx) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/concepts.mdx>
+- [LlamaIndex · Async Programming in Python](raw/71debb20-e5ce-4b03-9e5f-ad289deb3f79.md) · 原文摘录 · [归档原件](../starter/originals/doc-llamaindex-a37cd6ec4bda.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/getting_started/async_python.md>
+- [GraphRAG · Visualizing and Debugging Your Knowledge Graph](raw/f5d34b8b-d878-4060-8f81-94009f7ac8bb.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-236b2d2ec93d.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/visualization_guide.md>
+- [GraphRAG · Question Generation ❔](raw/a94db9fd-d4fb-4a0e-8171-8e3a50fe49dd.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-c928844546d4.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/query/question_generation.md>
+- [GraphRAG · Manual Prompt Tuning ⚙️](raw/7c57bcc7-d761-4e68-bc56-5d046dbba491.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-2c9add6af742.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/prompt_tuning/manual_prompt_tuning.md>
+- [GraphRAG · Auto Prompt Tuning ⚙️](raw/cfae0451-7ca5-4cd3-8184-8b99b70904d0.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-a3d01fe78a6d.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/prompt_tuning/auto_prompt_tuning.md>
+- [GraphRAG · Indexing Dataflow](raw/931db826-8e03-43b8-bbe2-0ddb68f28781.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-2933c55aeec7.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/default_dataflow.md>
+- [GraphRAG · Bring Your Own Graph](raw/c7353ac7-1ecf-4cc7-a680-6b8d87bac24e.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-dab99c7083aa.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/byog.md>
+- [GraphRAG · Welcome to GraphRAG](raw/06f7c051-cfe7-4206-9d71-f906f3435c83.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-b4d68dc855d0.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index.md>
+- [GraphRAG · Getting Started](raw/9c45177d-b787-4732-8f2d-b780bb7f183f.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-8d4739681f34.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/get_started.md>
+- [GraphRAG · Development Guide](raw/cce5f65e-021b-448c-aadb-b19a3318c643.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-9282a1b3562c.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/developing.md>
+- [GraphRAG · Default Configuration Mode (using YAML/JSON)](raw/41205225-cbed-4842-ab42-906c1069490f.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-5c42a62d1191.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/config/yaml.md>
+- [GraphRAG · Language Model Selection and Overriding](raw/e81588e0-54e3-4b80-8064-d19945611564.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-45d63f825803.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/config/models.md>
+- [GraphRAG · Configuring GraphRAG Indexing](raw/fe80c51b-d3b1-4eb6-b5be-52e74f55fca9.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-669b053520bf.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/config/init.md>
+- [GraphRAG · Blog Posts](raw/1d26fe17-e11c-4bf7-a1e1-c587dcc96aff.md) · 原文摘录 · [归档原件](../starter/originals/doc-graphrag-b0a871220b5b.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/blog_posts.md>
+- [Transformers 问答任务](raw/93949365-5442-402e-bdab-cb10368d2f4d.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-32.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/tasks/question_answering.md>
+- [Transformers 推理管线](raw/fd17360b-db20-4841-abeb-36869e7223ef.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-31.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/pipeline_tutorial.md>
+- [Transformers 聊天模板](raw/3d3041bb-5d92-4556-826f-d42ea167a51b.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-30.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/chat_templating.md>
+- [Transformers 的生成策略](raw/01e9ae3e-2522-4b44-8ae3-6c041a2e6aca.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-29.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/generation_strategies.md>
+- [Transformers 的 KV 缓存](raw/bab5b8c9-91b1-4a41-b725-1ac99abdf466.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-28.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/kv_cache.md>
+- [Transformers 的 DPR 模型](raw/ac2f533d-ff71-4c65-875d-a19af8a50d55.md) · 中文编译笔记 · [归档原件](../starter/originals/hf-27.md) · <https://github.com/huggingface/transformers/blob/ca4581c4421db872b9d94e3bcbde7a08def16718/docs/source/en/model_doc/dpr.md>
+- [Ollama Modelfile](raw/084d0044-e466-4d4f-91d9-95cf5b0aba0e.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-26.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/modelfile.mdx>
+- [Ollama API 流式响应](raw/d3d5b551-d19a-460e-98f5-3e1c7d6f6942.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-25.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/streaming.mdx>
+- [Ollama 上下文长度](raw/4e90d62a-1316-411c-9a5b-3d306335778b.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-24.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/context-length.mdx>
+- [Ollama 文本嵌入](raw/61e3c6b8-a2bf-4657-b241-db23107a22f7.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-23.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/embeddings.mdx>
+- [Ollama 结构化输出](raw/b14376a5-73a0-4db0-b909-314abe300349.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-22.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/capabilities/structured-outputs.mdx>
+- [Ollama 的 OpenAI 兼容接口](raw/b4224907-d62f-4fa5-bea0-9d271e4df33d.md) · 中文编译笔记 · [归档原件](../starter/originals/ollama-21.mdx) · <https://github.com/ollama/ollama/blob/5823000cfc7ce4f4d30b291503eeedd0441a9510/docs/api/openai-compatibility.mdx>
+- [LlamaIndex 持久化与加载](raw/4497a601-9ff7-4f25-aa97-ae6e745b2762.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-20.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/save_load.md>
+- [LlamaIndex 评估指南](raw/fb4ea4de-7289-449e-9c23-d17616b0c5c2.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-19.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/evaluating/index.md>
+- [LlamaIndex 检索评估](raw/f21678c9-af85-4fce-b335-9a7b6988dbb1.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-18.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/evaluating/usage_pattern_retrieval.md>
+- [LlamaIndex 向量存储](raw/5c464572-3611-4233-a06d-ab9d8d8b0db3.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-17.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/storing/vector_stores.md>
+- [LlamaIndex 重排序](raw/5769c170-6a18-4854-9f98-1d3d4b0e6701.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-16.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/rerankers.md>
+- [LlamaIndex 嵌入模型](raw/1a21b8bf-64ae-427d-8700-abd2d83a447d.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-15.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/models/embeddings.md>
+- [LlamaIndex 属性图索引](raw/f54b8fab-79b8-4ece-b01f-170436cd3295.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-14.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/lpg_index_guide.md>
+- [LlamaIndex 索引类型指南](raw/1ef55eb4-6df5-4e70-9af0-4df8059b459b.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-13.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/index_guide.md>
+- [LlamaIndex 元数据抽取](raw/a96eb0e8-2a58-43d1-8f78-a448553cd97d.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-12.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/metadata_extraction.md>
+- [LlamaIndex 文档去重与更新](raw/4d214e13-e921-40cf-b161-544f1763143d.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-11.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/indexing/document_management.md>
+- [LlamaIndex 文档加载与切分](raw/563989af-3c4d-47f0-becb-4ccd7607dec5.md) · 中文编译笔记 · [归档原件](../starter/originals/llamaindex-10.md) · <https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/docs/src/content/docs/framework/module_guides/loading/index.md>
+- [GraphRAG DRIFT Search](raw/0acefdd5-86a1-49d7-9853-a742b93e39f8.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-09.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/query/drift_search.md>
+- [GraphRAG Global Search](raw/dcbda1c0-196f-4de1-9dfd-c493b4c9364c.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-08.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/query/global_search.md>
+- [GraphRAG Local Search](raw/0f489030-c0f6-4f1c-a94b-2b64f4242651.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-07.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/query/local_search.md>
+- [GraphRAG 查询方式概览](raw/b74ea150-1596-4e72-a8ba-b8c1f9fde542.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-06.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/query/overview.md>
+- [GraphRAG 索引方法](raw/5e539e1e-dd22-4676-beab-29d158792052.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-05.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/methods.md>
+- [GraphRAG 的索引产物](raw/9a13098b-99fa-4f9d-8485-738532643d9f.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-04.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/outputs.md>
+- [GraphRAG 的索引输入](raw/966d0429-4c6d-48c0-9d56-e473d81eb27d.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-03.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/inputs.md>
+- [GraphRAG 索引架构](raw/1d6f1bae-b645-4fe9-9bbe-7c3bc2d4d706.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-02.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/architecture.md>
+- [GraphRAG 索引概览](raw/ff7403ac-a615-4118-8d10-f22d52a55b86.md) · 中文编译笔记 · [归档原件](../starter/originals/graphrag-01.md) · <https://github.com/microsoft/graphrag/blob/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13/docs/index/overview.md>
+- [如何评估模型生成的引用](raw/b106a297-73bc-4aae-bee8-ee7eedbccb64.md) · 中文编译笔记 · [归档原件](../starter/originals/citations.pdf) · <https://aclanthology.org/2023.emnlp-main.398/>
+- [RAG 如何为生成提供证据](raw/cd4c0273-b293-4855-8210-2d9d5dfb36f9.md) · 中文编译笔记 · <https://arxiv.org/abs/2005.11401v4>
+- [LLM Wiki 的资料整理工作流](raw/c9d8bd1d-03a5-42cb-9206-94b8f49bcf8a.md) · 中文编译笔记 · <https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f>
+
+[活动记录](log.md)
+
+[图谱数据](graphs.json)
