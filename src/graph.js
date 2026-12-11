@@ -56,6 +56,47 @@ const facts = [
 const methods = new Set(['Local Search', 'Global Search', 'DRIFT Search', 'DPR', 'RAG', 'MapReduce', '检索评估', '重排序', '段落检索', 'ALCE']);
 const artifacts = new Set(['社区报告', '文本单元', '实体与关系', '来源页', '主题页', '综合页', '维基百科', '文档节点', '候选节点', 'Modelfile', 'JSON Schema']);
 const key = title => title.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+const entityLabels = [...new Set(facts.flatMap(([from, , to]) => [from, to]))];
+const translations = new Map([
+  ['社区报告', 'community report'], ['文本单元', 'text unit'], ['实体与关系', 'entities and relationships'],
+  ['段落检索', 'passage retrieval'], ['问题编码器', 'question encoder'], ['上下文编码器', 'context encoder'],
+  ['属性图索引', 'property graph index'], ['向量存储', 'vector store'], ['文本嵌入', 'embedding'],
+  ['检索评估', 'retrieval evaluation'], ['重排序', 'rerank'], ['文档节点', 'node'],
+  ['结构化输出', 'structured output'], ['上下文长度', 'context length'], ['KV 缓存', 'kv cache'], ['聊天模板', 'chat template']
+]);
+
+export function entityTerms(edges) {
+  return [...new Set(edges.flatMap(({ from, to }) => [from, to].flatMap(label => [key(label), translations.get(label)].filter(Boolean))))];
+}
+
+export function entityEvidence(question, sources) {
+  const normalized = key(question);
+  const matches = entityLabels.filter(label => {
+    const term = key(label);
+    if (/^[a-z0-9 ]+$/.test(term)) return new RegExp(`(?:^|[^a-z0-9])${term}(?=$|[^a-z0-9])`).test(normalized);
+    return normalized.includes(term);
+  });
+  if (!matches.length) return [];
+  const named = new Set(matches);
+  const available = facts.filter(([, , , evidence]) => sources.has(evidence));
+  const adjacent = available.filter(([from, , to]) => named.has(from) || named.has(to));
+  const other = ([from, , to]) => named.has(from) ? to : from;
+  const ranked = adjacent.map(edge => {
+    const [from, relation, to] = edge;
+    const between = named.has(from) && named.has(to);
+    const shared = !between && adjacent.some(candidate => candidate !== edge && other(candidate) === other(edge) &&
+      (named.has(candidate[0]) ? candidate[0] : candidate[2]) !== (named.has(from) ? from : to));
+    const score = (between ? 8 : shared ? 5 : 1) + Number(normalized.includes(key(relation)));
+    return { edge, score };
+  }).sort((a, b) => b.score - a.score);
+  const evidence = new Map();
+  for (const { edge: [from, relation, to, title] } of ranked.slice(0, 8)) {
+    const id = sources.get(title);
+    if (!evidence.has(id)) evidence.set(id, []);
+    evidence.get(id).push({ from, relation, to });
+  }
+  return [...evidence].slice(0, 4);
+}
 
 function createGraph() {
   const nodes = new Map();
@@ -86,7 +127,7 @@ function createGraph() {
   return { node, addSource, edge, finish };
 }
 
-export function buildGraphs({ sources, pages }, topicEvidence) {
+export function buildGraphs({ sources, pages }, topicEvidence, extracted = []) {
   const topics = createGraph();
   const collections = createGraph();
   const entities = createGraph();
@@ -107,13 +148,19 @@ export function buildGraphs({ sources, pages }, topicEvidence) {
     }
   }
 
-  function entity(label) {
-    const kind = projects.has(label) ? 'collection' : methods.has(label) ? 'method' : artifacts.has(label) ? 'artifact' : 'concept';
+  function entity(label, extractedType) {
+    const kind = projects.has(label) ? 'collection' : methods.has(label) ? 'method' : artifacts.has(label) ? 'artifact' :
+      ['method','artifact'].includes(extractedType) ? extractedType : 'concept';
     return entities.node(kind, label, topicPages.get(key(label)));
   }
   for (const [from, label, to, evidence] of facts) {
     const source = sourceByTitle.get(evidence);
     if (source) entities.edge(entity(from), entity(to), label, source.id, true);
+  }
+  const relations = { uses: '使用', produces: '产出', part_of: '属于', supports: '支持', implements: '实现',
+    depends_on: '依赖', contrasts_with: '对照', evaluates: '评估' };
+  for (const row of extracted) {
+    entities.edge(entity(row.origin, row.originType), entity(row.target, row.targetType), relations[row.relation], row.sourceId, true);
   }
   return {
     topics: topics.finish(), projects: collections.finish(), entities: entities.finish(),

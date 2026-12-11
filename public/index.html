@@ -1,23 +1,51 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>溯知 Wiki · 本地知识工作台</title>
+  <title>llm-wiki资料问答库</title>
+  <meta name="description" content="查询已归档的资料，核对回答引用的原文，并浏览知识页和关系图谱。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#161c1a">
+  <meta property="og:title" content="llm-wiki资料问答库">
+  <meta property="og:description" content="查询归档资料并核对原文引用。">
+  <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/highlight-dark.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/moments/cursor-spotlight/moment.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
+  <!-- Software · collage · green-black-bone · Geist · cursor-spotlight -->
   <a class="skip" href="#main">跳到内容</a>
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="工作台导航"></aside>
     <div class="workspace">
-      <header class="topbar" id="topbar"></header>
+      <header class="topbar nav" id="topbar">
+        <div class="breadcrumb" id="topbar-navigation"></div>
+        <div class="top-actions nav__actions">
+          <div class="topbar-slot" id="topbar-search"></div>
+          <button type="button" class="icon-button theme-button" data-action="theme" aria-label="切换到深色风格">深色</button>
+          <div class="topbar-slot" id="topbar-import"></div>
+        </div>
+      </header>
       <main id="main" tabindex="-1"><p class="loading">正在读取知识库…</p></main>
     </div>
   </div>
+  <div id="citation-windows"></div>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="chat-menu" popover aria-label="会话操作">
+    <button type="button" data-action="rename-recent-chat">重命名</button>
+    <button type="button" data-action="pin-recent-chat">置顶</button>
+    <button type="button" data-action="share-recent-chat">分享</button>
+    <button type="button" data-action="select-recent-chat">多选</button>
+    <button type="button" data-action="delete-recent-chat">删除这段对话</button>
+  </div>
+  <div id="usage-tooltip" role="tooltip" popover="manual"></div>
+  <div id="copy-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

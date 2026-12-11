@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { makeModel } from '../model.js';
+import { makeModel } from '../src/model.js';
 import { createWikiServer } from '../server.js';
-import { openWiki, WikiError } from '../wiki.js';
+import { openWiki, WikiError } from '../src/wiki.js';
 
 async function listen(server, context) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -144,6 +144,7 @@ test('Chinese and mixed-language searches find expected project documents', asyn
 
 test('configured model HTTP integration checks connectivity, validates output and retains citations', async t => {
   let output = { status: 'ok' };
+  let price = { cost: 0.00018, currency: 'CNY' };
   const endpoint = await listen(createServer(async (request, response) => {
     const chunks = [];
     for await (const chunk of request) chunks.push(chunk);
@@ -153,7 +154,10 @@ test('configured model HTTP integration checks connectivity, validates output an
     assert.equal(input.messages[0].role, 'system');
     assert.equal(request.headers.authorization, 'Bearer test-key');
     response.setHeader('Content-Type', 'application/json');
-    response.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(output) } }] }));
+    const payload = JSON.parse(input.messages[1].content);
+    const answer = payload.lines ? { supported: true, issues: [], keep: [1] } : output;
+    response.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(answer) } }],
+      usage: { prompt_tokens: 20, completion_tokens: 5, total_tokens: 25, prompt_tokens_details: { cached_tokens: 5 }, ...price } }));
   }), t);
   const wiki = openWiki(':memory:', makeModel({ WIKI_LLM_BASE_URL: `${endpoint}/v1`, WIKI_LLM_MODEL: 'integration-test', WIKI_LLM_API_KEY: 'test-key' }));
   t.after(() => wiki.close());
@@ -173,13 +177,22 @@ test('configured model HTTP integration checks connectivity, validates output an
   output = { answer: '引用无效 [2]' };
   await assert.rejects(wiki.query({ question: '引用', mode: 'model' }), /引用编号无效/);
   output = { answer: '记录需要保存引用。[1]' };
-  const answer = await wiki.query({ question: '引用', mode: 'model' });
+  const answer = await wiki.query({ question: '引用', mode: 'model', verify: true });
   assert.equal(answer.modelCalled, true);
   assert.equal(answer.modelName, 'integration-test');
+  assert.deepEqual(answer.usage, { calls: 2, reportedCalls: 2, inputTokens: 40, outputTokens: 10, totalTokens: 50,
+    price: { amount: 0.00036, currency: 'CNY', estimated: false } });
   const page = wiki.saveAnswer(answer);
   assert.equal(page.evidence[0].id, id);
   assert.equal(page.evidence[0].body, '[1]');
   assert.equal(page.kind, 'answer');
+  price = {};
+  const pricedModel = makeModel({ WIKI_LLM_BASE_URL: `${endpoint}/v1`, WIKI_LLM_MODEL: 'integration-test', WIKI_LLM_API_KEY: 'test-key',
+    WIKI_LLM_BILLING_CURRENCY: 'CNY', WIKI_LLM_PRICE_INPUT_PER_MILLION: '2',
+    WIKI_LLM_PRICE_CACHED_INPUT_PER_MILLION: '0.4', WIKI_LLM_PRICE_OUTPUT_PER_MILLION: '8' });
+  let estimated;
+  await pricedModel.ask('test', {}, (_, amount) => { estimated = amount; });
+  assert.deepEqual(estimated, { amount: 0.000072, currency: 'CNY', estimated: true });
 });
 
 test('the original archived paper and note match the expected titles', () => {

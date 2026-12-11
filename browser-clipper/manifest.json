@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "llm-wiki 网页剪藏",
+  "version": "1.0.0",
+  "description": "把网页正文或选中文字送到本机 Wiki 核对后保存。",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

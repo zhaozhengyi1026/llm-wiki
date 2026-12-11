@@ -1,0 +1,15 @@
+[
+  {
+    "id": "graphrag-readme",
+    "title": "Microsoft GraphRAG 官方 README",
+    "kind": "github",
+    "repository": "microsoft/graphrag",
+    "path": "README.md"
+  },
+  {
+    "id": "graphrag-releases",
+    "title": "Microsoft GraphRAG 发布记录",
+    "kind": "rss",
+    "url": "https://github.com/microsoft/graphrag/releases.atom"
+  }
+]

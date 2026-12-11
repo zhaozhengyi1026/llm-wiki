@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>llm-wiki 网页剪藏</title>
+<link rel="stylesheet" href="popup.css">
+<h1>网页剪藏</h1>
+<form>
+  <label for="origin">工作台地址</label>
+  <input id="origin" type="url" value="http://127.0.0.1:8787" required>
+  <button type="submit">在工作台核对剪藏</button>
+  <p id="status" role="status">有选中文字时，优先剪藏选中的内容。</p>
+</form>
+<script type="module" src="popup.js"></script>
+</html>

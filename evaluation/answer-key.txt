@@ -1,0 +1,54 @@
+# 题号 | 原件文件和定位锚点 | 一个必须覆盖的答案要点。多行表示多个要点。
+Q01|graphrag-01.md#GraphRAG Indexing|索引先消化原始文本并提取结构化知识，产物可供后续查询。
+Q02|graphrag-02.md#Workflows|索引按工作流组织处理步骤，工作流之间传递数据并可配置执行顺序或替换其中的流程。
+Q03|graphrag-03.md#Input Loading and Schema|输入加载后每条文档有唯一的 id 和正文 text；自定义输入需满足文档结构。
+Q04|graphrag-04.md#documents|索引产物包括文档和文本单元。
+Q04|graphrag-04.md#Outputs|产物还包括实体、关系、社区和社区报告。
+Q05|graphrag-05.md#Standard GraphRAG|Standard 主要用大模型抽取实体与关系，通常更贵。
+Q05|graphrag-05.md#FastGraphRAG|Fast 用 NLP 抽取名词短语并以共现构边，减少索引时的大模型调用，适合成本优先的场景。
+Q06|graphrag-06.md#Query Engine|可用 Local、Global、DRIFT 和 Basic Search，分别覆盖局部实体、全库总结、结合局部与全局的探索和文本检索。
+Q07|graphrag-07.md#Entity-based Reasoning|Local Search 从问题相关实体出发，结合图谱邻域和关联的原始文本单元来回答。
+Q08|graphrag-08.md#Methodology|Global Search 先从社区报告分批生成中间答案或要点，再汇总为全局答案。
+Q09|graphrag-09.md#Combining Local and Global Search|DRIFT 用社区报告提供全局背景，产生更具体的后续问题并执行局部搜索。
+Q10|llamaindex-10.md#Transformations|用切分器等转换把 Document 拆成可索引的 Node，Node 可以携带源文档信息或元数据。
+Q11|llamaindex-11.md#Document Tracking|用文档 ID 识别同一份文档，用内容哈希判断是否变化，已知 ID 内容变化时更新。
+Q12|llamaindex-12.md#Usage|在摄取转换中先切分，再用抽取器给节点补标题、摘要、关键词或可回答的问题等元数据。
+Q13|llamaindex-13.md#How Each Index Works|索引类型包括摘要、向量、树、关键词表和属性图索引。
+Q14|llamaindex-14.md#Construction|在处理文本块时用路径抽取器识别实体与关系，把提取的结构写入图索引。
+Q15|llamaindex-15.md#Concept|嵌入把文本映射成数字向量，可用余弦相似度等比较问题与文本的接近程度。
+Q16|llamaindex-16.md#Concept|重排序在首轮检索后对候选按与当前问题的相关性重新打分并排序。
+Q17|llamaindex-17.md#Simple Vector Store|向量存储保存文档或节点的向量，在查询时按相似性返回候选；内置实现可持久化。
+Q18|llamaindex-18.md#Using `RetrieverEvaluator`|用题目预期的节点 ID 对比实际召回的节点，使用命中率或 MRR 衡量召回及排名。
+Q19|llamaindex-19.md#Response Evaluation|响应评估关注最终答案与问题、上下文或参考答案的关系，例如相关性和忠实性。
+Q19|llamaindex-19.md#Retrieval Evaluation|检索评估关注找回的节点相关性和排名，例如命中率或 MRR。
+Q20|llamaindex-20.md#Persisting Data|通过存储上下文 persist 将索引相关数据保存到指定路径。
+Q20|llamaindex-20.md#Loading Data|使用保存路径重建 StorageContext，再用 load_index_from_storage 加载。
+Q21|ollama-21.mdx#Endpoints|列举兼容接口，至少包含聊天 /v1/chat/completions、补全 /v1/completions、模型列表 /v1/models、嵌入 /v1/embeddings 中的三项。
+Q22|ollama-22.mdx#Generating structured JSON with a schema|原生接口使用 format 提供 JSON Schema，模型按定义的对象字段和类型生成 JSON。
+Q23|ollama-23.mdx#Generate embeddings|向 /api/embed 提交 model 和 input，返回文本向量；输入可以是一段文本。
+Q24|ollama-24.mdx#Context length|上下文越长通常占用更多内存或显存，可按需求调整并观察分配和模型卸载。
+Q25|ollama-25.mdx#Streaming|流式响应按行返回增量的 JSON 对象，分别消费内容片段；可用 stream:false 请求完整响应。
+Q26|ollama-26.mdx#Format|Modelfile 使用 FROM 选择基础模型，可以用 PARAMETER、SYSTEM、TEMPLATE 等设置推理选项、角色或提示模板。
+Q27|hf-27.md#Overview|DPR 用两个编码器分别将问题与段落编码成向量，再按向量相似度选择段落。
+Q28|hf-28.md#Cache strategies|生成时缓存以前 token 的 Key 和 Value，下一步复用它们，只为新增 token 计算新的 Key 和 Value。
+Q29|hf-29.md#Greedy search|贪心每一步选概率最高的 token。
+Q29|hf-29.md#Sampling|采样按概率选择 token，可以用 do_sample 启用，通常增加输出多样性。
+Q30|hf-30.md#Using `apply_chat_template`|聊天模板把带角色和内容的消息列表转成模型训练时使用的单一序列，通过角色控制标记区分消息。
+Q31|hf-31.md#Pipeline|pipeline 按任务组合输入预处理、模型推理和输出后处理，调用者只需传任务输入即可接收结构化结果。
+Q32|hf-32.md#Preprocess|抽取式问答预测原文答案的开始与结束 token，通过对齐将 token 位置还原为原文文本跨度。
+Q33|graphrag-07.md#Entity-based Reasoning|Local 从相关实体出发并结合与实体关联的文本单元。
+Q33|graphrag-08.md#Methodology|Global 从多个社区报告提取并归并证据，适合全库总结。
+Q34|graphrag-03.md#Input Loading and Schema|输入是可加载为文档记录的材料，至少关注唯一 ID 和文本。
+Q34|graphrag-04.md#Outputs|输出包括可查询的实体、关系、文本单元和社区报告等结构。
+Q35|llamaindex-10.md#Transformations|先把文档切分为节点。
+Q35|llamaindex-12.md#Usage|再在摄取转换中对节点运行元数据抽取器，例如抽标题或可回答问题，使节点携带额外检索信息。
+Q36|llamaindex-15.md#Concept|嵌入模型把文本转换成能做相似度比较的向量，查询也可转换为向量。
+Q36|llamaindex-17.md#Simple Vector Store|向量存储保存向量和相应节点信息，查询时返回近邻。
+Q37|llamaindex-16.md#Concept|重排序发生在首轮检索之后，改变候选的排序。
+Q37|llamaindex-18.md#Using `RetrieverEvaluator`|检索评估拿实际结果与已标注相关节点比较，用命中率和 MRR 等指标衡量。
+Q38|ollama-21.mdx#Endpoints|可用 OpenAI 兼容客户端或 /v1/chat/completions 调用 Ollama。
+Q38|ollama-22.mdx#Generating structured JSON with a schema|结构化输出通过 JSON Schema 限定字段和类型；可以提到原生 format 或兼容的 response_format。
+Q39|ollama-24.mdx#Context length|上下文长度控制可处理的 token 容量，影响内存或显存。
+Q39|ollama-25.mdx#Streaming|流式响应控制输出交付方式，把结果逐段发回，可用 stream 关闭。
+Q40|hf-28.md#Cache strategies|KV 缓存复用之前 token 的注意力键值，减少每步重复计算。
+Q40|hf-29.md#Basic decoding methods|生成策略决定当前步用什么规则选择下一个 token，例如贪心或采样。

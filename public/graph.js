@@ -7,114 +7,127 @@ const views = {
 };
 const kinds = { collection: '项目或资料集合', method: '方法', artifact: '产物', concept: '概念', topic: '主题' };
 const colors = { collection: '#39735d', method: '#316891', artifact: '#9b601d', concept: '#615180', topic: '#356650' };
-const width = 920;
-const height = 580;
-const center = { x: width / 2, y: height / 2 };
-const savedViews = new Map();
 
-function positions(nodes, edges, focus, compact) {
+function positions(nodes, focus, width, height) {
   const result = new Map();
-  if (!focus) {
-    const columns = Math.ceil(Math.sqrt(nodes.length * 1.6));
-    const rows = Math.ceil(nodes.length / columns);
-    for (const [index, node] of nodes.entries()) {
-      const x = 78 + (index % columns) * ((width - 156) / Math.max(columns - 1, 1));
-      const y = 55 + Math.floor(index / columns) * ((height - 110) / Math.max(rows - 1, 1));
-      result.set(node.id, { x, y });
-    }
-    return result;
-  }
+  const center = { x: width / 2, y: height / 2 };
   result.set(focus.id, center);
-  const neighbors = edges.filter(edge => edge.from === focus.id || edge.to === focus.id)
-    .map(edge => edge.from === focus.id ? edge.to : edge.from);
-  const inner = [...new Set(neighbors)].filter(id => nodes.some(node => node.id === id));
-  const outer = nodes.map(item => item.id).filter(id => id !== focus.id && !inner.includes(id));
-  for (const [ring, ids] of [inner, outer].entries()) {
-    const radii = ring ? [350, 222] : outer.length ? [198, 136] : compact ? [230, 161] : [308, 203];
-    for (const [index, id] of ids.entries()) {
-      const angle = (index / ids.length) * Math.PI * 2 - Math.PI / 2 + (ids.length <= 3 ? .72 : .13) + ring * .38;
-      result.set(id, { x: center.x + radii[0] * Math.cos(angle), y: center.y + radii[1] * Math.sin(angle) });
-    }
+  const neighbors = nodes.filter(node => node.id !== focus.id);
+  const rows = neighbors.length > 4 ? [.22, .78, .38, .62] : [.29, .71];
+  for (const [index, node] of neighbors.entries()) {
+    result.set(node.id, { x: width * (index % 2 ? .76 : .24), y: height * rows[Math.floor(index / 2)] });
   }
   return result;
 }
 
-function cropped(label, limit) {
-  return label === 'Hugging Face Transformers' ? 'Transformers' : label.length > limit ? `${label.slice(0, limit - 1)}…` : label;
-}
-
-function renderStage(root, graph, selected, selectedEdge, focus, viewport) {
-  const scene = root.querySelector('#graph-scene');
+function renderStage(scene, graph, selectedEdge, focus, viewport) {
+  const width = Math.max(1, scene.clientWidth);
+  const height = Math.max(1, scene.clientHeight);
   const { nodes, edges } = graph;
-  const compact = Boolean(focus && root.clientWidth < 600);
-  const layout = positions(nodes, edges, focus, compact);
-  const named = focus ? 21 : 13;
-  const lines = edges.map((edge, index) => {
-    const a = layout.get(edge.from);
-    const b = layout.get(edge.to);
+  const points = positions(nodes, focus, width, height);
+  const nodeRadius = id => id === focus.id ? 20 : 12;
+  const lines = edges.map(edge => {
+    const a = points.get(edge.from);
+    const b = points.get(edge.to);
     if (!a || !b) return '';
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!distance) return '';
     const ux = (b.x - a.x) / distance;
     const uy = (b.y - a.y) / distance;
-    if (!distance) return '';
-    const x1 = a.x + ux * (a === center ? 23 : 16);
-    const y1 = a.y + uy * (a === center ? 23 : 16);
-    const x2 = b.x - ux * (b === center ? 26 : 18);
-    const y2 = b.y - uy * (b === center ? 26 : 18);
-    const active = selectedEdge ? edge.id === selectedEdge : edge.from === selected || edge.to === selected;
+    const x1 = a.x + ux * (nodeRadius(edge.from) + 3);
+    const y1 = a.y + uy * (nodeRadius(edge.from) + 3);
+    const x2 = b.x - ux * (nodeRadius(edge.to) + 4);
+    const y2 = b.y - uy * (nodeRadius(edge.to) + 4);
+    const active = !selectedEdge || edge.id === selectedEdge;
     const weight = Math.min(5, 1 + Math.log2(edge.sources.length) * .42);
     const path = `M${x1},${y1} L${x2},${y2}`;
-    return `<g class="map-edge${active ? ' is-related' : ''}" data-map-edge="${esc(edge.id)}">
-      <title>${esc(edge.label)} · ${edge.sources.length} 份来源</title><path class="map-edge-hit" d="${path}"/><path class="map-edge-line" d="${path}" stroke-width="${active ? weight + .6 : weight}" ${edge.directional ? `marker-end="url(#${active ? 'arrow-active' : 'arrow-idle'})"` : ''}/>
-      ${focus && (edge.directional || edge.id === selectedEdge) && index < 24 ? `<text class="map-edge-label" text-anchor="middle" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}">${esc(edge.label)}</text>` : ''}</g>`;
+    const picked = edge.id === selectedEdge;
+    const tag = `<foreignObject class="map-edge-label" aria-hidden="true" x="${(x1 + x2) / 2 - 54}" y="${(y1 + y2) / 2 - 14}" width="108" height="28"><span>${esc(edge.label)}</span></foreignObject>`;
+    return `<g class="map-edge${active ? ' is-related' : ''}${picked ? ' is-picked' : ''}" data-map-edge="${esc(edge.id)}">
+      <title>${esc(edge.label)} · ${edge.sources.length} 份来源</title><path class="map-edge-hit" d="${path}"/><path class="map-edge-line" d="${path}" stroke-width="${weight}" ${edge.directional ? `marker-end="url(#${active ? 'arrow-active' : 'arrow-idle'})"` : ''}/>${tag}</g>`;
   }).join('');
   const circles = nodes.map(node => {
-    const point = layout.get(node.id);
-    const isFocus = node.id === focus?.id;
-    const isSelected = node.id === selected;
-    return `<g class="map-node${isSelected ? ' is-selected' : ''}" data-map-node="${esc(node.id)}" role="button" tabindex="0" aria-label="${esc(node.label)}" aria-pressed="${isSelected}">
+    const point = points.get(node.id);
+    const isFocus = node.id === focus.id;
+    const r = nodeRadius(node.id);
+    const labelWidth = Math.min(isFocus ? 260 : 192, width * (isFocus ? .68 : .43));
+    const labelX = Math.max(2, Math.min(width - labelWidth - 2, point.x - labelWidth / 2));
+    const above = !isFocus && point.y < height / 2;
+    const labelY = point.y + (above ? -r - 53 : r + 7);
+    return `<g class="map-node${isFocus ? ' is-selected' : ''}" data-map-node="${esc(node.id)}" role="button" tabindex="0" aria-label="${esc(node.label)}" aria-pressed="${isFocus}">
       <title>${esc(node.label)} · ${node.sources.length} 份来源</title>
-      <circle class="map-ring" cx="${point.x}" cy="${point.y}" r="${isFocus ? 27 : 21}"/>
-      <circle class="map-dot" cx="${point.x}" cy="${point.y}" r="${isFocus ? 20 : 15}" fill="${colors[node.kind]}"/>
-      <circle cx="${point.x}" cy="${point.y}" r="${isFocus ? 5 : 3}" fill="#fff"/>
-      <text text-anchor="middle" x="${point.x}" y="${point.y + (isFocus ? 44 : 34)}">${esc(cropped(node.label, named))}</text></g>`;
+      <circle class="map-ring" cx="${point.x}" cy="${point.y}" r="${r + 3}"/>
+      <circle cx="${point.x}" cy="${point.y}" r="${r}" fill="${colors[node.kind]}"/>
+      <circle cx="${point.x}" cy="${point.y}" r="${Math.min(4, r / 3)}" fill="#fff"/>
+      <foreignObject class="map-node-label${above ? ' above' : ''}" aria-hidden="true" x="${labelX}" y="${labelY}" width="${labelWidth}" height="${isFocus ? 60 : 50}"><div><span>${esc(node.label)}</span></div></foreignObject></g>`;
   }).join('');
-  scene.innerHTML = `<svg id="map-svg" viewBox="${compact ? '100 65 720 465' : `0 0 ${width} ${height}`}" aria-label="可交互的知识关系图">
+  scene.innerHTML = `<svg id="map-svg" class="map-focused" viewBox="0 0 ${width} ${height}" aria-label="可交互的知识关系图">
     <defs><marker id="arrow-idle" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#a7b4ac"/></marker><marker id="arrow-active" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#537a63"/></marker></defs>
     <g id="map-plane" transform="translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})">${lines}${circles}</g></svg>`;
 }
 
-export function mountGraph(root, data, requested, requestedNode) {
+function neighborhood(focus, connected, selectedEdge, nodes, limit) {
+  const ranked = [...connected].sort((a, b) => Number(b.id === selectedEdge) - Number(a.id === selectedEdge) ||
+    b.sources.length - a.sources.length);
+  const neighbors = new Map();
+  for (const edge of ranked) {
+    const id = edge.from === focus.id ? edge.to : edge.from;
+    if (id !== focus.id && !neighbors.has(id)) neighbors.set(id, edge);
+    if (neighbors.size === limit) break;
+  }
+  return { nodes: [focus, ...[...neighbors.keys()].map(id => nodes.get(id))], edges: [...neighbors.values()] };
+}
+
+export function mountGraph(root, data, requested, requestedNode, storagePrefix) {
   const type = Object.hasOwn(views, requested) ? requested : 'entities';
   const view = views[type];
   const graph = data[type];
   const nodes = new Map(graph.nodes.map(node => [node.id, node]));
   const edges = new Map(graph.edges.map(edge => [edge.id, edge]));
-  const saved = requestedNode ? null : savedViews.get(type);
+  const key = `${storagePrefix}.${type}`;
+  const entryHash = location.hash;
+  let saved;
+  try {
+    const entry = history.state?.[key];
+    saved = requestedNode ? (entry?.hash === entryHash ? entry.view : null) : JSON.parse(sessionStorage.getItem(key));
+  } catch { /* Invalid saved state falls back to the initial node. */ }
   const initialFocus = (requestedNode && graph.nodes.find(node => encodeURIComponent(node.label) === requestedNode)?.id) ||
     graph.nodes.find(node => node.label === view.default)?.id || graph.nodes[0]?.id;
-  let focusId = saved ? saved.focusId : initialFocus;
-  let selectedId = saved ? saved.selectedId : focusId;
+  let focusId = saved?.focusId ?? initialFocus;
   let selectedEdge = saved?.selectedEdge || null;
   let origin = saved?.origin || '';
-  let viewport = saved?.viewport || { x: 0, y: 0, zoom: 1 };
+  let viewport = saved?.viewport;
+  if (!nodes.has(focusId) || !Number.isFinite(viewport?.x) || !Number.isFinite(viewport?.y) ||
+      !Number.isFinite(viewport?.zoom) || viewport.zoom < .55 || viewport.zoom > 3.4) viewport = { x: 0, y: 0, zoom: 1 };
   let drag = null;
   const sourceLink = id => {
     const source = data.sources[id];
     return `<a href="#source/${id}" class="map-source"><strong>${esc(source.title)}</strong><small>${esc(source.collection)} ↗</small></a>`;
   };
-  const title = `<header class="graph-head"><h1>知识图谱</h1><p>点开节点或连线，沿着关系回查原始资料。</p></header>`;
+  const title = `<header class="graph-head"><h1>知识图谱</h1></header>`;
   const nav = `<nav class="graph-tabs" aria-label="图谱类型">${Object.entries(views).map(([id, item]) => `<a href="#graph/${id}" ${type === id ? 'aria-current="page"' : ''}>${item.label}</a>`).join('')}</nav>`;
   if (!nodes.size) {
     root.innerHTML = `${title}${nav}<div class="graph-empty"><h2>当前图谱没有节点</h2><a href="#sources">导入或整理资料</a></div>`;
     return;
   }
   const collections = [...new Set(Object.values(data.sources).map(source => source.collection))].sort();
-  root.innerHTML = `${title}${nav}<div class="graph-toolbar"><div><strong>${view.label}</strong><p>${view.caption}</p></div>
+  if (origin && !collections.includes(origin)) origin = '';
+  root.innerHTML = `${title}${nav}<div class="graph-toolbar">${type === 'topics' ? `<p>${view.caption}</p>` : ''}
     <div class="map-controls"><label>资料集合<select id="map-collection" aria-label="资料集合"><option value="">全部集合</option>${collections.map(name => `<option>${esc(name)}</option>`).join('')}</select></label><label>定位节点<select id="map-locate" aria-label="定位节点"></select></label></div></div>
-    <div class="graph-layout"><section class="map-view" aria-label="关系画布"><div class="map-top"><span id="map-count" aria-live="polite"></span><div class="map-buttons"><button type="button" data-map-action="full">全图</button><button type="button" data-map-action="minus" aria-label="缩小图谱">−</button><button type="button" data-map-action="plus" aria-label="放大图谱">+</button><button type="button" data-map-action="reset">重置视野</button></div></div>
-    <div id="graph-scene"></div><div class="map-legend"><span>拖动平移 · Ctrl + 滚轮缩放</span>${Object.entries(kinds).filter(([key]) => graph.nodes.some(node => node.kind === key)).map(([key, label]) => `<span><i class="color-${key}"></i>${label}</span>`).join('')}</div></section>
+    <div class="graph-layout"><section class="map-view" aria-label="关系画布"><div class="map-top"><span id="map-count" aria-live="polite"></span><div class="map-buttons"><button type="button" data-map-action="minus" aria-label="缩小图谱">−</button><button type="button" data-map-action="plus" aria-label="放大图谱">+</button><button type="button" data-map-action="reset">重置视野</button></div></div>
+    <div id="graph-scene"></div><div class="map-legend"><span>拖动平移 · Ctrl + 滚轮缩放 · 点击连线查看关系</span>${Object.entries(kinds).filter(([key]) => graph.nodes.some(node => node.kind === key)).map(([key, label]) => `<span><i class="color-${key}"></i>${label}</span>`).join('')}</div></section>
     <aside id="map-inspector" class="map-inspector" aria-label="关系详情"></aside></div>`;
+  const scene = root.querySelector('#graph-scene');
+
+  function saveView() {
+    const view = { focusId, selectedEdge, origin, viewport };
+    try {
+      sessionStorage.setItem(key, JSON.stringify(view));
+      if (requestedNode && location.hash === entryHash) {
+        history.replaceState({ ...history.state, [key]: { hash: entryHash, view } }, '');
+      }
+    } catch { /* The graph remains usable when browser storage is unavailable. */ }
+  }
 
   function selectedSources(ids) {
     return origin ? ids.filter(id => data.sources[id]?.collection === origin) : ids;
@@ -122,53 +135,63 @@ export function mountGraph(root, data, requested, requestedNode) {
 
   function filtered() {
     const filteredNodes = graph.nodes.filter(node => selectedSources(node.sources).length);
-    const filteredEdges = graph.edges.map(edge => ({ ...edge, sources: selectedSources(edge.sources) })).filter(edge => edge.sources.length);
+    const ids = new Set(filteredNodes.map(node => node.id));
+    const filteredEdges = graph.edges.filter(edge => ids.has(edge.from) && ids.has(edge.to))
+      .map(edge => ({ ...edge, sources: selectedSources(edge.sources) })).filter(edge => edge.sources.length);
     return { nodes: filteredNodes, edges: filteredEdges };
   }
 
+  function drawMap(eligible, focus, relation) {
+    if (!focus) {
+      root.querySelector('#map-count').textContent = '没有匹配节点';
+      scene.innerHTML = '<div class="map-empty">请选择其他资料集合。</div>';
+      return;
+    }
+    const connected = eligible.edges.filter(edge => edge.from === focus.id || edge.to === focus.id);
+    const shown = neighborhood(focus, connected, relation?.id, nodes, scene.clientWidth < 560 ? 4 : 8);
+    root.querySelector('#map-count').textContent = `节点聚焦 · 展开 ${shown.nodes.length - 1} 个相邻节点`;
+    renderStage(scene, shown, relation?.id, focus, viewport);
+  }
+
   function redraw(updateLocate = false) {
-    savedViews.set(type, { focusId, selectedId, selectedEdge, origin, viewport });
     const eligible = filtered();
-    const focus = eligible.nodes.find(node => node.id === focusId);
-    const highlighted = eligible.nodes.find(node => node.id === selectedId);
-    const relation = eligible.edges.find(edge => edge.id === selectedEdge);
+    const focus = eligible.nodes.find(node => node.id === focusId) ||
+      eligible.nodes.find(node => node.id === initialFocus) || eligible.nodes[0];
+    if (focus?.id !== focusId) viewport = { x: 0, y: 0, zoom: 1 };
+    focusId = focus?.id;
+    const relation = eligible.edges.find(edge => edge.id === selectedEdge && (edge.from === focusId || edge.to === focusId));
+    selectedEdge = relation?.id || null;
+    saveView();
     if (updateLocate) {
       const locate = root.querySelector('#map-locate');
-      locate.innerHTML = '<option value="">选择节点</option>' + [...eligible.nodes].sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'))
-        .map(node => `<option value="${esc(node.id)}" ${node.id === focusId ? 'selected' : ''}>${esc(node.label)}</option>`).join('');
+      locate.disabled = !focus;
+      locate.innerHTML = focus ? [...eligible.nodes].sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'))
+        .map(node => `<option value="${esc(node.id)}" ${node.id === focusId ? 'selected' : ''}>${esc(node.label)}</option>`).join('')
+        : '<option value="">没有匹配节点</option>';
+      for (const button of root.querySelectorAll('.map-buttons button')) button.disabled = !focus;
     }
-    const connected = focus ? eligible.edges.filter(edge => edge.from === focus.id || edge.to === focus.id) : [];
-    const example = connected.slice(0, type === 'entities' ? 9 : 10);
-    if (focus && relation && !example.some(edge => edge.id === relation.id)) example.unshift(relation);
-    const first = new Set(example.flatMap(edge => [edge.from, edge.to]));
-    if (focus) first.add(focus.id);
-    const extra = type === 'entities' && root.clientWidth >= 600 && focus && first.size < 10 ? eligible.edges.filter(edge => (
-      first.has(edge.from) !== first.has(edge.to)
-    )).slice(0, 6) : [];
-    const keep = new Set([...first, ...extra.flatMap(edge => [edge.from, edge.to])]);
-    const shown = focus ? { nodes: eligible.nodes.filter(node => keep.has(node.id)), edges: [...example, ...extra] } : eligible;
-    root.querySelector('#map-count').textContent = `显示 ${shown.nodes.length} / ${eligible.nodes.length} 节点 · ${shown.edges.length} 条连线`;
-    renderStage(root, shown, selectedId, selectedEdge, focus, viewport);
-    const subject = relation || highlighted || focus;
+    drawMap(eligible, focus, relation);
+    const subject = relation || focus;
     const inspector = root.querySelector('#map-inspector');
     if (!subject) {
-      inspector.innerHTML = `<h2>浏览关系</h2><p>${eligible.nodes.length ? '选择一个节点或一条连线以查看关联证据。' : '这个资料集合在当前图谱没有相关节点。'}</p>`;
+      inspector.innerHTML = '<h2>关系详情</h2><p>这个资料集合在当前图谱没有相关节点。</p>';
       return;
     }
     const citations = selectedSources(subject.sources);
-    const neighbors = highlighted ? eligible.edges.filter(edge => edge.from === highlighted.id || edge.to === highlighted.id) : [];
-    inspector.innerHTML = relation ? `<div class="map-inspector-type">关系</div><h2>${esc(nodes.get(relation.from).label)} <span>${relation.directional ? '→' : '—'}</span> ${esc(nodes.get(relation.to).label)}</h2><p class="map-relation-label">${esc(relation.label)}</p>` :
-      `<div class="map-inspector-type">${kinds[subject.kind]}</div><h2>${esc(subject.label)}</h2><div class="map-inspector-actions"><button type="button" data-map-action="focus">围绕此节点</button>${subject.pageId ? `<a href="#page/${subject.pageId}">打开知识页 ↗</a>` : ''}</div>
+    const neighbors = eligible.edges.filter(edge => edge.from === focusId || edge.to === focusId);
+    inspector.innerHTML = relation ? `<div class="map-inspector-type">关系</div><h2>${esc(nodes.get(relation.from).label)} <span>${relation.directional ? '→' : '—'}</span> ${esc(nodes.get(relation.to).label)}</h2><p class="map-relation-label">${esc(relation.label)}</p><div class="map-inspector-actions"><button type="button" data-map-action="focus">返回节点详情</button></div>` :
+      `<div class="map-inspector-type">${kinds[subject.kind]}</div><h2>${esc(subject.label)}</h2>${subject.pageId ? `<div class="map-inspector-actions"><a href="#page/${subject.pageId}">打开知识页 ↗</a></div>` : ''}
       <details open><summary>相邻关系（${neighbors.length}）</summary><div class="map-neighbors">${neighbors.map(edge => `<button type="button" data-relation="${esc(edge.id)}"><span>${esc(edge.label)} ${edge.directional ? (edge.from === subject.id ? '→' : '←') : '·'} ${esc(nodes.get(edge.from === subject.id ? edge.to : edge.from).label)}</span><small>${edge.sources.length} 份</small></button>`).join('')}</div></details>`;
     inspector.innerHTML += `<details class="map-evidence" open><summary>依据资料（${citations.length}）</summary>${citations.slice(0, 8).map(sourceLink).join('')}${citations.length > 8 ? `<details><summary>其余 ${citations.length - 8} 份</summary>${citations.slice(8).map(sourceLink).join('')}</details>` : ''}</details>`;
   }
 
-  function changeViewport() {
-    savedViews.set(type, { focusId, selectedId, selectedEdge, origin, viewport });
+  function changeViewport(persist = true) {
+    if (persist) saveView();
     root.querySelector('#map-plane')?.setAttribute('transform', `translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`);
   }
 
   function zoom(scale) {
+    const center = { x: scene.clientWidth / 2, y: scene.clientHeight / 2 };
     const previous = viewport.zoom;
     viewport.zoom = Math.min(3.4, Math.max(.55, previous * scale));
     viewport.x = center.x - (center.x - viewport.x) * viewport.zoom / previous;
@@ -177,24 +200,20 @@ export function mountGraph(root, data, requested, requestedNode) {
   }
 
   function choose(id) {
-    selectedId = id;
+    focusId = id;
     selectedEdge = null;
-    redraw();
+    viewport = { x: 0, y: 0, zoom: 1 };
+    redraw(true);
   }
 
   root.querySelector('#map-collection').addEventListener('change', event => {
     origin = event.target.value;
     const eligible = filtered();
     const collectionNode = eligible.nodes.find(node => node.label === origin && node.kind === 'collection');
-    if (collectionNode || !eligible.nodes.some(node => node.id === focusId)) focusId = collectionNode?.id || eligible.nodes[0]?.id;
-    selectedId = focusId;
-    selectedEdge = null;
-    redraw(true);
+    choose(collectionNode?.id || focusId);
   });
   root.querySelector('#map-locate').addEventListener('change', event => {
-    focusId = event.target.value || null;
-    viewport = { x: 0, y: 0, zoom: 1 };
-    choose(focusId);
+    choose(event.target.value);
   });
   root.addEventListener('click', event => {
     const node = event.target.closest('[data-map-node]');
@@ -202,22 +221,17 @@ export function mountGraph(root, data, requested, requestedNode) {
     const action = event.target.closest('[data-map-action]')?.dataset.mapAction;
     if (node) choose(node.dataset.mapNode);
     if (edge) {
-      selectedEdge = edge.dataset.mapEdge || edge.dataset.relation;
-      if (!edges.has(selectedEdge)) return;
-      redraw();
+      const relation = edges.get(edge.dataset.mapEdge || edge.dataset.relation);
+      if (!relation) return;
+      selectedEdge = relation.id;
+      redraw(true);
     }
     if (action === 'minus' || action === 'plus') zoom(action === 'plus' ? 1.25 : .8);
     if (action === 'reset') {
       viewport = { x: 0, y: 0, zoom: 1 };
       changeViewport();
     }
-    if (action === 'full' || action === 'focus') {
-      focusId = action === 'full' ? null : selectedId;
-      selectedId = focusId;
-      selectedEdge = null;
-      viewport = { x: 0, y: 0, zoom: 1 };
-      redraw(true);
-    }
+    if (action === 'focus') choose(focusId);
   });
   root.addEventListener('keydown', event => {
     const node = event.target.closest('[data-map-node]');
@@ -228,11 +242,11 @@ export function mountGraph(root, data, requested, requestedNode) {
     root.querySelector('#map-inspector').focus();
   });
 
-  const scene = root.querySelector('#graph-scene');
   root.querySelector('#map-collection').value = origin;
   scene.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('[data-map-node], [data-map-edge]')) return;
     const svg = scene.querySelector('svg');
+    if (!svg) return;
     const frame = svg.getBoundingClientRect();
     const scale = Math.min(frame.width / svg.viewBox.baseVal.width, frame.height / svg.viewBox.baseVal.height);
     drag = { x: event.clientX, y: event.clientY, initial: { ...viewport }, scale };
@@ -243,16 +257,28 @@ export function mountGraph(root, data, requested, requestedNode) {
     if (!drag) return;
     viewport.x = drag.initial.x + (event.clientX - drag.x) / drag.scale;
     viewport.y = drag.initial.y + (event.clientY - drag.y) / drag.scale;
-    changeViewport();
+    changeViewport(false);
   });
   scene.addEventListener('lostpointercapture', () => {
+    if (drag) saveView();
     drag = null;
     scene.classList.remove('dragging');
   });
   scene.addEventListener('wheel', event => {
-    if (!event.ctrlKey && !event.metaKey) return;
+    if (!focusId || (!event.ctrlKey && !event.metaKey)) return;
     event.preventDefault();
     zoom(event.deltaY < 0 ? 1.12 : .89);
   }, { passive: false });
   redraw(true);
+  const observer = new ResizeObserver(() => {
+    const eligible = filtered();
+    drawMap(eligible, eligible.nodes.find(node => node.id === focusId), eligible.edges.find(edge => edge.id === selectedEdge));
+  });
+  observer.observe(scene);
+  window.addEventListener('pagehide', saveView);
+  return () => {
+    if (drag) saveView();
+    observer.disconnect();
+    window.removeEventListener('pagehide', saveView);
+  };
 }

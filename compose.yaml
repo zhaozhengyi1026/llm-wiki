@@ -1,0 +1,32 @@
+services:
+  wiki:
+    build: .
+    image: llm-wiki-local
+    init: true
+    user: "${WIKI_CONTAINER_USER:-1000:1000}"
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      WIKI_PUBLIC_ORIGIN: ${WIKI_PUBLIC_ORIGIN:-}
+      WIKI_LLM_BASE_URL: ${WIKI_LLM_BASE_URL:-}
+      WIKI_LLM_MODEL: ${WIKI_LLM_MODEL:-}
+      WIKI_LLM_API_KEY: ${WIKI_LLM_API_KEY:-}
+      WIKI_LLM_BILLING_CURRENCY: ${WIKI_LLM_BILLING_CURRENCY:-}
+      WIKI_LLM_PRICE_INPUT_PER_MILLION: ${WIKI_LLM_PRICE_INPUT_PER_MILLION:-}
+      WIKI_LLM_PRICE_OUTPUT_PER_MILLION: ${WIKI_LLM_PRICE_OUTPUT_PER_MILLION:-}
+      WIKI_LLM_PRICE_CACHED_INPUT_PER_MILLION: ${WIKI_LLM_PRICE_CACHED_INPUT_PER_MILLION:-}
+      WIKI_EMBEDDING_BASE_URL: ${WIKI_TEAM_EMBEDDING_BASE_URL:-}
+      WIKI_EMBEDDING_MODEL: ${WIKI_TEAM_EMBEDDING_MODEL:-paraphrase-multilingual-MiniLM-L12-v2}
+      WIKI_EMBEDDING_API_KEY: ${WIKI_EMBEDDING_API_KEY:-}
+    volumes:
+      - ./data/team:/app/data
+  vectors:
+    profiles: ["semantic"]
+    image: llm-wiki-local
+    build: .
+    init: true
+    healthcheck:
+      disable: true
+    command: ["/opt/wiki-python/bin/python", "evaluation/embedding_server.py", "--host", "0.0.0.0", "--directory", "/model"]
+    volumes:
+      - ./data/minilm:/model:ro
