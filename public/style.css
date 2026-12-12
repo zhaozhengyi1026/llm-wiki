@@ -1071,3 +1071,11 @@ body .map-view, body .map-inspector { border-radius:16px; border:1px solid var(-
   .topbar .byok-link { padding-inline: 7px; font-size: 14px; }
   .topbar .byok-link svg { display: none; }
 }
+
+.language-pack { margin-bottom: 18px; display: grid; gap: 12px; }
+.language-pack p { margin: 0; color: var(--muted); line-height: 1.65; }
+.language-pack [data-pack-controls], [data-local-excerpt] { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.language-pack [data-pack-controls] { width: 100%; }
+.pack-progress { display: flex; width: 100%; gap: 14px; align-items: center; font-variant-numeric: tabular-nums; }
+.pack-progress progress { flex: 1; min-width: 0; height: 14px; accent-color: var(--green); }
+[data-local-excerpt]:empty { display: none; }

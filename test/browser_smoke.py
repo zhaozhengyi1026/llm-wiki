@@ -75,6 +75,18 @@ def test_browser(base, browser, output):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
+    page.add_init_script('''window.downloads = 0;
+    Object.defineProperty(window, "Translator", { configurable: true, value: {
+        availability: async () => 'downloadable',
+        create: async ({sourceLanguage, targetLanguage, monitor}) => {
+            if (++window.downloads === 1) throw new Error('download failed');
+            const events = new EventTarget();
+            monitor(events);
+            events.dispatchEvent(Object.assign(new Event('downloadprogress'), { loaded: 0.42 }));
+            await new Promise(resolve => { window.finishDownload = resolve });
+            return { translate: async () => sourceLanguage + '-' + targetLanguage + ' 本地译文' };
+        }
+    }})''')
     page.goto(base)
     expect(page.locator('#home-title')).to_contain_text('知识工作台')
     expect(page.locator('#question')).to_be_visible()
@@ -251,16 +263,19 @@ def test_browser(base, browser, output):
     page.get_by_role('button', name='开始查询').click()
     expect(page.get_by_role('article', name='检索到的证据')).to_be_visible()
     page.locator('#answer-sources [data-evidence-tab]').first.click()
-    page.evaluate('''Object.defineProperty(window, "Translator", { configurable: true, value: {
-        availability: async () => 'downloadable',
-        create: async ({sourceLanguage, targetLanguage}) => ({
-            translate: async () => sourceLanguage + '-' + targetLanguage + ' 本地译文',
-            destroy() {}
-        })
-    }})''')
-    tab = page.locator('#answer-sources [data-evidence-tab]').first
-    tab.click()
-    tab.click()
+    card = page.locator('#answer-sources [data-local-excerpt]').first
+    expect(card).to_contain_text('翻译功能不可用')
+    card.get_by_role('link', name='模型设置').click()
+    expect(page.get_by_role('button', name='下载语言包')).to_be_visible()
+    assert page.evaluate('window.downloads') == 0
+    page.get_by_role('button', name='下载语言包').click()
+    page.get_by_role('button', name='重试下载').click()
+    expect(page.get_by_role('progressbar')).to_have_attribute('value', '42')
+    page.get_by_role('link', name='返回引用资料').click()
+    expect(card).to_contain_text('等待语言包下载中')
+    page.evaluate('window.finishDownload()')
+    expect(page.locator('#toast')).to_contain_text('英中语言包已就绪')
+    assert page.evaluate('window.downloads') == 2
     page.get_by_role('button', name='本地翻译（英译中）').first.click()
     expect(page.locator('#answer-sources .citation-translation').first).to_contain_text('en-zh 本地译文')
     page.get_by_role('link', name='打开引用段落').first.click()

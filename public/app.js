@@ -246,6 +246,15 @@ async function streamAnswer(input, onProgress) {
 
 function toast(message) {
   const output = document.querySelector('#toast');
+  if (dialog.open) {
+    dialog.querySelector('.toast')?.remove();
+    const notice = output.cloneNode();
+    notice.removeAttribute('id');
+    notice.textContent = message;
+    notice.hidden = false;
+    dialog.append(notice);
+    setTimeout(() => notice.remove(), 4300);
+  }
   clearTimeout(toastTimer);
   output.textContent = message;
   output.hidden = false;
@@ -1194,12 +1203,102 @@ function citationTranslation(data) {
   return `<h3>中文译文</h3>${data.translations.map(block => markdown(block, false)).join('')}`;
 }
 
-async function translateOnDevice(excerpt) {
-  const options = { sourceLanguage: 'en', targetLanguage: 'zh' };
-  let translator;
+const languagePair = { sourceLanguage: 'en', targetLanguage: 'zh' };
+let packState = 'checking';
+let packProgress = null;
+let localTranslator;
+
+function packControls() {
+  if (packState === 'ready') return '<strong class="model-success">已就绪 · 可本地翻译</strong>';
+  if (packState === 'checking') return '正在检查语言包…';
+  if (packState === 'unsupported') return '当前浏览器或设备不支持本地英译中，可改用模型翻译。';
+  if (packState === 'downloading') return `<div class="pack-progress">
+    <progress aria-label="语言包下载进度" max="100" ${packProgress === null ? '' : `value="${packProgress}"`}></progress>
+    <span>${packProgress === null ? '正在准备下载…' : packProgress === 100 ? '正在初始化…' : packProgress + '%'}</span></div>`;
+  const failed = packState === 'failed';
+  return `${failed ? '<span class="form-error">下载失败，请检查网络和设备存储空间。</span>' : ''}
+    ${button(failed ? '重试下载' : '下载语言包', 'download-language', 'download')}`;
+}
+
+function packPanel() {
+  return `<section class="panel notes language-pack">
+    <h2>本地翻译 · 英译中</h2>
+    <p>可选。语言包由浏览器管理，译文在本机生成，无需 API Key。下载时可以浏览本站其他页面，请保持此标签页打开。</p>
+    <div data-pack-controls>${packControls()}</div>
+    ${result ? '<a class="text-link" href="#ask">返回引用资料</a>' : ''}
+  </section>`;
+}
+
+function localTranslationControl(excerpt) {
+  if (packState === 'ready') return `<button type="button" class="button secondary" data-action="translate-citation" data-local="true" data-excerpt="${escape(excerpt)}" ${translatedCitations.has(excerpt) ? 'disabled' : ''}>本地翻译（英译中）</button>`;
+  if (packState === 'downloading') return '<small role="status">等待语言包下载中…</small>';
+  if (state.model) return '';
+  if (packState === 'checking') return '<small>正在检查语言包…</small>';
+  return `<small>翻译功能不可用 · ${packState === 'unsupported' ? '浏览器不支持本地翻译' : packState === 'failed' ? '语言包下载失败' : '未下载语言包'}</small> <a class="text-link" href="#models">模型设置</a>`;
+}
+
+function syncPack(next) {
+  if (packState === next) return;
+  packState = next;
+  const panel = document.querySelector('[data-pack-controls]');
+  if (panel) panel.innerHTML = packControls();
+  for (const slot of document.querySelectorAll('[data-local-excerpt]')) {
+    const excerpt = slot.dataset.localExcerpt;
+    slot.innerHTML = translatedCitations.get(excerpt)?.data ? '' : localTranslationControl(excerpt);
+  }
+}
+
+async function checkLanguagePack() {
+  if (localTranslator || packState === 'downloading') return;
   try {
-    if (await Translator.availability(options) === 'unavailable') throw new Error();
-    translator = await Translator.create(options);
+    if (!globalThis.Translator?.create || !globalThis.Translator?.availability) return syncPack('unsupported');
+    const status = await Translator.availability(languagePair);
+    if (packState === 'downloading' || localTranslator) return;
+    syncPack(status === 'available' ? 'ready' : status === 'unavailable' ? 'unsupported' : 'missing');
+  } catch {
+    syncPack('unsupported');
+  }
+}
+
+async function downloadLanguagePack() {
+  if (!['missing', 'failed'].includes(packState)) return;
+  packProgress = null;
+  syncPack('downloading');
+  try {
+    localTranslator = await Translator.create({
+      ...languagePair,
+      monitor(events) {
+        events.addEventListener('downloadprogress', event => {
+          if (packState !== 'downloading' || !Number.isFinite(event.loaded)) return;
+          const percent = Math.min(100, Math.floor(event.loaded * 100));
+          if (percent === packProgress) return;
+          packProgress = percent;
+          const panel = document.querySelector('[data-pack-controls]');
+          if (panel) panel.innerHTML = packControls();
+        });
+      }
+    });
+    syncPack('ready');
+    toast('英中语言包已就绪，可以在引用资料中使用本地翻译了。');
+  } catch {
+    syncPack('failed');
+    toast('语言包下载失败，可在模型设置中重试。');
+  }
+}
+
+void checkLanguagePack();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && packState !== 'failed') void checkLanguagePack();
+});
+
+async function translateOnDevice(excerpt) {
+  try {
+    if (!localTranslator) {
+      await checkLanguagePack();
+      if (packState !== 'ready') throw new Error();
+      localTranslator = await Translator.create(languagePair);
+    }
+    const translator = localTranslator;
     const translations = [];
     for (const block of excerpt.split(/\n\s*\n/)) {
       if (!block.trim()) continue;
@@ -1213,8 +1312,6 @@ async function translateOnDevice(excerpt) {
     return { translations };
   } catch {
     throw new Error('浏览器本地英译中失败，请检查语言包下载或接入模型后重试。');
-  } finally {
-    translator?.destroy?.();
   }
 }
 
@@ -1222,7 +1319,7 @@ async function translateCitation(control) {
   const excerpt = control.dataset.excerpt;
   if (!excerpt || translatedCitations.has(excerpt)) return;
   const local = control.dataset.local === 'true';
-  const entry = { status: local ? '正在本地翻译，首次使用可能需要下载英中语言包…' : '正在翻译引用…' };
+  const entry = { status: local ? '正在本地翻译…' : '正在翻译引用…' };
   translatedCitations.set(excerpt, entry);
   function updateCards(error) {
     for (const button of document.querySelectorAll('[data-action="translate-citation"]')) {
@@ -1233,7 +1330,7 @@ async function translateCitation(control) {
       else target.textContent = error || entry.status;
       button.hidden = Boolean(entry.data);
       button.disabled = !error;
-      if (error) button.textContent = '重试翻译';
+      if (error) button.textContent = button.dataset.local ? '重试本地翻译' : '重试模型翻译';
     }
   }
   updateCards();
@@ -1315,11 +1412,10 @@ function answerEvidence(item, heading = true) {
   const excerptData = passageId ? ` data-excerpt-passage="${escape(passageId)}" data-original-excerpt="${escape(excerpt)}"` : '';
   const entry = translatedCitations.get(excerpt);
   const translated = entry?.data;
-  const translation = !excerpt.trim() || translated ? '' : state.model
+  const modelButton = state.model
     ? `<button type="button" class="button secondary" data-action="translate-citation" data-excerpt="${escape(excerpt)}" title="将此摘录发送给已接入的模型" ${entry ? 'disabled' : ''}>翻译为中文</button>`
-    : globalThis.Translator?.create && globalThis.Translator?.availability
-      ? `<button type="button" class="button secondary" data-action="translate-citation" data-local="true" data-excerpt="${escape(excerpt)}" ${entry ? 'disabled' : ''}>本地翻译（英译中）</button><small>首次使用可能下载语言包</small>`
-      : '<small>浏览器不支持本地翻译</small><a class="text-link" href="#models">接入模型后翻译</a>';
+    : '';
+  const translation = !excerpt.trim() || translated ? '' : `${modelButton}<span data-local-excerpt="${escape(excerpt)}">${localTranslationControl(excerpt)}</span>`;
   return `<section class="evidence">${heading ? `<a class="text-link evidence-title" href="#source/${item.id}">${icon('file')} [${item.number}] ${escape(item.title)}</a>` : ''}
     <p class="evidence-position">${position}</p><div class="evidence-excerpt"${excerptData}>${evidenceMarkdown(excerpt, item.id)}</div>
     <section class="citation-translation prose" aria-live="polite" ${entry ? '' : 'hidden'}>${translated ? citationTranslation(translated) : entry?.status || ''}</section>
@@ -1495,9 +1591,10 @@ function showLogin() {
 function models() {
   if (state.demo) return `<div class="model-content byok">
     ${heading('自选模型', '使用自己的 OpenAI 兼容接口，费用由服务商按你的账号计收。')}
+    ${packPanel()}
     <section class="panel notes">
       ${personalModel ? `<div class="panel-head"><h2>已连接 · 密钥已隐藏</h2>${button('清除配置', 'forget-model', '')}</div>
-        <a class="button primary" href="#${result ? 'ask' : 'home'}">${result ? '返回引用资料' : '返回提问'}</a>` : '<h2>连接模型</h2>'}
+        <a class="button primary" href="#${result ? 'ask' : 'home'}">返回提问</a>` : '<h2>连接模型</h2>'}
       ${state.byokKey ? `<form id="byok-form" autocomplete="off">
         <label>Base URL<input type="url" name="base" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" maxlength="800" required></label>
         <label>模型 ID<input name="model" placeholder="服务商提供的模型名称" autocomplete="off" spellcheck="false" maxlength="160" required></label>
@@ -1509,6 +1606,7 @@ function models() {
     </section></div>`;
   const status = modelCheck ? '模型已通过连接测试' : state.model ? '接口已配置，待测试' : '等待接入模型';
   return `<div class="model-content">${heading('模型接入')}
+    ${packPanel()}
     <section class="panel model-panel"><div class="panel-head"><div><h2>${status}</h2><p>${state.model ? escape(state.modelName) : '本地证据检索继续可用'}</p></div>${state.model && (!state.workspace || state.role === 'admin') ? button('测试模型连接', 'model-check', 'check', 'primary') : ''}</div>
     <div class="prose">${state.model ? '<p>测试会向配置的模型发送一条固定消息。</p>' : '<p>用项目根目录的 <code>.env</code> 配置 OpenAI 兼容接口，然后重启工作台。</p><dl class="model-fields"><dt><code>WIKI_LLM_BASE_URL</code></dt><dd>服务商的 API 基础地址，应用会追加 <code>/chat/completions</code></dd><dt><code>WIKI_LLM_MODEL</code></dt><dd>服务商提供的模型 ID</dd><dt><code>WIKI_LLM_API_KEY</code></dt><dd>使用该接口所需的密钥，保存在服务端</dd></dl>'}${modelCheck ? `<p class="model-success" role="status">连接测试通过 · ${(modelCheck.elapsedMs / 1000).toFixed(1)} 秒</p>` : ''}<p id="model-error" class="form-error" role="alert" hidden></p></div></section>
     <section class="panel model-panel"><div class="panel-head"><h2>LLM 在 Wiki 里做什么</h2></div><div class="prose"><p><a href="#sources">整理资料</a>时，模型根据原文生成来源摘要，提取并更新主题页。每段主题证据链接到对应资料。</p><p><a href="#ask">知识问答</a>先检索证据，再由模型给出带引用的综合回答。可以把有价值的回答保存为综合页。</p></div></section></div>`;
@@ -1859,6 +1957,7 @@ document.addEventListener('click', event => {
   if (dialog.open && event.target.closest('#dialog a[href^="#"]')) dialog.close();
   if (!control) return;
   const action = control.dataset.action;
+  if (action === 'download-language') void downloadLanguagePack();
   if (action === 'forget-model') {
     personalModel = null;
     modelCheck = null;
