@@ -1079,3 +1079,10 @@ body .map-view, body .map-inspector { border-radius:16px; border:1px solid var(-
 .pack-progress { display: flex; width: 100%; gap: 14px; align-items: center; font-variant-numeric: tabular-nums; }
 .pack-progress progress { flex: 1; min-width: 0; height: 14px; accent-color: var(--green); }
 [data-local-excerpt]:empty { display: none; }
+
+.pack-removal { min-width: 0; width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+.pack-removal summary { cursor: pointer; color: var(--muted); }
+.pack-removal p, .pack-removal div { margin-top: 12px; }
+.pack-removal ol { padding-left: 1.5em; line-height: 1.7; }
+.pack-removal code { overflow-wrap: anywhere; }
+.pack-removal div { display: flex; flex-wrap: wrap; gap: 8px; }

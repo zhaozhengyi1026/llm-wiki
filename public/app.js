@@ -1221,10 +1221,22 @@ function packControls() {
 }
 
 function packPanel() {
+  const manager = 'chrome://on-device-translation-internals/';
   return `<section class="panel notes language-pack">
     <h2>本地翻译 · 英译中</h2>
     <p>可选。语言包由浏览器管理，译文在本机生成，无需 API Key。下载时可以浏览本站其他页面，请保持此标签页打开。</p>
     <div data-pack-controls>${packControls()}</div>
+    <details class="pack-removal">
+      <summary>卸载语言包</summary>
+      <p>语言包由浏览器共享。卸载会影响同一浏览器中使用该语言包的其他网站。网页无法代你删除文件。</p>
+      <ol>
+        <li>在 Chrome 新标签页的地址栏粘贴下方地址并打开。</li>
+        <li>找到 <strong>en - zh</strong>，点击 <strong>Uninstall（卸载）</strong>。显示 Not installed 即已卸载。</li>
+        <li>返回本站后会自动检查状态。其他浏览器请使用各自的语言包管理功能。</li>
+      </ol>
+      <code>${manager}</code>
+      <div>${copyButton('复制管理地址', manager)} ${button('重新检查状态', 'check-language', '')}</div>
+    </details>
     ${result ? '<a class="text-link" href="#ask">返回引用资料</a>' : ''}
   </section>`;
 }
@@ -1239,6 +1251,11 @@ function localTranslationControl(excerpt) {
 
 function syncPack(next) {
   if (packState === next) return;
+  if (packState === 'ready' && next !== 'ready') {
+    for (const [excerpt, entry] of translatedCitations) {
+      if (entry.local && entry.data) translatedCitations.delete(excerpt);
+    }
+  }
   packState = next;
   const panel = document.querySelector('[data-pack-controls]');
   if (panel) panel.innerHTML = packControls();
@@ -1248,12 +1265,26 @@ function syncPack(next) {
   }
 }
 
+function releaseTranslator() {
+  localTranslator?.destroy?.();
+  localTranslator = undefined;
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.matches?.('.pack-removal[open]')) releaseTranslator();
+}, true);
+
 async function checkLanguagePack() {
-  if (localTranslator || packState === 'downloading') return;
+  if (packState === 'downloading') return;
+  const previous = localTranslator;
   try {
     if (!globalThis.Translator?.create || !globalThis.Translator?.availability) return syncPack('unsupported');
     const status = await Translator.availability(languagePair);
-    if (packState === 'downloading' || localTranslator) return;
+    if (packState === 'downloading' || previous !== localTranslator) return;
+    if (status !== 'available' && packState === 'ready') {
+      releaseTranslator();
+      toast('本地语言包已不可用，引用资料状态已更新。');
+    }
     syncPack(status === 'available' ? 'ready' : status === 'unavailable' ? 'unsupported' : 'missing');
   } catch {
     syncPack('unsupported');
@@ -1319,7 +1350,7 @@ async function translateCitation(control) {
   const excerpt = control.dataset.excerpt;
   if (!excerpt || translatedCitations.has(excerpt)) return;
   const local = control.dataset.local === 'true';
-  const entry = { status: local ? '正在本地翻译…' : '正在翻译引用…' };
+  const entry = { local, status: local ? '正在本地翻译…' : '正在翻译引用…' };
   translatedCitations.set(excerpt, entry);
   function updateCards(error) {
     for (const button of document.querySelectorAll('[data-action="translate-citation"]')) {
@@ -1957,6 +1988,10 @@ document.addEventListener('click', event => {
   if (dialog.open && event.target.closest('#dialog a[href^="#"]')) dialog.close();
   if (!control) return;
   const action = control.dataset.action;
+  if (action === 'check-language') void busy(control, async () => {
+    await checkLanguagePack();
+    toast(packState === 'ready' ? '英中语言包仍可用。' : '已更新语言包状态。');
+  });
   if (action === 'download-language') void downloadLanguagePack();
   if (action === 'forget-model') {
     personalModel = null;

@@ -77,14 +77,15 @@ def test_browser(base, browser, output):
     page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
     page.add_init_script('''window.downloads = 0;
     Object.defineProperty(window, "Translator", { configurable: true, value: {
-        availability: async () => 'downloadable',
+        availability: async () => window.installed ? 'available' : 'downloadable',
         create: async ({sourceLanguage, targetLanguage, monitor}) => {
             if (++window.downloads === 1) throw new Error('download failed');
             const events = new EventTarget();
             monitor(events);
             events.dispatchEvent(Object.assign(new Event('downloadprogress'), { loaded: 0.42 }));
             await new Promise(resolve => { window.finishDownload = resolve });
-            return { translate: async () => sourceLanguage + '-' + targetLanguage + ' 本地译文' };
+            window.installed = true;
+            return { destroy: () => window.released = true, translate: async () => sourceLanguage + '-' + targetLanguage + ' 本地译文' };
         }
     }})''')
     page.goto(base)
@@ -278,6 +279,15 @@ def test_browser(base, browser, output):
     assert page.evaluate('window.downloads') == 2
     page.get_by_role('button', name='本地翻译（英译中）').first.click()
     expect(page.locator('#answer-sources .citation-translation').first).to_contain_text('en-zh 本地译文')
+    page.evaluate("location.hash = 'models'")
+    page.get_by_text('卸载语言包', exact=True).click()
+    page.wait_for_function('window.released === true')
+    expect(page.locator('.pack-removal code')).to_have_text('chrome://on-device-translation-internals/')
+    page.evaluate("window.installed = false; document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page.get_by_role('button', name='下载语言包')).to_be_visible()
+    page.get_by_role('link', name='返回引用资料').click()
+    expect(card).to_contain_text('未下载语言包')
+    assert page.evaluate('window.downloads') == 2
     page.get_by_role('link', name='打开引用段落').first.click()
     expect(page.get_by_role('heading', name='引用段落', exact=True)).to_be_visible()
     page.go_back()
