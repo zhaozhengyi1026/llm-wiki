@@ -268,6 +268,7 @@ function nav(active) {
       ${maintenance.map(link).join('')}<a class="nav-link" href="/api/export" download>${icon('download')}<span>导出 Markdown</span></a>
       ${state.workspace ? button('退出工作区', 'logout', '', 'secondary') : ''}
     </details></div>`;
+  if (state.demo) sidebar.querySelector('.nav-maintenance').remove();
   const chatScroll = sidebar.querySelector('#chat-scroll');
   if (chatScroll) chatScroll.scrollTop = scroll;
   const masthead = document.querySelector('#masthead-links');
@@ -278,7 +279,7 @@ function nav(active) {
     ${active === 'home' ? `<a class="masthead-brand" href="#home"><span class="masthead-mark" aria-hidden="true"><img src="/favicon.svg" width="32" height="32" alt=""></span>松间 Wiki</a>` :
     `<button type="button" class="icon-button sidebar-restore" data-action="toggle-sidebar" aria-label="展开侧栏" title="展开侧栏">${icon('sidebar')}</button>${state.workspace ? `<span class="workspace-name">${escape(state.workspace)}</span>` : ''}<span class="workspace-location" title="${escape(locationTitle)}">${escape(locationTitle)}</span>`}`;
   document.querySelector('#topbar-search').innerHTML = `<button type="button" class="search-button" data-action="search" aria-label="搜索工作区">${icon('search')}<span>搜索工作区</span><kbd>Ctrl K</kbd></button>`;
-  document.querySelector('#topbar-import').innerHTML = button('导入资料', 'import', 'plus', 'primary');
+  document.querySelector('#topbar-import').innerHTML = state.demo ? '<small>只读演示</small>' : button('导入资料', 'import', 'plus', 'primary');
 }
 
 function updateThemeButton(control) {
@@ -602,7 +603,9 @@ async function runQuery(data) {
   else navigate('ask');
   const timer = setInterval(updateQueryClock, 500);
   try {
-    if (!data.conversationId) {
+    if (state.demo) {
+      chat = null;
+    } else if (!data.conversationId) {
       if (!chat) {
         chat = { ...await api('conversations', {}), turns: [] };
         sessionStorage.setItem(activeChatKey, chat.id);
@@ -618,9 +621,9 @@ async function runQuery(data) {
       const sources = main.querySelector('#query-early-sources');
       if (sources && preview) sources.innerHTML = pendingPassages(preview);
     });
-    const history = await api(`conversations/${data.conversationId}`).catch(() => null);
+    const history = state.demo ? null : await api(`conversations/${data.conversationId}`).catch(() => null);
     if (history) chat = history;
-    else if (!chat.turns.some(turn => turn.id === data.turnId)) {
+    else if (chat && !chat.turns.some(turn => turn.id === data.turnId)) {
       chat.turns.push({ id: data.turnId, revision: null, settings: data, result });
     }
     queryJob = null;

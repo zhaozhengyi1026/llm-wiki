@@ -139,7 +139,7 @@ function excerpt(content, query = '', limit = 400) {
   return selected.length > limit ? `${selected.slice(0, limit)}…` : selected;
 }
 
-export function openWiki(filename, model, embeddings, { sourceFolder, autoExtract = false } = {}) {
+export function openWiki(filename, model, embeddings, { sourceFolder, autoExtract = false, contentId = () => randomUUID() } = {}) {
   const db = new DatabaseSync(filename);
   db.exec(`
     PRAGMA foreign_keys = ON;
@@ -218,7 +218,7 @@ export function openWiki(filename, model, embeddings, { sourceFolder, autoExtrac
       if (!example && existing.example) throw new WikiError('正文与演示资料相同，请直接查看该演示资料。', 409);
       return { id: existing.id, duplicate: true };
     }
-    const id = randomUUID();
+    const id = contentId('raw:' + checksum);
     run('INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?)', id, title, content, url, JSON.stringify(tags), checksum, Number(example), now());
     index.index({ id, content, title }, example ? originalTexts.get(url)?.text : null);
     if (folderJob) lifecycle.changeVersion(id, { status: 'archived' });
@@ -268,7 +268,7 @@ export function openWiki(filename, model, embeddings, { sourceFolder, autoExtrac
   }
 
   function saveCompilation(record, result, method) {
-    const id = record.pageId || randomUUID();
+    const id = record.pageId || contentId('source:' + record.id);
     const previousPage = record.pageId && get('SELECT * FROM pages WHERE id = ?', id);
     if (previousPage && previousPage.body !== result.summary) lifecycle.recordReview(previousPage, 'pending', '重编译前快照');
     run(`INSERT INTO pages(id, kind, key, title, body, updated, method) VALUES (?, 'source', ?, ?, ?, ?, ?)
@@ -283,7 +283,7 @@ export function openWiki(filename, model, embeddings, { sourceFolder, autoExtrac
     for (const topic of result.topics) {
       const key = `topic:${normalize(topic.title)}`;
       run(`INSERT INTO pages(id, kind, key, title, updated, method) VALUES (?, 'topic', ?, ?, ?, 'mixed')
-        ON CONFLICT(key) DO UPDATE SET updated=excluded.updated`, randomUUID(), key, topic.title, now());
+        ON CONFLICT(key) DO UPDATE SET updated=excluded.updated`, contentId(key), key, topic.title, now());
       const topicPage = get('SELECT id FROM pages WHERE key = ?', key);
       kept.add(topicPage.id);
       run(`INSERT INTO evidence VALUES (?, ?, ?, ?) ON CONFLICT(page_id, source_id)
@@ -757,7 +757,7 @@ export function openWiki(filename, model, embeddings, { sourceFolder, autoExtrac
       for (const synthesis of syntheses) {
         const key = `starter:${normalize(synthesis.title)}`;
         if (get('SELECT id FROM pages WHERE key = ?', key)) continue;
-        const id = randomUUID();
+        const id = contentId(key);
         run("INSERT INTO pages(id, kind, key, title, body, updated, method) VALUES (?, 'answer', ?, ?, ?, ?, 'curated')", id, key, synthesis.title, synthesis.answer, now());
         for (const [position, title] of synthesis.sources.entries()) {
           run('INSERT INTO evidence VALUES (?, ?, ?, ?)', id, records.get(title).id, `[${position + 1}]`, 'curated');

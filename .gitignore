@@ -10,3 +10,5 @@ starter/originals/*.download
 starter/originals/karpathy.md
 starter/originals/rag.pdf
 starter/text/rag.txt
+
+.vercel

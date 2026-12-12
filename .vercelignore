@@ -1,0 +1,14 @@
+.env*
+data/
+.work/
+.taste-skill/
+vault/
+showcase/
+docs/
+test/
+evaluation/
+browser-clipper/
+starter/originals/karpathy.md
+starter/originals/rag.pdf
+starter/text/rag.txt
+**/__pycache__/
