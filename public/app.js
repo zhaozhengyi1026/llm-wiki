@@ -158,10 +158,59 @@ function saveQuestionDraft(form) {
   });
 }
 
-async function api(path, input, method = input === undefined ? 'GET' : 'POST', signal) {
+let personalModel;
+const encode64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+async function sealModel(config) {
+  const rsa = await crypto.subtle.importKey('jwk', state.byokKey,
+    { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const wrapped = await crypto.subtle.encrypt('RSA-OAEP', rsa, raw);
+  raw.fill(0);
+  const encoder = new TextEncoder();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const bytes = encoder.encode(JSON.stringify(config));
+  const sealed = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+  bytes.fill(0);
+  return async path => {
+    const clear = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, sealed));
+    const payload = encoder.encode(JSON.stringify({ ...JSON.parse(new TextDecoder().decode(clear)), issued: Date.now() }));
+    clear.fill(0);
+    const nonce = crypto.getRandomValues(new Uint8Array(12));
+    try {
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce, additionalData: encoder.encode('/api/' + path) }, key, payload);
+      return { 'X-Wiki-Config': [wrapped, nonce, cipher].map(encode64).join('.') };
+    } finally { payload.fill(0); }
+  };
+}
+
+async function configurePersonalModel(form) {
+  const base = form.elements.base.value.trim().replace(/\/+$/, '').replace(/\/chat\/completions$/i, '');
+  const name = form.elements.model.value.trim();
+  const key = form.elements.secret.value.trim();
+  form.elements.secret.value = '';
+  let url;
+  try { url = new URL(base); } catch { throw new Error('请填写完整的 HTTPS 基础地址。'); }
+  if (!url || url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash ||
+      !url.hostname.includes('.') || /^[\d.]+$/.test(url.hostname)) throw new Error('请填写公开 HTTPS 基础地址，移除账号、查询参数和片段。');
+  if (!name || !/^[\x21-\x7e]+$/.test(key)) throw new Error('请检查模型 ID 和 API Key。');
+  const candidate = await sealModel({ base, name, key });
+  form.reset();
+  const checked = await api('model/check', {}, 'POST', undefined, candidate);
+  if (!form.isConnected) return;
+  personalModel = candidate;
+  modelCheck = checked;
+  state.model = true;
+  translatedCitations.clear();
+  await render();
+}
+
+async function api(path, input, method = input === undefined ? 'GET' : 'POST', signal, credentials = personalModel) {
+  const auth = credentials && ['model/check', 'citations/translate'].includes(path) ? await credentials(path) : {};
   const response = await fetch(`/api/${path}`, {
     method, signal,
-    ...(input === undefined ? {} : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) })
+    ...(input === undefined ? {} : { headers: { 'content-type': 'application/json', ...auth }, body: JSON.stringify(input) })
   });
   const data = await response.json();
   if (!response.ok) throw Object.assign(new Error(data.error), { status: response.status });
@@ -169,8 +218,9 @@ async function api(path, input, method = input === undefined ? 'GET' : 'POST', s
 }
 
 async function streamAnswer(input, onProgress) {
+  const auth = input.mode === 'model' && personalModel ? await personalModel('query/stream') : {};
   const response = await fetch('/api/query/stream', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input)
+    method: 'POST', headers: { 'content-type': 'application/json', ...auth }, body: JSON.stringify(input)
   });
   if (!response.ok) throw new Error((await response.json()).error || '查询请求失败。');
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -279,7 +329,7 @@ function nav(active) {
     ${active === 'home' ? `<a class="masthead-brand" href="#home"><span class="masthead-mark" aria-hidden="true"><img src="/favicon.svg" width="32" height="32" alt=""></span>松间 Wiki</a>` :
     `<button type="button" class="icon-button sidebar-restore" data-action="toggle-sidebar" aria-label="展开侧栏" title="展开侧栏">${icon('sidebar')}</button>${state.workspace ? `<span class="workspace-name">${escape(state.workspace)}</span>` : ''}<span class="workspace-location" title="${escape(locationTitle)}">${escape(locationTitle)}</span>`}`;
   document.querySelector('#topbar-search').innerHTML = `<button type="button" class="search-button" data-action="search" aria-label="搜索工作区">${icon('search')}<span>搜索工作区</span><kbd>Ctrl K</kbd></button>`;
-  document.querySelector('#topbar-import').innerHTML = state.demo ? '<small>只读演示</small>' : button('导入资料', 'import', 'plus', 'primary');
+  document.querySelector('#topbar-import').innerHTML = state.demo ? `<a class="button secondary byok-link" href="#models">${icon('spark')}${personalModel ? '已接入' : '模型设置'}</a>` : button('导入资料', 'import', 'plus', 'primary');
 }
 
 function updateThemeButton(control) {
@@ -540,7 +590,7 @@ function versionForm(item) {
 
 function reviewPanel(item) {
   return `<details class="knowledge-details"><summary>审阅与历史版本</summary><form id="review-form" data-id="${item.id}"><label>知识页正文<textarea name="body" maxlength="16000" rows="5">${escape(item.body)}</textarea></label><label>处理状态<select name="status"><option value="pending">待审阅</option><option value="approved">通过</option><option value="rejected">退回</option></select></label><label>说明<input name="reason" maxlength="2000"></label><button class="button secondary" type="submit">记录审阅</button></form>
-    ${state.model && item.evidence.length > 1 ? `<button class="button secondary" type="button" data-audit="${item.id}">模型检查资料冲突</button><div id="audit-results"></div>` : ''}
+    ${!state.demo && state.model && item.evidence.length > 1 ? `<button class="button secondary" type="button" data-audit="${item.id}">模型检查资料冲突</button><div id="audit-results"></div>` : ''}
     <ul class="review-list">${(item.reviews || []).map(record => `<li><strong>${({ pending: '待审阅', approved: '通过', rejected: '退回', restored: '已恢复' })[record.status]}</strong> · ${date(record.created, true)}<p>${escape(record.reason)}</p><button type="button" class="button secondary" data-restore="${record.id}" data-page="${item.id}">恢复这份正文与笔记</button></li>`).join('')}</ul></details>`;
 }
 
@@ -1407,6 +1457,20 @@ function showLogin() {
 }
 
 function models() {
+  if (state.demo) return `<div class="model-content byok">
+    ${heading('自选模型', '使用自己的 OpenAI 兼容接口，费用由服务商按你的账号计收。')}
+    <section class="panel notes">
+      ${personalModel ? `<div class="panel-head"><h2>已连接 · 密钥已隐藏</h2>${button('清除配置', 'forget-model', '')}</div>
+        <a class="button primary" href="#home">返回提问</a>` : '<h2>连接模型</h2>'}
+      ${state.byokKey ? `<form id="byok-form" autocomplete="off">
+        <label>Base URL<input type="url" name="base" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" maxlength="800" required></label>
+        <label>模型 ID<input name="model" placeholder="服务商提供的模型名称" autocomplete="off" spellcheck="false" maxlength="160" required></label>
+        <label>API Key<input name="secret" type="password" autocomplete="new-password" spellcheck="false" maxlength="2048" placeholder="仅本页有效" required></label>
+        <p>请核对服务商域名。配置加密传到本站，在请求期间解密。连接测试发送一条固定消息，模型问答会发送问题和相关摘录。刷新页面后需重新填写。</p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-footer"><a href="#home">返回首页</a><button type="submit" class="button primary">${personalModel ? '测试并替换' : '测试并启用'}</button></div>
+      </form>` : '<p>当前部署未配置加密密钥，请使用本地证据检索。</p>'}
+    </section></div>`;
   const status = modelCheck ? '模型已通过连接测试' : state.model ? '接口已配置，待测试' : '等待接入模型';
   return `<div class="model-content">${heading('模型接入')}
     <section class="panel model-panel"><div class="panel-head"><div><h2>${status}</h2><p>${state.model ? escape(state.modelName) : '本地证据检索继续可用'}</p></div>${state.model && (!state.workspace || state.role === 'admin') ? button('测试模型连接', 'model-check', 'check', 'primary') : ''}</div>
@@ -1649,7 +1713,10 @@ function globalSearch(value) {
   document.querySelector('#search-results').innerHTML = matches.length ? matches.map(item => `<a class="list-row" href="#${item.href}">${icon('file')}<span class="row-text"><strong>${escape(item.title)}</strong></span>${badge(item.label)}</a>`).join('') : '<p class="muted">没有匹配的资料或知识页。</p>';
 }
 
-async function refresh() { state = await api('state'); }
+async function refresh() {
+  state = await api('state');
+  if (state.demo) state.model = Boolean(personalModel);
+}
 
 async function busy(control, operation, errorTarget) {
   if (control.disabled) return;
@@ -1756,6 +1823,14 @@ document.addEventListener('click', event => {
   if (dialog.open && event.target.closest('#dialog a[href^="#"]')) dialog.close();
   if (!control) return;
   const action = control.dataset.action;
+  if (action === 'forget-model') {
+    personalModel = null;
+    modelCheck = null;
+    state.model = false;
+    translatedCitations.clear();
+    void render();
+    return;
+  }
   if (action === 'theme') {
     theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
@@ -1951,6 +2026,12 @@ document.addEventListener('submit', event => {
   const control = event.submitter || form.querySelector('[type=submit]');
   if (!control) return;
   event.preventDefault();
+  if (form.id === 'byok-form') {
+    const error = form.querySelector('.form-error');
+    error.hidden = true;
+    void busy(control, () => configurePersonalModel(form), error);
+    return;
+  }
   const data = Object.fromEntries(new FormData(form));
   if (form.id === 'ask-form') {
     if (queryJob && !queryJob.error) return;

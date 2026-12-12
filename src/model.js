@@ -21,7 +21,7 @@ function billablePrice(usage, rates) {
   return Number.isFinite(amount) ? { amount, currency: rates.currency, estimated: true } : undefined;
 }
 
-export function makeModel(env = process.env, observeUsage) {
+export function makeModel(env = process.env, observeUsage, transport = fetch) {
   const base = env.WIKI_LLM_BASE_URL?.trim();
   const name = env.WIKI_LLM_MODEL?.trim();
   const key = env.WIKI_LLM_API_KEY?.trim();
@@ -42,7 +42,7 @@ export function makeModel(env = process.env, observeUsage) {
       try {
         const url = new URL(`${base.replace(/\/+$/, '')}/chat/completions`);
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error();
-        response = await fetch(url, {
+        response = await transport(url, {
           method: 'POST',
           redirect: 'error',
           signal,

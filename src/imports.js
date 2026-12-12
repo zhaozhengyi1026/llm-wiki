@@ -28,7 +28,7 @@ function publicAddress(address) {
     a === 198 && ([18, 19].includes(b) || b === 51 && c === 100) || a === 203 && b === 0 && c === 113);
 }
 
-function webAddress(value) {
+export function webAddress(value) {
   let url;
   try { url = new URL(value); }
   catch { throw new Error('请输入完整的 HTTPS 资料地址。'); }
@@ -37,18 +37,20 @@ function webAddress(value) {
   return url;
 }
 
+export function publicLookup(hostname, options, done) {
+  lookup(hostname, { family: 4, all: true }, (error, results) => {
+    const record = results?.find(item => publicAddress(item.address));
+    if (error || !record || results.some(item => !publicAddress(item.address))) return done(new Error('无法访问该公开网站。'));
+    if (options.all) done(null, [record]);
+    else done(null, record.address, record.family);
+  });
+}
+
 async function extractWeb(value, signal) {
   const url = webAddress(value);
   const document = await new Promise((resolve, reject) => {
     const request = get(url, { timeout: 12000, signal: AbortSignal.any([signal, AbortSignal.timeout(18000)]), agent: false,
-      lookup(hostname, options, done) {
-        lookup(hostname, { family: 4, all: true }, (error, results) => {
-          const record = results?.find(item => publicAddress(item.address));
-          if (error || !record || results.some(item => !publicAddress(item.address))) return done(new Error('无法访问该公开网站。'));
-          if (options.all) done(null, [record]);
-          else done(null, record.address, record.family);
-        });
-      }, headers: { Accept: 'text/html,text/plain,text/markdown,application/pdf', 'User-Agent': 'llm-wiki/source-import' } }, response => {
+      lookup: publicLookup, headers: { Accept: 'text/html,text/plain,text/markdown,application/pdf', 'User-Agent': 'llm-wiki/source-import' } }, response => {
       const kind = response.headers['content-type']?.split(';')[0]?.toLowerCase();
       const extension = { 'text/html': '.html', 'text/plain': '.txt', 'text/markdown': '.md', 'application/pdf': '.pdf' }[kind];
       if (response.statusCode !== 200 || !extension) {
