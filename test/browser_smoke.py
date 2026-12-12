@@ -251,7 +251,18 @@ def test_browser(base, browser, output):
     page.get_by_role('button', name='开始查询').click()
     expect(page.get_by_role('article', name='检索到的证据')).to_be_visible()
     page.locator('#answer-sources [data-evidence-tab]').first.click()
-    expect(page.get_by_role('link', name='接入模型后翻译').first).to_be_visible()
+    page.evaluate('''Object.defineProperty(window, "Translator", { configurable: true, value: {
+        availability: async () => 'downloadable',
+        create: async ({sourceLanguage, targetLanguage}) => ({
+            translate: async () => sourceLanguage + '-' + targetLanguage + ' 本地译文',
+            destroy() {}
+        })
+    }})''')
+    tab = page.locator('#answer-sources [data-evidence-tab]').first
+    tab.click()
+    tab.click()
+    page.get_by_role('button', name='本地翻译（英译中）').first.click()
+    expect(page.locator('#answer-sources .citation-translation').first).to_contain_text('en-zh 本地译文')
     page.get_by_role('link', name='打开引用段落').first.click()
     expect(page.get_by_role('heading', name='引用段落', exact=True)).to_be_visible()
     page.go_back()

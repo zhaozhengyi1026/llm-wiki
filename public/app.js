@@ -1194,10 +1194,35 @@ function citationTranslation(data) {
   return `<h3>中文译文</h3>${data.translations.map(block => markdown(block, false)).join('')}`;
 }
 
+async function translateOnDevice(excerpt) {
+  const options = { sourceLanguage: 'en', targetLanguage: 'zh' };
+  let translator;
+  try {
+    if (await Translator.availability(options) === 'unavailable') throw new Error();
+    translator = await Translator.create(options);
+    const translations = [];
+    for (const block of excerpt.split(/\n\s*\n/)) {
+      if (!block.trim()) continue;
+      const parts = block.match(/[\s\S]{1,800}(?:\s|$)|[\s\S]{1,800}/gu);
+      const lines = [];
+      for (const part of parts) {
+        lines.push(/[A-Za-z]/.test(part) ? await translator.translate(part) : part);
+      }
+      translations.push(lines.join(' '));
+    }
+    return { translations };
+  } catch {
+    throw new Error('浏览器本地英译中失败，请检查语言包下载或接入模型后重试。');
+  } finally {
+    translator?.destroy?.();
+  }
+}
+
 async function translateCitation(control) {
   const excerpt = control.dataset.excerpt;
   if (!excerpt || translatedCitations.has(excerpt)) return;
-  const entry = {};
+  const local = control.dataset.local === 'true';
+  const entry = { status: local ? '正在本地翻译，首次使用可能需要下载英中语言包…' : '正在翻译引用…' };
   translatedCitations.set(excerpt, entry);
   function updateCards(error) {
     for (const button of document.querySelectorAll('[data-action="translate-citation"]')) {
@@ -1205,7 +1230,7 @@ async function translateCitation(control) {
       const target = button.closest('.evidence').querySelector('.citation-translation');
       target.hidden = false;
       if (entry.data) target.innerHTML = citationTranslation(entry.data);
-      else target.textContent = error || '正在翻译引用…';
+      else target.textContent = error || entry.status;
       button.hidden = Boolean(entry.data);
       button.disabled = !error;
       if (error) button.textContent = '重试翻译';
@@ -1213,7 +1238,7 @@ async function translateCitation(control) {
   }
   updateCards();
   try {
-    entry.data = await api('citations/translate', { excerpt });
+    entry.data = local ? await translateOnDevice(excerpt) : await api('citations/translate', { excerpt });
     if (translatedCitations.get(excerpt) === entry) updateCards();
   } catch (error) {
     if (translatedCitations.get(excerpt) !== entry) return;
@@ -1292,10 +1317,12 @@ function answerEvidence(item, heading = true) {
   const translated = entry?.data;
   const translation = !excerpt.trim() || translated ? '' : state.model
     ? `<button type="button" class="button secondary" data-action="translate-citation" data-excerpt="${escape(excerpt)}" title="将此摘录发送给已接入的模型" ${entry ? 'disabled' : ''}>翻译为中文</button>`
-    : '<a class="text-link" href="#models">接入模型后翻译</a>';
+    : globalThis.Translator?.create && globalThis.Translator?.availability
+      ? `<button type="button" class="button secondary" data-action="translate-citation" data-local="true" data-excerpt="${escape(excerpt)}" ${entry ? 'disabled' : ''}>本地翻译（英译中）</button><small>首次使用可能下载语言包</small>`
+      : '<small>浏览器不支持本地翻译</small><a class="text-link" href="#models">接入模型后翻译</a>';
   return `<section class="evidence">${heading ? `<a class="text-link evidence-title" href="#source/${item.id}">${icon('file')} [${item.number}] ${escape(item.title)}</a>` : ''}
     <p class="evidence-position">${position}</p><div class="evidence-excerpt"${excerptData}>${evidenceMarkdown(excerpt, item.id)}</div>
-    <section class="citation-translation prose" aria-live="polite" ${entry ? '' : 'hidden'}>${translated ? citationTranslation(translated) : entry ? '正在翻译引用…' : ''}</section>
+    <section class="citation-translation prose" aria-live="polite" ${entry ? '' : 'hidden'}>${translated ? citationTranslation(translated) : entry?.status || ''}</section>
     ${item.graphPath?.length ? `<p class="muted">关联主题 · ${item.graphPath.map(edge => escape(edge.topic)).join(' → ')}</p>` : ''}
     ${item.entityPath?.length ? `<p class="muted">实体关系 · ${item.entityPath.map(edge => [edge.from, edge.relation, edge.to].map(escape).join(' → ')).join('；')}</p>` : ''}
     <div class="evidence-links">${item.passage ? `<a class="text-link passage-link" href="#passage/${item.passage.id}${chat ? '/' + encodeURIComponent(chat.id) : ''}">打开引用段落 ${icon('arrow')}</a>` : `<a class="text-link" href="#source/${item.id}">打开资料 ${icon('arrow')}</a>`}
