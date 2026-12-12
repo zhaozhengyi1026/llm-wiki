@@ -80,7 +80,7 @@ let sidebarCollapsed = localStorage.getItem('llm-wiki.sidebar') === 'collapsed';
 document.body.toggleAttribute('data-sidebar-collapsed', sidebarCollapsed);
 const translatedCitations = new Map();
 const excerptDisplays = new Map();
-let selectedEvidence = null;
+const expandedEvidence = new Set();
 let evidenceTurnId = null;
 const activeChatKey = 'llm-wiki.active-chat';
 const answerRatioKey = 'llm-wiki.answer-ratio';
@@ -644,7 +644,7 @@ async function runQuery(data) {
   lastRevisionAttempt = null;
   querySettings = data;
   setEvidenceTurn(null);
-  selectedEvidence = null;
+  expandedEvidence.clear();
   citationWindows.replaceChildren();
   queryJob = { data, stage: 'submitting', started: performance.now() };
   result = null;
@@ -829,7 +829,7 @@ async function reviseAnswer(turnId, value) {
       querySettings = turn.settings;
     }
     if (evidenceTurn()?.id === turnId) {
-      selectedEvidence = null;
+      expandedEvidence.clear();
       citationWindows.replaceChildren();
     }
     lastRevisionAttempt = null;
@@ -947,7 +947,7 @@ function evidencePanel() {
   const citations = readerCitations();
   if (!citations.length) return '<p class="evidence-empty muted">暂无引用资料</p>';
   return `<div class="evidence-list">${[...citations].sort((a, b) => a.number - b.number).map(item => {
-    const active = item.number === selectedEvidence;
+    const active = expandedEvidence.has(item.number);
     return `<section class="citation-card${active ? ' selected' : ''}"><div class="citation-card-head">
       <button type="button" class="citation-preview-button" data-evidence-tab="${item.number}" aria-expanded="${active}"><span>[${item.number}]</span> <span>${escape(item.title)}</span></button>
       ${item.excerpt ? copyButton(`复制引用 ${item.number}`, item.excerpt, true) : ''}
@@ -962,8 +962,13 @@ function evidenceKey() {
 }
 
 function restoreEvidence() {
-  const number = Number(sessionStorage.getItem(evidenceKey()));
-  selectedEvidence = readerCitations().some(item => item.number === number) ? number : null;
+  expandedEvidence.clear();
+  const saved = sessionStorage.getItem(evidenceKey());
+  if (!saved) return;
+  const available = new Set(readerCitations().map(item => item.number));
+  for (const number of saved.split(',').map(Number)) {
+    if (available.has(number)) expandedEvidence.add(number);
+  }
 }
 
 function inspectEvidence(number, { reveal = false, toggle = false, turnId } = {}) {
@@ -979,11 +984,12 @@ function inspectEvidence(number, { reveal = false, toggle = false, turnId } = {}
   if (!citations.length) return;
   const mobile = matchMedia('(max-width: 1050px)').matches;
   if (number !== null && citations.some(item => item.number === number)) {
-    selectedEvidence = toggle && selectedEvidence === number ? null : number;
+    if (toggle && expandedEvidence.has(number)) expandedEvidence.delete(number);
+    else expandedEvidence.add(number);
     const key = evidenceKey();
     if (key) {
-      if (selectedEvidence === null) sessionStorage.removeItem(key);
-      else sessionStorage.setItem(key, String(selectedEvidence));
+      if (!expandedEvidence.size) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, [...expandedEvidence].join(','));
     }
   }
   if (reveal && !mobile) setCitationCollapsed(false);
@@ -1004,9 +1010,9 @@ function inspectEvidence(number, { reveal = false, toggle = false, turnId } = {}
     hydrateEvidence(body);
   }
   const panel = dialog.open && openDialog === 'evidence' ? dialog : rail;
-  const target = number ?? selectedEvidence;
+  const target = number ?? expandedEvidence.values().next().value ?? null;
   const control = target === null ? null : panel.querySelector(`[data-evidence-tab="${target}"]`);
-  if (control && selectedEvidence !== null) {
+  if (control && reveal && expandedEvidence.has(target)) {
     const card = control.closest('.citation-card');
     panel.scrollTop += card.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientTop - 8;
   }
@@ -1688,7 +1694,7 @@ function applyDeletedChats(ids) {
   queryJob = null;
   result = null;
   querySettings = {};
-  selectedEvidence = null;
+  expandedEvidence.clear();
 }
 
 function showBatchDelete() {
@@ -1952,7 +1958,7 @@ document.addEventListener('click', event => {
     result = null;
     querySettings = {};
     queryJob = null;
-    selectedEvidence = null;
+    expandedEvidence.clear();
     if (route === 'ask') void render().then(() => main.querySelector('#question')?.focus());
     else navigate('ask');
   }
