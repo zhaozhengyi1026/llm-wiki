@@ -130,6 +130,70 @@ test('moving a version date updates both adjacent boundaries without gaps or ove
   assert.equal(wiki.source(middle).versionInfo.validTo, '2025-09-01');
 });
 
+test('startup repairs legacy version boundaries and preserves a folder removal gap', async t => {
+  const directory = mkdtempSync(join(tmpdir(), 'wiki-legacy-versions-'));
+  const filename = join(directory, 'wiki.sqlite');
+  let wiki = openWiki(filename, local);
+  t.after(() => {
+    wiki?.close();
+    rmSync(directory, { recursive: true, force: true });
+  });
+  async function chain(title, dates) {
+    const ids = [];
+    for (const [i, validFrom] of dates.entries()) {
+      const id = await add(wiki, { title: title + (i + 1), content: title + '允许借阅' + (10 - i) + '天。' });
+      wiki.changeVersion(id, { validFrom, ...(i ? { replaces: ids[i - 1] } : {}) });
+      ids.push(id);
+    }
+    return ids;
+  }
+  const [first, middle, last] = await chain('松露书室借期', ['2024-01-01', '2025-01-01', '2025-06-01']);
+  const [removed, restored] = await chain('花榆书室借期', ['2024-01-01', '2025-06-01']);
+  const [folderOld, folderNext] = await chain('翠榭书室借期', ['2024-01-01', '2025-01-01']);
+  const legacy = new DatabaseSync(filename);
+  try {
+    legacy.exec('DROP TABLE lifecycle_migrations; DROP TABLE source_retirements');
+    const setStart = legacy.prepare('UPDATE source_versions SET valid_from = ? WHERE source_id = ?');
+    setStart.run('2025-03-01', middle);
+    setStart.run('2025-05-01', last);
+    setStart.run('2025-06-01', folderNext);
+    legacy.prepare('UPDATE source_versions SET valid_to = ? WHERE source_id = ?').run('2025-02-01', removed);
+    const job = legacy.prepare(`INSERT INTO import_jobs(id, fingerprint, filename, bytes, settings, state, source_id, created, updated)
+      VALUES (?, ?, ?, X'', ?, 'done', ?, ?, ?)`);
+    for (const [id, path, date] of [[removed, 'removed.txt', '2024-01-01'], [restored, 'removed.txt', '2025-06-01'],
+      [folderOld, 'updated.txt', '2024-01-01'], [folderNext, 'updated.txt', '2025-01-01']]) {
+      const time = date + 'T12:00:00Z';
+      job.run(id, id, path, JSON.stringify({ folder: { root: 'inbox', path } }), id, time, time);
+    }
+  } finally {
+    legacy.close();
+  }
+
+  const citations = async (question, asOf) => (await wiki.query({ question, asOf })).citations
+    .filter(item => item.title.startsWith(question)).map(item => item.id);
+  assert.deepEqual(await citations('松露书室借期', '2025-02-15'), []);
+  assert.deepEqual(new Set(await citations('松露书室借期', '2025-05-15')), new Set([middle, last]));
+  wiki.close();
+  wiki = null;
+  wiki = openWiki(filename, local);
+  assert.deepEqual(await citations('松露书室借期', '2025-02-15'), [first]);
+  assert.deepEqual(await citations('松露书室借期', '2025-04-15'), [middle]);
+  assert.deepEqual(await citations('松露书室借期', '2025-05-01'), [last]);
+  assert.deepEqual(await citations('翠榭书室借期', '2025-04-15'), [folderOld]);
+  assert.deepEqual(await citations('翠榭书室借期', '2025-06-01'), [folderNext]);
+  assert.deepEqual(await citations('花榆书室借期', '2025-01-31'), [removed]);
+  assert.deepEqual(await citations('花榆书室借期', '2025-04-15'), []);
+  assert.deepEqual(await citations('花榆书室借期', '2025-06-01'), [restored]);
+  wiki.changeVersion(restored, { validFrom: '2025-08-01' });
+  assert.equal(wiki.source(removed).versionInfo.validTo, '2025-02-01');
+  wiki.close();
+  wiki = null;
+  wiki = openWiki(filename, local);
+  assert.deepEqual(await citations('花榆书室借期', '2025-07-15'), []);
+  assert.deepEqual(await citations('花榆书室借期', '2025-08-01'), [restored]);
+  assert.equal(wiki.source(first).versionInfo.validTo, '2025-03-01');
+});
+
 test('paragraph citations keep original page position and can be independently challenged', async t => {
   let accepted = false;
   const wiki = openWiki(':memory:', { configured: true, name: 'test', async ask(_, input) {
@@ -257,6 +321,9 @@ test('batch tasks are durable, detect duplicate files and keep originals', async
   const { id: pasted } = wiki.archive({ title: '会议记录', content });
   const input = { files: [{ name: 'meeting.txt', data: Buffer.from(content).toString('base64') }], tags: ['会议'] };
   const [jobId] = wiki.imports.enqueue(input);
+  wiki.imports.cancel(jobId);
+  assert.deepEqual(wiki.imports.enqueue(input), [jobId]);
+  assert.equal(wiki.imports.list().find(job => job.id === jobId).state, 'queued');
   assert.deepEqual(wiki.imports.enqueue(input), [jobId]);
   async function completed(id) {
     for (let i = 0; i < 60; i++) {

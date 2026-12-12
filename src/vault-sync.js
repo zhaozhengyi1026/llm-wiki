@@ -43,7 +43,26 @@ export function createVault(directory, { snapshot, page, review, fail }) {
   const root = resolve(directory);
   mkdirSync(root, { recursive: true });
   const manifest = join(root, '.wiki-sync.json');
-  const latest = () => parseManifest(read(manifest, metadataLimit, '同步清单') || '{}');
+  const journal = join(root, '.wiki-publish.json');
+  const indexPath = join(root, 'Wiki 索引.md');
+  // A crash can leave a prefix of the batch installed. Adopt only exact matches.
+  function latest() {
+    const records = parseManifest(read(manifest, metadataLimit, '同步清单') || '{}');
+    const interrupted = read(journal, metadataLimit, '发布记录');
+    if (interrupted === null) return records;
+    for (const [id, expected] of Object.entries(parseManifest(interrupted))) {
+      if (id === 'index') {
+        const index = read(indexPath, metadataLimit, 'Wiki 索引');
+        if (index !== null && digest(index) === expected) records.index = expected;
+      } else if (/^[a-f0-9-]{36}$/.test(id)) {
+        const file = read(fileFor(id));
+        if (file !== null && digest(file) === expected?.file) records[id] = expected;
+      }
+    }
+    replace(manifest, manifestContent(records));
+    unlinkSync(journal);
+    return records;
+  }
   const fileFor = id => join(root, id + '.md');
   const normalize = value => value.replace(/\r\n/g, '\n');
   const markdown = item => `# ${item.title.replace(/[\r\n]/g, ' ')}\n\n${start}\n${normalize(item.body)}\n${end}\n`;
@@ -79,10 +98,9 @@ export function createVault(directory, { snapshot, page, review, fail }) {
       }
       const content = markdown(current);
       checkSize(Buffer.byteLength(content), pageLimit, 'Markdown 文件');
-      if (existing !== content) writes.push({ path, content });
+      if (existing !== content) writes.push({ path, content, existing });
       records[item.id] = { body: digest(normalize(current.body)), file: digest(content) };
     }
-    const indexPath = join(root, 'Wiki 索引.md');
     const existing = read(indexPath, metadataLimit, 'Wiki 索引');
     let indexContent;
     if (existing === null || records.index === digest(existing)) {
@@ -91,10 +109,21 @@ export function createVault(directory, { snapshot, page, review, fail }) {
       records.index = digest(indexContent);
     }
     const content = manifestContent(records);
-    for (const file of writes) replace(file.path, file.content);
-    if (indexContent !== undefined && indexContent !== existing) replace(indexPath, indexContent);
+    const written = writes.length;
+    if (indexContent !== undefined && indexContent !== existing) {
+      writes.push({ path: indexPath, content: indexContent, existing });
+    }
+    if (writes.length) {
+      replace(journal, content);
+      for (const file of writes) {
+        const current = file.path === indexPath ? read(indexPath, metadataLimit, 'Wiki 索引') : read(file.path);
+        if (current !== file.existing) fail('发布期间文件已变化，请重新检查目录。', 409);
+        replace(file.path, file.content);
+      }
+    }
     replace(manifest, content);
-    return { directory: root, written: writes.length, changes };
+    if (writes.length) unlinkSync(journal);
+    return { directory: root, written, changes };
   }
   function apply(id, token) {
     if (!/^[a-f0-9-]{36}$/.test(id)) fail('知识页编号无效。');

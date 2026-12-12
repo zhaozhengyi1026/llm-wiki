@@ -181,7 +181,7 @@ python -m venv data/docling-env
 
 `connectors.public.json` 提供两个实际来源。GitHub 连接器按仓库和文件路径获取文档，RSS 或 Atom 连接器获取发布摘要。也可保留已有的 SQLite 和 HTTPS JSON 来源。设置 `WIKI_CONNECTORS_FILE=connectors.public.json` 和 `WIKI_CONNECTORS_AUTO_SECONDS=900` 后，刷新结果会进入来源目录，再由目录同步处理。批量导入页会显示每个来源的同步记录和文件处理阶段。
 
-把 [网页剪藏扩展](browser-clipper/) 作为已解压扩展加载到 Chrome 或 Edge。选中文字或打开文章后点击扩展，网页正文会送到工作台的核对表单。提交后归档，分享工作台时可填写已经配置的 HTTPS 地址。
+把 [网页剪藏扩展](browser-clipper/) 作为已解压扩展加载到 Chrome 或 Edge。升级后在扩展管理页重新加载扩展。首次使用时打开扩展，授权本机或团队工作台地址。正文通过五分钟草稿送到核对页，页面地址只含草稿 ID。归档时会移除来源链接的登录信息、查询参数和片段。授权完成后也可用网页右键菜单剪藏选中的文字。
 
 ### 本地启动与团队部署
 
@@ -195,7 +195,12 @@ docker compose up --build -d
 
 Docker 默认仅将端口发布到本机。若同一台电脑已有工作台使用 8787，先关闭该实例再启动团队容器。首次生成身份配置后，用脚本输出的令牌登录。新增成员后重启容器加载新配置。Linux 上用 `WIKI_CONTAINER_USER` 指定可读写团队数据目录的 UID:GID。
 
-团队远程访问时通过 HTTPS 反向代理转发到 127.0.0.1:8787，保留原始 Host，并在环境变量中设置一致的 `WIKI_PUBLIC_ORIGIN`。如需向量，启用 Compose 的 `semantic` 配置并设置 `WIKI_TEAM_EMBEDDING_BASE_URL=http://vectors:8789/v1`，沿用已经下载的 `data/minilm`。多用户的问答记录按账号隔离。
+团队远程访问时通过 HTTPS 反向代理转发到 127.0.0.1:8787，保留原始 Host，并在环境变量中设置一致的 `WIKI_PUBLIC_ORIGIN`。如需向量，启用 Compose 的 `semantic` 配置并设置 `WIKI_TEAM_EMBEDDING_BASE_URL=http://vectors:8789/v1`，沿用已经下载的 `data/minilm`。
+
+- **账号与记录**。会话和反馈按账号隔离，共享活动仅显示问答事件和引用数量。升级首次打开每个工作区时，会清理历史共享问答文本、无法确认归属的旧反馈及其复测内容。升级前已保存的导出文件和备份需按原有敏感数据管理。
+- **登录和令牌轮换**。浏览器会话最长八小时，退出立即撤销当前会话。API 客户端使用 `Authorization: Bearer`。先运行 `npm run invite -- --list` 找到账号标识，再执行 `npm run rotate-token -- research <账号标识>`。保存新令牌并运行 `docker compose restart wiki`。重启后旧令牌与旧浏览器会话失效，已有对话和反馈继续归该账号。单独配置文件可作为命令最后一个参数。
+- **模型用量**。默认账号与工作区并发分别为 2 和 6，每分钟上游调用上限分别为 24 和 96，每个 UTC 日上限分别为 400 和 2400。问答、翻译、核验、向量请求按实际调用计数，后台任务使用工作区的后台额度。可通过 `WIKI_MODEL_LIMITS` 调整。分钟和每日用量保存在数据库路径旁的 `<数据库文件名>.usage.sqlite`，重启后继续计数。并发上限按服务进程计算。管理员可以运行模型连通性检查和启动批量抽取。
+- **文档解析**。Compose 的解析容器以非 root 用户运行，无网络、工作区数据挂载或模型密钥。Web 服务只通过共享套接字发送文件。容器限制内存、CPU、临时文件大小和进程数，解析并发上限为 2。Windows 单机直启隔离子进程环境变量和临时目录，使用当前 Windows 用户权限，适合处理可信来源。团队部署用 Compose 或配置 `WIKI_PARSER_SOCKET` 接入同等隔离的解析器。
 
 ## 测试
 

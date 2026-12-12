@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
 
 const states = new Set(['active', 'archived', 'superseded']);
+const boundaryMigration = 'repair-version-boundaries-v1';
+const isDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  new Date(`${value}T00:00:00.000Z`).toJSON()?.slice(0, 10) === value;
 
 export function createLifecycle(db, fail) {
   db.exec(`
@@ -14,6 +17,7 @@ export function createLifecycle(db, fail) {
     CREATE TABLE IF NOT EXISTS source_retirements (
       source_id TEXT PRIMARY KEY REFERENCES sources(id), retired_on TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS lifecycle_migrations (name TEXT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS knowledge_reviews (
       id TEXT PRIMARY KEY, page_id TEXT NOT NULL REFERENCES pages(id),
       status TEXT NOT NULL, body TEXT NOT NULL, note TEXT NOT NULL,
@@ -45,9 +49,42 @@ export function createLifecycle(db, fail) {
   function day(value) {
     if (!value) return '';
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) fail('有效期应使用 YYYY-MM-DD。');
-    const time = new Date(`${value}T00:00:00.000Z`);
-    if (!Number.isFinite(+time) || time.toISOString().slice(0, 10) !== value) fail('有效期日期无效。');
+    if (!isDay(value)) fail('有效期日期无效。');
     return value;
+  }
+
+  function migrateBoundaries() {
+    if (get('SELECT 1 FROM lifecycle_migrations WHERE name = ?', boundaryMigration)) return;
+    const links = all(`SELECT old.source_id AS id, old.valid_from AS oldStart, old.valid_to AS oldEnd,
+      next.source_id AS successor, next.valid_from AS nextStart, r.retired_on AS retiredOn
+      FROM source_versions next JOIN source_versions old ON old.source_id = next.replaces
+      LEFT JOIN source_retirements r ON r.source_id = old.source_id
+      WHERE next.family = old.family AND old.source_id <> next.source_id
+        AND (SELECT COUNT(*) FROM source_versions sibling WHERE sibling.replaces = old.source_id) = 1
+        AND old.valid_to <> CASE WHEN r.retired_on < next.valid_from THEN r.retired_on ELSE next.valid_from END`);
+    const folderJobs = new Map(all(`SELECT source_id AS id, json_extract(settings, '$.folder.root') AS root,
+      json_extract(settings, '$.folder.path') AS path, substr(updated, 1, 10) AS importedOn
+      FROM import_jobs WHERE state = 'done' AND source_id IS NOT NULL
+        AND json_type(CASE WHEN json_valid(settings) THEN settings END, '$.folder') = 'object'`)
+      .map(item => [item.id, item]));
+    const recordRetirement = db.prepare('INSERT INTO source_retirements VALUES (?, ?)');
+    const updateEnd = db.prepare('UPDATE source_versions SET valid_to = ? WHERE source_id = ?');
+    for (const { id, oldStart, oldEnd, successor, nextStart, retiredOn } of links) {
+      if (!isDay(nextStart) || (oldStart && (!isDay(oldStart) || oldStart > nextStart))) continue;
+      let cap = retiredOn;
+      const oldJob = folderJobs.get(id);
+      const newJob = folderJobs.get(successor);
+      // Older folder restores did not record retirement separately. The predecessor's
+      // saved end predates the restore job, whereas a normal replacement ends on its import day.
+      if (!cap && oldJob?.root && oldJob.path && oldJob.root === newJob?.root && oldJob.path === newJob.path &&
+          isDay(oldEnd) && isDay(newJob.importedOn) && oldEnd < newJob.importedOn && oldEnd >= oldStart) {
+        recordRetirement.run(id, oldEnd);
+        cap = oldEnd;
+      }
+      const end = cap && cap < nextStart ? cap : nextStart;
+      if (end !== oldEnd && end >= oldStart) updateEnd.run(end, id);
+    }
+    run('INSERT INTO lifecycle_migrations VALUES (?)', boundaryMigration);
   }
 
   function store(item) {
@@ -156,7 +193,7 @@ export function createLifecycle(db, fail) {
       modelCount: rows.filter(row => row.method === 'model').length };
   }
 
-  return { read, eligible, changeVersion, retireFolderSource, recordReview, restore, stats,
+  return { read, eligible, changeVersion, retireFolderSource, migrateBoundaries, recordReview, restore, stats,
     reviews: id => all('SELECT id, status, reason, created FROM knowledge_reviews WHERE page_id = ? ORDER BY rowid DESC LIMIT 20', id),
     pending: () => all(`SELECT r.page_id AS pageId, p.title, r.reason FROM knowledge_reviews r JOIN pages p ON p.id = r.page_id
       WHERE r.status = 'pending' AND r.rowid = (SELECT max(q.rowid) FROM knowledge_reviews q WHERE q.page_id = r.page_id) ORDER BY r.rowid DESC`),

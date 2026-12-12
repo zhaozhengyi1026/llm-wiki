@@ -1,4 +1,5 @@
 import { WikiError } from './wiki.js';
+import { modelSignal, upstreamSignal } from './model-budget.js';
 
 function nonnegative(value) {
   if (typeof value === 'string' && value.trim()) value = Number(value);
@@ -37,13 +38,14 @@ export function makeModel(env = process.env, observeUsage) {
     async ask(system, input, onUsage) {
       if (!configured) throw new WikiError('请先在 .env 配置模型地址和名称，然后重启工作台。', 503);
       let response;
+      const signal = upstreamSignal(90000);
       try {
         const url = new URL(`${base.replace(/\/+$/, '')}/chat/completions`);
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error();
         response = await fetch(url, {
           method: 'POST',
           redirect: 'error',
-          signal: AbortSignal.timeout(90000),
+          signal,
           headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
           body: JSON.stringify({ model: name, messages: [
             { role: 'system', content: system },
@@ -51,6 +53,7 @@ export function makeModel(env = process.env, observeUsage) {
           ] })
         });
       } catch {
+        modelSignal()?.throwIfAborted();
         throw new WikiError('无法连接模型，或模型响应超时。请检查接口地址并重试。', 502);
       }
       if (!response.ok) throw new WikiError(`模型接口返回 HTTP ${response.status}。请检查配置或稍后重试。`, 502);
@@ -63,6 +66,7 @@ export function makeModel(env = process.env, observeUsage) {
         if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error();
         return result;
       } catch {
+        modelSignal()?.throwIfAborted();
         throw new WikiError('模型没有返回可解析的 JSON，请重试或更换模型。', 502, 'MODEL_JSON');
       }
     }
@@ -77,11 +81,12 @@ export function makeEmbeddings(env = process.env) {
     configured: Boolean(base && name), name,
     async embed(input) {
       let response;
+      const signal = upstreamSignal(45000);
       try {
         const url = new URL(`${base.replace(/\/+$/, '')}/embeddings`);
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) throw new Error();
         response = await fetch(url, {
-          method: 'POST', redirect: 'error', signal: AbortSignal.timeout(45000),
+          method: 'POST', redirect: 'error', signal,
           headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
           body: JSON.stringify({ model: name, input })
         });
@@ -95,6 +100,7 @@ export function makeEmbeddings(env = process.env) {
         if (!vectors.every(vector => Array.isArray(vector) && vector.length > 0 && vector.length <= 8192 && vector.length === vectors[0].length && vector.every(Number.isFinite))) throw new Error();
         return vectors;
       } catch {
+        modelSignal()?.throwIfAborted();
         throw new WikiError('向量模型无法使用，请检查接口、模型名称或响应格式。', 502);
       }
     }

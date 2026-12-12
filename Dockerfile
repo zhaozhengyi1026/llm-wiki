@@ -7,7 +7,7 @@ RUN npm ci --omit=dev
 COPY requirements-ingest.txt ./
 RUN python3 -m venv /opt/wiki-python && /opt/wiki-python/bin/pip install --no-cache-dir -r requirements-ingest.txt onnxruntime tokenizers
 COPY --chown=node:node . .
-RUN mkdir -p data && chown node:node data
+RUN mkdir -p data /run/wiki-parser && chown node:node data /run/wiki-parser
 ENV WIKI_PYTHON=/opt/wiki-python/bin/python
 ENV WIKI_BIND_HOST=0.0.0.0
 ENV WIKI_WORKSPACES_FILE=/app/data/workspaces.json

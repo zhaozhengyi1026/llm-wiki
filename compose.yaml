@@ -3,10 +3,15 @@ services:
     build: .
     image: llm-wiki-local
     init: true
+    depends_on:
+      parser:
+        condition: service_healthy
     user: "${WIKI_CONTAINER_USER:-1000:1000}"
     ports:
       - "127.0.0.1:8787:8787"
     environment:
+      WIKI_PARSER_SOCKET: /run/wiki-parser/parser.sock
+      WIKI_MODEL_LIMITS: ${WIKI_MODEL_LIMITS:-}
       WIKI_PUBLIC_ORIGIN: ${WIKI_PUBLIC_ORIGIN:-}
       WIKI_LLM_BASE_URL: ${WIKI_LLM_BASE_URL:-}
       WIKI_LLM_MODEL: ${WIKI_LLM_MODEL:-}
@@ -20,6 +25,31 @@ services:
       WIKI_EMBEDDING_API_KEY: ${WIKI_EMBEDDING_API_KEY:-}
     volumes:
       - ./data/team:/app/data
+      - parser-socket:/run/wiki-parser:ro
+  parser:
+    image: llm-wiki-local
+    build: .
+    init: true
+    user: "1000:1000"
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 80
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=192m,mode=1777
+    environment:
+      WIKI_PARSER_OFFLINE: "1"
+    command: ["node", "scripts/parser-service.mjs", "/run/wiki-parser/parser.sock"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const c=require('node:net').connect('/run/wiki-parser/parser.sock');c.on('connect',()=>c.end());c.on('error',()=>process.exit(1));"]
+      interval: 5s
+      timeout: 2s
+      retries: 6
+    volumes:
+      - parser-socket:/run/wiki-parser
   vectors:
     profiles: ["semantic"]
     image: llm-wiki-local
@@ -30,3 +60,5 @@ services:
     command: ["/opt/wiki-python/bin/python", "evaluation/embedding_server.py", "--host", "0.0.0.0", "--directory", "/model"]
     volumes:
       - ./data/minilm:/model:ro
+volumes:
+  parser-socket:

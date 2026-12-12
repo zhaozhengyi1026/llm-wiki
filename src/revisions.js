@@ -47,6 +47,7 @@ export function createRevisions(db, { model, write, source, page, publish, findP
       WHERE f.source_id=? AND f.status <> 'rejected' ORDER BY f.status='approved' DESC,f.id`, oldId);
     const targets = [...affected.map(item => ({ id: item.id, kind: item.kind, title: item.title, prior: item.kind === 'answer' ? item.body : item.evidence })),
       ...facts.map(item => ({ id: item.id, kind: 'fact', fieldKind: item.kind, title: `${item.name} · ${item.predicate}`, prior: item.value }))];
+    const pending = [];
     for (let start = 0; start < targets.length && !closed; start += 8) {
       const batch = targets.slice(start, start + 8);
       const parts = [...new Map([...fresh, ...batch.flatMap(item => findPassages(newId, `${item.title} ${item.prior}`.slice(0, 900), incoming.title))]
@@ -57,22 +58,27 @@ export function createRevisions(db, { model, write, source, page, publish, findP
           passages: parts.map(({ id, text }) => ({ id, text })) });
       if (!Array.isArray(response.drafts)) throw new Error('模型没有返回修订列表。');
       if (closed) return;
-      write(() => {
-        for (const item of response.drafts.slice(0, batch.length)) {
-          const target = batch.find(record => record.id === item?.target);
-          const part = parts.find(record => record.id === item?.passage);
-          const quote = typeof item?.quote === 'string' ? item.quote.trim() : '';
-          const proposed = typeof item?.proposed === 'string' ? item.proposed.trim() : '';
-          const reason = typeof item?.reason === 'string' ? item.reason.trim().slice(0, 1000) : '';
-          if (!target || !part || quote.length < 8 || quote.length > 500 || !part.text.includes(quote) ||
-              !proposed || proposed.length > (['relation', 'alias'].includes(target.fieldKind) ? 90 : target.kind === 'fact' ? 500 : 2600) ||
-              proposed === target.prior || /\[\d+\]/.test(proposed) || !reason) continue;
-          run(`INSERT INTO revision_drafts(id,old_source,new_source,kind,target,prior,proposed,passage_id,quote,reason,created)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(old_source,new_source,kind,target) DO NOTHING`,
-            randomUUID(), oldId, newId, target.kind, target.id, target.prior, proposed, part.id, quote, reason, now());
-        }
-      });
+      for (const item of response.drafts.slice(0, batch.length)) {
+        const target = batch.find(record => record.id === item?.target);
+        const part = parts.find(record => record.id === item?.passage);
+        const quote = typeof item?.quote === 'string' ? item.quote.trim() : '';
+        const proposed = typeof item?.proposed === 'string' ? item.proposed.trim() : '';
+        const reason = typeof item?.reason === 'string' ? item.reason.trim().slice(0, 1000) : '';
+        if (!target || !part || quote.length < 8 || quote.length > 500 || !part.text.includes(quote) ||
+            !proposed || proposed.length > (['relation', 'alias'].includes(target.fieldKind) ? 90 : target.kind === 'fact' ? 500 : 2600) ||
+            proposed === target.prior || /\[\d+\]/.test(proposed) || !reason) continue;
+        pending.push([randomUUID(), oldId, newId, target.kind, target.id, target.prior, proposed, part.id, quote, reason, now()]);
+      }
     }
+    if (closed) return;
+    // Swap only undecided drafts after all batches succeed. Old approval links must expire.
+    write(() => {
+      run("DELETE FROM revision_drafts WHERE old_source=? AND new_source=? AND state='pending'", oldId, newId);
+      for (const values of pending) {
+        run(`INSERT INTO revision_drafts(id,old_source,new_source,kind,target,prior,proposed,passage_id,quote,reason,created)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(old_source,new_source,kind,target) DO NOTHING`, ...values);
+      }
+    });
   }
 
   function wake() {

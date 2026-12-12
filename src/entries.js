@@ -48,6 +48,13 @@ export function createEntries(db, { model, write, source, eligible, fail }) {
     );
   `);
   const stmt = sql => db.prepare(sql);
+  write(() => {
+    if (stmt('PRAGMA table_info(answer_feedback)').all().some(column => column.name === 'owner')) return;
+    db.exec(`ALTER TABLE answer_feedback ADD COLUMN owner TEXT;
+      DELETE FROM feedback_checks;
+      UPDATE answer_feedback SET question='', issue='', resolution='';
+      CREATE INDEX IF NOT EXISTS answer_feedback_owner ON answer_feedback(owner, created)`);
+  });
   let closed = false;
   let worker = null;
 
@@ -315,10 +322,10 @@ export function createEntries(db, { model, write, source, eligible, fail }) {
     return record(fact.entity);
   }
 
-  function feedback(input) {
+  function feedback(input, owner = 'local') {
     if (input.id) {
-      const row = stmt('SELECT * FROM answer_feedback WHERE id=?').get(input.id);
-      if (!row || !['reviewing', 'resolved'].includes(input.state) || !clean(input.resolution)) fail('请选择反馈并说明处理方式。');
+      const row = ownedFeedback(input.id, owner);
+      if (!['reviewing', 'resolved'].includes(input.state) || !clean(input.resolution)) fail('请选择反馈并说明处理方式。');
       const entryId = input.entryId || row.entry_id;
       if (entryId) record(entryId);
       stmt('UPDATE answer_feedback SET state=?,resolution=?,entry_id=?,updated=? WHERE id=?')
@@ -330,7 +337,8 @@ export function createEntries(db, { model, write, source, eligible, fail }) {
     const id = randomUUID();
     const entryId = input.entryId || null;
     if (entryId) record(entryId);
-    stmt('INSERT INTO answer_feedback VALUES(?,?,?,?,?,?,?,?)').run(id, question, issue, entryId, 'open', '', day(), day());
+    stmt('INSERT INTO answer_feedback(id,question,issue,entry_id,state,resolution,created,updated,owner) VALUES(?,?,?,?,?,?,?,?,?)')
+      .run(id, question, issue, entryId, 'open', '', day(), day(), owner);
     return { id };
   }
 
@@ -359,17 +367,22 @@ export function createEntries(db, { model, write, source, eligible, fail }) {
     return old.entity;
   }
 
-  function feedbackRecord(id) {
-    const row = stmt('SELECT * FROM answer_feedback WHERE id=?').get(id);
+  function ownedFeedback(id, owner) {
+    const row = stmt('SELECT id,question,issue,entry_id,state,resolution,created,updated FROM answer_feedback WHERE id=? AND owner=?').get(id, owner);
     if (!row) fail('找不到该反馈。', 404);
+    return row;
+  }
+
+  function feedbackRecord(id, owner = 'local') {
+    const row = ownedFeedback(id, owner);
     return { ...row, checks: stmt('SELECT answer,citations,created FROM feedback_checks WHERE feedback_id=? ORDER BY id DESC LIMIT 10')
       .all(id).map(item => ({ ...item, citations: JSON.parse(item.citations) })) };
   }
 
   return { enqueue, run, splitStalled, stats, search, record, review, relations, audit, feedback, feedbackRecord, publishRevision, close: () => { closed = true; },
-    flagAnswer: (question, issue, entryId) => {
-      if (stmt("SELECT 1 FROM answer_feedback WHERE question=? AND state IN ('open','reviewing') LIMIT 1").get(question)) return;
-      feedback({ question, issue, entryId });
+    flagAnswer: (question, issue, entryId, owner = 'local') => {
+      if (stmt("SELECT 1 FROM answer_feedback WHERE owner=? AND question=? AND state IN ('open','reviewing') LIMIT 1").get(owner, question)) return;
+      feedback({ question, issue, entryId }, owner);
     },
     graphEdges: () => {
       const active = eligible();
@@ -383,9 +396,12 @@ export function createEntries(db, { model, write, source, eligible, fail }) {
       return stmt('SELECT DISTINCT entity AS id FROM entry_facts').all().map(row => record(row.id, undefined, active))
         .filter(item => item.facts.some(fact => fact.entity === item.id && fact.active && !['rejected','conflict'].includes(fact.status)));
     },
-    recordRetest: (id, result) => stmt('INSERT INTO feedback_checks(feedback_id,answer,citations,created) VALUES(?,?,?,?)')
-      .run(id, result.answer, JSON.stringify(result.citations.map(({ title, passage }) => ({ title, id: passage?.id }))), day()),
+    recordRetest(id, result, owner = 'local') {
+      ownedFeedback(id, owner);
+      stmt('INSERT INTO feedback_checks(feedback_id,answer,citations,created) VALUES(?,?,?,?)')
+        .run(id, result.answer, JSON.stringify(result.citations.map(({ title, passage }) => ({ title, id: passage?.id }))), day());
+    },
     sample: () => stmt("SELECT id FROM entry_facts WHERE status='pending' ORDER BY id LIMIT 20").all().map(row => row.id),
     resetInterrupted: () => stmt("UPDATE entry_jobs SET state='queued',attempts=0 WHERE state='running'").run().changes,
-    feedbackList: () => stmt('SELECT * FROM answer_feedback ORDER BY created DESC LIMIT 100').all() };
+    feedbackList: (owner = 'local') => stmt('SELECT id,question,issue,entry_id,state,resolution,created,updated FROM answer_feedback WHERE owner=? ORDER BY created DESC LIMIT 100').all(owner) };
 }

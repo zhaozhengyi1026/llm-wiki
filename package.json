@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env server.js",
     "start:local": "node --env-file-if-exists=.env scripts/start-local.mjs",
     "invite": "node scripts/invite.mjs",
+    "rotate-token": "node scripts/invite.mjs --rotate",
     "test": "node --test test/*.test.js",
     "eval": "node --env-file-if-exists=.env scripts/evaluate.mjs",
     "extract": "node --env-file-if-exists=.env scripts/extract-entries.mjs",

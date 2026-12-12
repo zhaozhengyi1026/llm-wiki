@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { basename, extname } from 'node:path';
-import { existsSync } from 'node:fs';
+import { basename, extname, join, resolve } from 'node:path';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { request as httpRequest } from 'node:http';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { lookup } from 'node:dns';
@@ -16,6 +18,8 @@ const layoutPython = () => process.env.WIKI_DOCLING_PYTHON || (existsSync(instal
 const batchFileLimit = 30 * 1024 * 1024;
 const layoutModes = new Map([['layout', []], ['layout-formula', ['--formulas']],
   ['layout-chart', ['--charts']], ['layout-figure', ['--pictures']]]);
+const outputLimit = 4 * 1024 * 1024;
+let activeExtractors = 0;
 
 function publicAddress(address) {
   const [a, b, c] = address.split('.').map(Number);
@@ -91,23 +95,90 @@ export function parseFeed(bytes) {
 }
 
 function runExtractor(args, bytes, timeout, python = process.env.WIKI_PYTHON || 'python', entry = script, cancellation) {
-  return new Promise((resolve, reject) => {
-    const deadline = AbortSignal.timeout(timeout);
-    const signal = cancellation ? AbortSignal.any([cancellation, deadline]) : deadline;
-    const child = spawn(python, [entry, ...args], { windowsHide: true, signal });
-    const output = [];
-    let errorText = '';
-    child.stdout.on('data', piece => output.push(piece));
-    child.stderr.on('data', piece => { if (errorText.length < 1200) errorText += piece.toString('utf8'); });
-    child.stdin.on('error', () => {});
-    child.on('error', error => reject(new Error(error.name === 'AbortError' ? '文档解析超时。' : '无法启动文档解析器。请检查 Python 和导入依赖。')));
-    child.on('close', (code, signal) => {
-      if (signal) reject(new Error('文档解析超时或被中断。'));
-      else if (code === 0) resolve(Buffer.concat(output));
-      else reject(new Error(code === 2 ? errorText.trim().slice(0, 500) : '文档格式无法解析。'));
+  const deadline = AbortSignal.timeout(timeout);
+  const signal = cancellation ? AbortSignal.any([cancellation, deadline]) : deadline;
+  if (process.env.WIKI_PARSER_SOCKET) {
+    const layout = entry === layoutScript;
+    return new Promise((resolve, reject) => {
+      const request = httpRequest({ socketPath: process.env.WIKI_PARSER_SOCKET, path: '/parse', method: 'POST', signal,
+        headers: { 'content-length': bytes.length, 'x-wiki-parser': JSON.stringify({ args, layout }) } }, response => {
+        const chunks = [];
+        let size = 0;
+        response.on('data', chunk => {
+          size += chunk.length;
+          if (size > outputLimit) response.destroy(new Error('解析结果超过大小限制。'));
+          else chunks.push(chunk);
+        });
+        response.once('error', reject);
+        response.once('end', () => response.statusCode === 200 ? resolve(Buffer.concat(chunks)) :
+          reject(new Error(Buffer.concat(chunks).toString('utf8').slice(0, 500) || '隔离解析失败。')));
+      });
+      request.once('error', () => reject(new Error(signal.aborted ? '文档解析超时或被中断。' : '无法连接隔离文档解析器。')));
+      request.end(bytes);
     });
-    child.stdin.end(bytes);
-  });
+  }
+  if (process.env.WIKI_WORKSPACES_FILE) return Promise.reject(new Error('团队工作区需要配置隔离文档解析器。'));
+  return runLocalExtractor(args, bytes, python, entry, signal);
+}
+
+export function isolatedExtraction(input, bytes, signal) {
+  const { args, layout } = input || {};
+  if (!Array.isArray(args) || typeof layout !== 'boolean' || bytes.length > maxBytes || !args.every(arg => typeof arg === 'string')) {
+    throw new Error('无效的文档解析请求。');
+  }
+  const crop = !layout && args.length === 6 && args[0] === '--crop' && /^\d{1,5}$/.test(args[1]) &&
+    args.slice(2).every(value => value.trim() && Number.isFinite(Number(value)));
+  const plain = !layout && args.length === 1 && (extensions.has(args[0]) || ['.html', '--feed'].includes(args[0]));
+  const advanced = layout && [...layoutModes.values()].some(mode => JSON.stringify(mode) === JSON.stringify(args));
+  if (!crop && !plain && !advanced) throw new Error('不支持此文档解析操作。');
+  const python = advanced ? layoutPython() : process.env.WIKI_PYTHON || 'python';
+  if (!python) throw new Error('隔离解析器未安装深度版面解析依赖。');
+  const timeout = advanced ? 750000 : crop ? 20000 : args[0] === '--feed' ? 10000 : 120000;
+  return runLocalExtractor(args, bytes, python, advanced ? layoutScript : script, AbortSignal.any([signal, AbortSignal.timeout(timeout)]));
+}
+
+async function runLocalExtractor(args, bytes, python, entry, signal) {
+  if (activeExtractors >= 2) throw new Error('文档解析并发已满，请稍后重试。');
+  signal.throwIfAborted();
+  const directory = mkdtempSync(join(tmpdir(), 'wiki-parse-'));
+  const env = Object.fromEntries(['PATH', 'SystemRoot', 'WINDIR', 'LANG', 'WIKI_DOCLING_FORMULAS', 'WIKI_DOCLING_PICTURES', 'WIKI_DOCLING_CHARTS']
+    .filter(key => process.env[key]).map(key => [key, process.env[key]]));
+  Object.assign(env, { HOME: directory, USERPROFILE: directory, TMPDIR: directory, TEMP: directory, TMP: directory,
+    XDG_CACHE_HOME: directory, PYTHONUTF8: '1', PYTHONNOUSERSITE: '1', PYTHONDONTWRITEBYTECODE: '1',
+    HF_HUB_OFFLINE: process.env.WIKI_PARSER_OFFLINE === '1' ? '1' : '0', OMP_NUM_THREADS: '2', OPENBLAS_NUM_THREADS: '2' });
+  if (process.env.WIKI_PARSER_MODEL_CACHE) env.HF_HOME = process.env.WIKI_PARSER_MODEL_CACHE;
+  else if (entry === layoutScript && process.env.WIKI_PARSER_OFFLINE !== '1') env.HF_HOME = join(tmpdir(), 'llm-wiki-docling-models');
+  const executable = /[\\/]/.test(python) ? resolve(python) : python;
+  activeExtractors++;
+  try {
+    return await new Promise((resolve, reject) => {
+      const child = spawn(executable, [entry, ...args], { windowsHide: true, signal, cwd: directory, env, killSignal: 'SIGKILL' });
+      const output = [];
+      let size = 0;
+      let errorText = '';
+      let failure;
+      child.stdout.on('data', piece => {
+        size += piece.length;
+        if (size > outputLimit) {
+          failure = new Error('解析结果超过大小限制。');
+          child.kill('SIGKILL');
+        } else output.push(piece);
+      });
+      child.stderr.on('data', piece => { if (errorText.length < 1200) errorText += piece.toString('utf8'); });
+      child.stdin.on('error', () => {});
+      child.on('error', error => { failure ||= new Error(error.name === 'AbortError' ? '文档解析超时或被中断。' : '无法启动文档解析器。请检查 Python 和导入依赖。'); });
+      child.on('close', (code, signal) => {
+        if (failure) reject(failure);
+        else if (signal) reject(new Error('文档解析超时或被中断。'));
+        else if (code === 0) resolve(Buffer.concat(output));
+        else reject(new Error(code === 2 ? errorText.trim().slice(0, 500) : '文档格式无法解析。'));
+      });
+      child.stdin.end(bytes);
+    });
+  } finally {
+    activeExtractors--;
+    rmSync(directory, { recursive: true, force: true });
+  }
 }
 
 export function createImports(db, { write, archive, storeOriginal, compile, source, fail, directory, promote, retire, embedSource, extract = extractDocument }) {
@@ -229,6 +300,7 @@ export function createImports(db, { write, archive, storeOriginal, compile, sour
       const duplicate = prepare('SELECT id, state, source_id FROM import_jobs WHERE fingerprint=?').get(file.fingerprint);
       if (duplicate) {
         if (duplicate.state === 'done' && duplicate.source_id) storeOriginal(duplicate.source_id, file.name, file.data);
+        if (duplicate.state === 'cancelled' || duplicate.state === 'failed') retry(duplicate.id);
         return duplicate.id;
       }
       const id = randomUUID();

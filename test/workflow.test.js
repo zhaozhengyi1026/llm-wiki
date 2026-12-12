@@ -42,11 +42,19 @@ test('new source versions propose validated edits and publish a revised answer w
   const pageDraft = drafts.find(row => row.kind === 'answer');
   assert.equal(pageDraft.target, saved.id);
   assert.match(wiki.page(saved.id).body, /six/);
-  const approved = wiki.revisions.decide(pageDraft.id, 'approved');
+  const edited = 'Returns close at six. [1]';
+  wiki.review(saved.id, { body: edited, status: 'approved' });
+  wiki.revisions.retry(oldId, newId);
+  await wiki.revisions.wake();
+  assert.throws(() => wiki.revisions.decide(pageDraft.id, 'approved'), error => error.status === 409);
+  const refreshed = wiki.revisions.list().drafts;
+  const updated = refreshed.find(row => row.kind === 'answer');
+  assert.equal(updated.prior, edited);
+  const approved = wiki.revisions.decide(updated.id, 'approved');
   assert.equal(wiki.page(approved.published).evidence[0].id, newId);
   assert.match(wiki.page(approved.published).body, /eight/);
   assert.equal(wiki.page(saved.id).evidence[0].id, oldId);
-  const fact = drafts.find(row => row.kind === 'fact');
+  const fact = refreshed.find(row => row.kind === 'fact');
   assert.ok(fact, 'old structured fact produced a draft');
   const entity = wiki.revisions.decide(fact.id, 'approved').published;
   assert.ok(wiki.entries.record(entity).facts.some(row => row.quote === newText && row.status === 'approved'));
@@ -182,7 +190,8 @@ test('team origin is explicit and sharing an answer downloads escaped HTML with 
   const answer = wiki.saveAnswer({ question: '<script>Example</script>',
     answer: '| Section | Evidence |\n| --- | --- |\n| Library | The report lists published hours. [1] |', citations: found.citations });
   const token = randomUUID();
-  const access = { lookup: () => ({ workspace: 'demo', role: 'viewer' }), authorize: () => ({ wiki, owner: token, workspace: 'demo', role: 'viewer' }) };
+  const access = { login: () => ({ id: 'opaque-session-id', maxAge: 28800, workspace: 'demo', role: 'viewer' }),
+    authorize: () => ({ wiki, owner: token, workspace: 'demo', role: 'viewer' }) };
   const server = createWikiServer(null, access, null, { publicOrigin: 'https://wiki.example.test' });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => server.close(resolve)));
@@ -259,4 +268,30 @@ test('large Markdown publication writes a manifest and index that can be read ag
   assert.equal(next.changes[0].status, 'ready');
   vault.apply(pages[0].id, next.changes[0].token);
   assert.deepEqual(vault.scan(), []);
+});
+
+test('interrupted publication recovers installed pages and preserves later manual edits', t => {
+  const root = mkdtempSync(join(tmpdir(), 'wiki-recover-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const pages = [1, 2, 3].map(n => ({ id: randomUUID(), title: String(n), body: 'before' }));
+  const open = () => createVault(root, { snapshot: () => ({ pages }), page: id => pages.find(p => p.id === id) });
+  const manifest = join(root, '.wiki-sync.json');
+  const paths = pages.map(item => join(root, item.id + '.md'));
+  const vault = open();
+  vault.publish();
+  const baseline = readFileSync(manifest);
+  const prior = readFileSync(paths[1]);
+  for (const item of pages) item.body = 'after';
+  vault.publish();
+  writeFileSync(join(root, '.wiki-publish.json'), readFileSync(manifest));
+  writeFileSync(manifest, baseline);
+  writeFileSync(paths[1], prior);
+  writeFileSync(paths[2], readFileSync(paths[2], 'utf8').replace('after', 'manual'));
+  const restored = open();
+  const result = restored.publish();
+  assert.equal(result.written, 1);
+  assert.equal(result.changes.length, 1);
+  assert.equal(result.changes[0].status, 'conflict');
+  assert.match(readFileSync(paths[2], 'utf8'), /manual/);
+  assert.equal(restored.publish().written, 0);
 });

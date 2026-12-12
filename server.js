@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findOriginal, openWiki, starterArchive, starterSize, WikiError } from './src/wiki.js';
 import { makeEmbeddings, makeModel } from './src/model.js';
+import { createModelBudget, modelLimitsFromEnv } from './src/model-budget.js';
 import { exportArchive, shareAnswer } from './src/export.js';
 import { workspaceAccess } from './src/access.js';
 import { createConnectors } from './src/connectors.js';
@@ -61,14 +62,17 @@ async function streamQuery(wiki, owner, input, response) {
     const result = await wiki.conversations.answer(owner, input, wiki.query, progress => send({ type: 'progress', ...progress }));
     send({ type: 'result', result });
   } catch (error) {
-    if (!(error instanceof WikiError)) console.error(error);
-    send({ type: 'error', message: error instanceof WikiError ? error.message : '查询遇到问题，请重试。' });
+    if (!response.destroyed) {
+      if (!(error instanceof WikiError)) console.error(error);
+      send({ type: 'error', status: error.status || 500, message: error instanceof WikiError ? error.message : '查询遇到问题，请重试。' });
+    }
   } finally {
     if (!response.destroyed) response.end();
   }
 }
 
-export function createWikiServer(defaultWiki, access = null, connectors = null, { publicOrigin = '', vault = null } = {}) {
+export function createWikiServer(defaultWiki, access = null, connectors = null, { publicOrigin = '', vault = null,
+  modelLimits, modelBudget = createModelBudget(modelLimits) } = {}) {
   const publicUrl = publicOrigin ? new URL(publicOrigin) : null;
   if (publicUrl && (publicUrl.protocol !== 'https:' || publicUrl.origin !== publicOrigin || !access)) {
     throw new Error('公开地址需要完整的 HTTPS origin 和已启用的工作区身份验证。');
@@ -101,21 +105,25 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
       if (method === 'POST' && path === '/api/session') {
         const input = await jsonBody(request);
         if (!access || typeof input.token !== 'string') throw new WikiError('工作区登录不可用。', 400);
-        const account = access.lookup(input.token);
-        response.setHeader('Set-Cookie', `wiki_access=${input.token}; Path=/; HttpOnly; SameSite=Strict${publicRequest ? '; Secure' : ''}`);
-        return reply({ workspace: account.workspace, role: account.role });
+        const { id, maxAge, workspace, role } = access.login(input.token, request);
+        const flags = `Path=/; HttpOnly; SameSite=Strict${publicRequest ? '; Secure' : ''}`;
+        response.setHeader('Set-Cookie', [`wiki_session=${id}; Max-Age=${maxAge}; ${flags}`, `wiki_access=; Max-Age=0; ${flags}`]);
+        return reply({ workspace, role });
       }
       if (method === 'DELETE' && path === '/api/session') {
-        response.setHeader('Set-Cookie', `wiki_access=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict${publicRequest ? '; Secure' : ''}`);
+        access?.revoke(request);
+        const flags = `Path=/; Max-Age=0; HttpOnly; SameSite=Strict${publicRequest ? '; Secure' : ''}`;
+        response.setHeader('Set-Cookie', [`wiki_session=; ${flags}`, `wiki_access=; ${flags}`]);
         return reply({});
       }
       const chatPath = path.match(/^\/api\/conversations(?:\/([a-f0-9-]{36}))?$/);
       const chatExport = path.match(/^\/api\/conversations\/([a-f0-9-]{36})(?:\/turns\/([a-f0-9-]{36}))?\/export$/);
-      const readQuery = chatPath || ['/api/query', '/api/query/stream', '/api/model/check', '/api/citations/translate', '/api/conversations/batch'].includes(path);
-      const permission = path === '/api/backup' ? 'admin' : method === 'GET' || readQuery ? 'read' : 'write';
+      const readQuery = chatPath || ['/api/query', '/api/query/stream', '/api/citations/translate', '/api/conversations/batch'].includes(path);
+      const permission = ['/api/backup', '/api/model/check', '/api/revisions/run', '/api/entries/run'].includes(path) ? 'admin' : method === 'GET' || readQuery ? 'read' : 'write';
       const account = access?.authorize(request, permission);
       const wiki = account?.wiki || defaultWiki;
       const owner = account?.owner || 'local';
+      const runModel = work => modelBudget(owner, account?.workspace || 'local', response, work);
       if (method === 'POST' && path === '/api/conversations/batch') {
         return reply(wiki.conversations.batch(owner, await jsonBody(request)));
       }
@@ -169,12 +177,13 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
         return response.end(shareAnswer(page, wiki.passage, wiki.source));
       }
       if (method === 'GET' && path === '/api/state') return reply({ ...wiki.snapshot(), workspace: account?.workspace, role: account?.role });
-      if (method === 'POST' && path === '/api/model/check') return reply(await wiki.checkModel());
+      if (method === 'POST' && path === '/api/model/check') return reply(await runModel(() => wiki.checkModel()));
       if (method === 'POST' && path === '/api/citations/translate') {
-        return reply(await wiki.translateCitation(await jsonBody(request, 128 * 1024)));
+        const input = await jsonBody(request, 128 * 1024);
+        return reply(await runModel(() => wiki.translateCitation(input)));
       }
       if (method === 'GET' && path === '/api/maintenance') return reply({ ...wiki.maintenance(), vaultEnabled: Boolean(vault) });
-      if (method === 'POST' && path === '/api/embeddings') return reply(await wiki.embed());
+      if (method === 'POST' && path === '/api/embeddings') return reply(await runModel(() => wiki.embed()));
       if (method === 'GET' && path === '/api/connectors') return reply({ connectors: connectors?.list() || [] });
       if (method === 'POST' && path === '/api/connectors/refresh') {
         const input = await jsonBody(request);
@@ -185,7 +194,7 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
         return reply(result);
       }
       if (method === 'GET' && path === '/api/entries') return reply({ stats: wiki.entries.stats(),
-        entries: wiki.entries.search((requestUrl.searchParams.get('q') || '').slice(0, 200)), feedback: wiki.entries.feedbackList() });
+        entries: wiki.entries.search((requestUrl.searchParams.get('q') || '').slice(0, 200)), feedback: wiki.entries.feedbackList(owner) });
       if (method === 'POST' && path === '/api/entries/run') {
         if (!wiki.snapshot().model) throw new WikiError('请先配置 LLM。', 503);
         const input = await jsonBody(request);
@@ -197,9 +206,9 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
       if (method === 'POST' && path === '/api/entries/audit') {
         const input = await jsonBody(request);
         const ids = input.ids || wiki.entries.sample();
-        return reply({ checks: ids.length ? await wiki.entries.audit(ids) : [] });
+        return reply({ checks: ids.length ? await runModel(() => wiki.entries.audit(ids)) : [] });
       }
-      if (method === 'POST' && path === '/api/entries/feedback') return reply(wiki.entries.feedback(await jsonBody(request)), 201);
+      if (method === 'POST' && path === '/api/entries/feedback') return reply(wiki.entries.feedback(await jsonBody(request), owner), 201);
       const entry = path.match(/^\/api\/entries\/([a-f0-9]{24})$/);
       if (entry && method === 'GET') return reply(wiki.entries.record(entry[1], requestUrl.searchParams.get('asOf')));
       const fact = path.match(/^\/api\/entries\/facts\/([a-f0-9]{24})$/);
@@ -208,12 +217,12 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
         return reply(wiki.entries.review(fact[1], input.status, input.note, input.correction, input.correctionQuote));
       }
       const feedback = path.match(/^\/api\/entries\/feedback\/([a-f0-9-]{36})(\/retest)?$/);
-      if (feedback && method === 'GET' && !feedback[2]) return reply(wiki.entries.feedbackRecord(feedback[1]));
+      if (feedback && method === 'GET' && !feedback[2]) return reply(wiki.entries.feedbackRecord(feedback[1], owner));
       if (feedback && method === 'POST' && feedback[2]) {
-        const row = wiki.entries.feedbackRecord(feedback[1]);
-        const result = await wiki.query({ question: row.question, mode: 'model', strategy: 'entity', verify: true, measurement: true });
-        wiki.entries.recordRetest(row.id, result);
-        return reply(wiki.entries.feedbackRecord(row.id));
+        const row = wiki.entries.feedbackRecord(feedback[1], owner);
+        const result = await runModel(() => wiki.query({ question: row.question, mode: 'model', strategy: 'entity', verify: true, measurement: true }));
+        wiki.entries.recordRetest(row.id, result, owner);
+        return reply(wiki.entries.feedbackRecord(row.id, owner));
       }
       if (method === 'GET' && path === '/api/imports') return reply({ jobs: wiki.imports.list(), folderEnabled: wiki.imports.folderEnabled,
         layoutEnabled: wiki.imports.layoutEnabled, connectors: connectors?.list() || [] });
@@ -255,10 +264,26 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
       }
       if (method === 'GET' && path === '/api/graph') return reply(wiki.graph());
       if (method === 'POST' && path === '/api/sources') return reply(wiki.archive(await jsonBody(request)), 201);
+      if (method === 'POST' && path === '/api/clips') {
+        const input = await jsonBody(request);
+        if (input.url) {
+          let url;
+          try { url = new URL(input.url); }
+          catch { throw new WikiError('请输入完整的来源网址。'); }
+          if (!['http:', 'https:'].includes(url.protocol)) throw new WikiError('剪藏来源需要是 HTTP 或 HTTPS 地址。');
+          input.url = url.origin + url.pathname;
+        }
+        const clip = wiki.archive(input);
+        await wiki.compile(clip.id, 'local');
+        return reply(clip, 201);
+      }
       if (method === 'POST' && path === '/api/demo') return reply({ ids: wiki.seed() });
       if (method === 'POST' && path === '/api/lint') return reply({ issues: wiki.lint() });
-      if (method === 'POST' && path === '/api/query') return reply(await wiki.conversations.answer(owner, await jsonBody(request), wiki.query));
-      if (method === 'POST' && path === '/api/query/stream') return await streamQuery(wiki, owner, await jsonBody(request), response);
+      if (method === 'POST' && ['/api/query', '/api/query/stream'].includes(path)) {
+        const input = await jsonBody(request);
+        return await runModel(async () => path.endsWith('/stream') ? streamQuery(wiki, owner, input, response) :
+          reply(await wiki.conversations.answer(owner, input, wiki.query)));
+      }
       if (method === 'POST' && path === '/api/answers') return reply(wiki.saveAnswer(await jsonBody(request)), 201);
       if (method === 'GET' && path === '/api/export') {
         const state = wiki.export();
@@ -288,14 +313,18 @@ export function createWikiServer(defaultWiki, access = null, connectors = null, 
           response.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename*=UTF-8''${name}` });
           return response.end(file.bytes);
         }
-        if (method === 'POST' && area === 'sources' && action === '/compile') return reply(await wiki.compile(id, (await jsonBody(request)).mode));
+        if (method === 'POST' && area === 'sources' && action === '/compile') {
+          const input = await jsonBody(request);
+          return reply(await runModel(() => wiki.compile(id, input.mode)));
+        }
         if (method === 'PATCH' && area === 'sources' && action === '/version') return reply(wiki.changeVersion(id, await jsonBody(request)));
         if (method === 'POST' && area === 'pages' && action === '/review') return reply(wiki.review(id, await jsonBody(request)));
-        if (method === 'POST' && area === 'pages' && action === '/audit') return reply(await wiki.audit(id));
+        if (method === 'POST' && area === 'pages' && action === '/audit') return reply(await runModel(() => wiki.audit(id)));
         if (method === 'PATCH' && area === 'pages' && action === '/notes') return reply(wiki.notes(id, await jsonBody(request)));
       }
       throw new WikiError('找不到这个地址。', 404);
     } catch (error) {
+      if (response.destroyed) return;
       if (!(error instanceof WikiError)) console.error(error);
       if (!response.headersSent) reply({ error: error instanceof WikiError ? error.message : '工作台遇到问题，请重试。' }, error.status || 500);
       else response.destroy();
@@ -308,10 +337,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   mkdirSync(dirname(file), { recursive: true });
   const port = Number(process.env.PORT || 8787);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT 需要是 1 到 65535 之间的整数。');
-  const open = database => {
+  const modelBudget = createModelBudget({
+    ...modelLimitsFromEnv(process.env.WIKI_MODEL_LIMITS),
+    database: file + '.usage.sqlite'
+  });
+  const open = (database, workspace = 'local') => {
     const sourceFolder = process.env.WIKI_WORKSPACES_FILE ? undefined : process.env.WIKI_SOURCE_FOLDER || join(dirname(file), 'source-inbox');
     if (sourceFolder && !process.env.WIKI_SOURCE_FOLDER) mkdirSync(sourceFolder, { recursive: true });
-    const wiki = openWiki(database, makeModel(), makeEmbeddings(), { sourceFolder, autoExtract: true });
+    const model = makeModel();
+    const embeddings = makeEmbeddings();
+    const wiki = openWiki(database, { ...model, ask: (...args) => modelBudget.service(workspace, () => model.ask(...args)) },
+      { ...embeddings, embed: (...args) => modelBudget.service(workspace, () => embeddings.embed(...args)) }, { sourceFolder, autoExtract: true });
     if (process.argv.includes('--seed') || (process.env.WIKI_EMPTY !== '1' && wiki.snapshot().sources.filter(item => item.example).length < starterSize)) wiki.seed();
     return wiki;
   };
@@ -344,11 +380,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     snapshot: wiki.snapshot, page: wiki.page, review: wiki.review,
     fail: (message, status) => { throw new WikiError(message, status); }
   });
-  const server = createWikiServer(wiki, access, connectors, { publicOrigin: process.env.WIKI_PUBLIC_ORIGIN, vault });
+  const server = createWikiServer(wiki, access, connectors, { publicOrigin: process.env.WIKI_PUBLIC_ORIGIN, vault, modelBudget });
   server.listen(port, bind, () => console.log(`llm-wiki资料问答库  http://127.0.0.1:${port}`));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     clearInterval(folderTimer);
     clearInterval(connectorTimer);
-    server.close(() => { wiki?.close(); access?.close(); connectors?.close(); });
+    server.close(() => { wiki?.close(); access?.close(); connectors?.close(); modelBudget.close(); });
   });
 }

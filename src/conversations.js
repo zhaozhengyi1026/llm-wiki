@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { modelSignal } from './model-budget.js';
 
 export function createConversations(db, fail) {
   db.exec(`
@@ -80,10 +81,13 @@ export function createConversations(db, fail) {
   async function answer(owner, input, query, progress) {
     const id = input.conversationId;
     const replacing = Object.hasOwn(input, 'replaceTurnId');
-    if (!id && !replacing) return query({ ...input, previousQuestion: undefined }, progress);
+    if (!id && !replacing) {
+      const { measurement, ...settings } = input;
+      return query({ ...settings, previousQuestion: undefined }, progress, undefined, owner);
+    }
     if (!isId(id) || !isId(input.turnId)) fail('会话请求编号无效。');
     const chat = get(owner, id);
-    if (replacing) return reviseTurn(chat, input, query, progress);
+    if (replacing) return reviseTurn(owner, chat, input, query, progress);
     const existing = db.prepare('SELECT question,settings,result FROM conversation_turns WHERE conversation_id=? AND id=?').get(id, input.turnId);
     if (existing) {
       if (existing.question !== input.question?.trim()) fail('请求编号已用于另一个问题。', 409);
@@ -98,7 +102,8 @@ export function createConversations(db, fail) {
       ...(input.scope === 'general' ? { scope: 'general' } : {}) };
     active.add(id);
     try {
-      const result = await query({ ...settings, previousQuestion: context }, progress);
+      const result = await query({ ...settings, previousQuestion: context }, progress, undefined, owner);
+      modelSignal()?.throwIfAborted();
       db.exec('BEGIN IMMEDIATE');
       try {
         db.prepare('INSERT INTO conversation_turns(conversation_id,id,question,settings,result,created) VALUES(?,?,?,?,?,?)').run(id, input.turnId, result.question,
@@ -116,7 +121,7 @@ export function createConversations(db, fail) {
     }
   }
 
-  async function reviseTurn(chat, input, query, progress) {
+  async function reviseTurn(owner, chat, input, query, progress) {
     if (!isId(input.replaceTurnId) || (input.baseRevision != null && !isId(input.baseRevision))) fail('对话轮次编号无效。');
     const target = db.prepare('SELECT rowid AS position, question, settings, result, revision_id FROM conversation_turns WHERE conversation_id=? AND id=?')
       .get(chat.id, input.replaceTurnId);
@@ -135,7 +140,8 @@ export function createConversations(db, fail) {
     const settings = { ...JSON.parse(target.settings), question };
     active.add(chat.id);
     try {
-      const result = await query({ ...settings, previousQuestion }, progress);
+      const result = await query({ ...settings, previousQuestion }, progress, undefined, owner);
+      modelSignal()?.throwIfAborted();
       db.exec('BEGIN IMMEDIATE');
       try {
         const changed = db.prepare(`UPDATE conversation_turns SET question=?, settings=?, result=?, revision_id=?

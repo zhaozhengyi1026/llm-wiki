@@ -1,12 +1,8 @@
 import { mountGraph } from './graph.js';
-import { refresh as refreshMotion } from '/assets/motion/motion.js';
-import { mountAll as mountMoments, unmountAll as unmountMoments } from '/assets/moments/moments.js';
 
 let renderer;
 let rendererLoading;
 const wideHome = matchMedia('(min-width: 901px)');
-document.documentElement.classList.add('m-enter');
-setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
 
 const paths = {
   layers: '<path d="m12 2 10 5-10 5L2 7l10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5"/>',
@@ -61,7 +57,6 @@ const chatMenu = document.querySelector('#chat-menu');
 let state = { sources: [], pages: [], activity: [], model: false };
 let route = '';
 let disposeGraph;
-let homeEntered = false;
 let result = null;
 let queryJob = null;
 let lastRevisionAttempt = null;
@@ -99,6 +94,8 @@ let citationWindowOrder = 0;
 let citationWindowSequence = 0;
 let maintenanceOpen = false;
 let currentTopic = '';
+let clipDraft;
+let clipExpiry;
 const themeKey = 'llm-wiki.theme';
 let theme = localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light';
 document.documentElement.dataset.theme = theme;
@@ -106,6 +103,7 @@ updateThemeButton(document.querySelector('.theme-button'));
 const listState = { sources: { query: '', page: 0 }, pages: { query: '', page: 0 } };
 const listLimit = 24;
 const questions = ['GraphRAG 的全局搜索用什么证据？', '如何评估模型生成的引用？', 'Ollama 如何生成结构化输出？'];
+const collectionColors = ['#a884ff', '#7695ff', '#ffb829', '#e88ec9', '#63ccb5', '#c9b1ff'];
 const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const date = (value, long = false) => new Intl.DateTimeFormat('zh-CN', long ? { dateStyle: 'medium', timeStyle: 'short' } : { month: 'short', day: 'numeric' }).format(new Date(value));
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -115,12 +113,20 @@ function viewKey(name) {
   return `llm-wiki.view.${JSON.stringify(state.workspace ?? null)}.${name}`;
 }
 
+// Keep team drafts and searches within this page's authenticated lifetime.
+const teamViews = new Map();
 function readView(name) {
+  if (state.workspace) return teamViews.get(viewKey(name)) ?? null;
   try { return JSON.parse(sessionStorage.getItem(viewKey(name))); }
   catch { return null; }
 }
 
 function saveView(name, value) {
+  if (state.workspace) {
+    if (value === null) teamViews.delete(viewKey(name));
+    else teamViews.set(viewKey(name), value);
+    return;
+  }
   try {
     if (value === null) sessionStorage.removeItem(viewKey(name));
     else sessionStorage.setItem(viewKey(name), JSON.stringify(value));
@@ -241,6 +247,7 @@ function recentConversations(active) {
 
 function nav(active) {
   activeNav = active;
+  updateThemeButton(document.querySelector('.theme-button'));
   const sidebar = document.querySelector('#sidebar');
   const scroll = sidebar.querySelector('#chat-scroll')?.scrollTop || 0;
   chatMenu.hidePopover();
@@ -250,7 +257,7 @@ function nav(active) {
   };
   const browsing = ['home', 'sources', 'pages', 'overview', 'graph'];
   const maintenance = ['imports', 'entries', 'revisions', 'maintenance', 'lint', 'activity'];
-  sidebar.innerHTML = `<div class="sidebar-brand"><a class="brand" href="#home" aria-label="llm-wiki资料问答库"><span class="brand-icon">${icon('book')}</span>资料问答库</a>
+  sidebar.innerHTML = `<div class="sidebar-brand"><a class="brand" href="#home" aria-label="松间 Wiki"><span class="brand-icon">${icon('layers')}</span>松间 Wiki</a>
     <button type="button" class="icon-button" data-action="toggle-sidebar" aria-label="收起侧栏" title="收起侧栏">${icon('sidebar')}</button></div>
     <div class="sidebar-frame">
     <div class="sidebar-actions"><button type="button" class="icon-button btn sidebar-new" data-action="new-chat" aria-label="新会话" ${queryJob && !queryJob.error ? 'disabled' : ''}>${icon('plus')}<span>新会话</span></button></div>
@@ -263,8 +270,13 @@ function nav(active) {
     </details></div>`;
   const chatScroll = sidebar.querySelector('#chat-scroll');
   if (chatScroll) chatScroll.scrollTop = scroll;
+  const masthead = document.querySelector('#masthead-links');
+  const locationTitle = active === 'ask' && chat?.title ? chat.title : views[active]?.[0] || '工作台';
+  masthead.hidden = active !== 'home';
+  masthead.innerHTML = active === 'home' ? ['sources', 'pages', 'overview', 'graph'].map(key => `<a href="#${key}">${views[key][0]}</a>`).join('') : '';
   document.querySelector('#topbar-navigation').innerHTML = `<button class="icon-button mobile-menu" type="button" data-action="menu" aria-label="打开导航" aria-controls="sidebar" aria-expanded="${sidebar.classList.contains('open')}">${icon('menu')}</button>
-    <button type="button" class="icon-button sidebar-restore" data-action="toggle-sidebar" aria-label="展开侧栏" title="展开侧栏">${icon('sidebar')}</button>${state.workspace ? `<span class="workspace-name">${escape(state.workspace)}</span>` : ''}<span class="workspace-location">${views[active]?.[0] || '工作台'}</span>`;
+    ${active === 'home' ? `<a class="masthead-brand" href="#home"><span class="masthead-mark" aria-hidden="true"><img src="/favicon.svg" width="32" height="32" alt=""></span>松间 Wiki</a>` :
+    `<button type="button" class="icon-button sidebar-restore" data-action="toggle-sidebar" aria-label="展开侧栏" title="展开侧栏">${icon('sidebar')}</button>${state.workspace ? `<span class="workspace-name">${escape(state.workspace)}</span>` : ''}<span class="workspace-location" title="${escape(locationTitle)}">${escape(locationTitle)}</span>`}`;
   document.querySelector('#topbar-search').innerHTML = `<button type="button" class="search-button" data-action="search" aria-label="搜索工作区">${icon('search')}<span>搜索工作区</span><kbd>Ctrl K</kbd></button>`;
   document.querySelector('#topbar-import').innerHTML = button('导入资料', 'import', 'plus', 'primary');
 }
@@ -272,7 +284,9 @@ function nav(active) {
 function updateThemeButton(control) {
   const isDark = theme === 'dark';
   const name = isDark ? '浅色' : '深色';
+  document.querySelector('meta[name="theme-color"]').content = isDark ? '#102421' : '#f7f6ef';
   control.setAttribute('aria-label', `切换到${name}风格`);
+  control.title = `切换到${name}阅读主题`;
   control.innerHTML = `${icon(isDark ? 'sun' : 'moon')}<span>${name}</span>`;
 }
 
@@ -316,46 +330,117 @@ function collections() {
 }
 
 function home() {
-  const graphLinks = [
-    ['entities', '实体关系', 'graph', '沿项目与方法追溯关联来源'],
-    ['topics', '主题共现', 'layers', '对照多份资料共同讨论的主题'],
-    ['projects', '项目与主题', 'folder', '按项目浏览知识覆盖范围']
-  ];
-  return `<section id="workspace-home" class="hero hero--collage home-hero" aria-labelledby="home-title" data-enter>
-    <div class="wrap home-wrap">
-      <div class="home-grid">
-        ${queryStart(true)}
-        <aside class="library-visual frame frame--hero hero__media" aria-label="资料库速览" data-visual data-enter-media data-moment="cursor-spotlight" data-moment-opts='{"rest":[0.72,0.24],"radius":470}'>
-          ${libraryPreview()}
-        </aside>
-      </div>
-      ${state.sources.length ? `<nav class="wiki-shortcuts" aria-label="图谱快捷入口">${graphLinks.map(([id, label, glyph, description]) => `<a class="card" href="#graph/${id}" aria-labelledby="home-${id}" aria-describedby="home-${id}-description">${cardIcon(glyph)}<span><strong id="home-${id}">${label}</strong><small id="home-${id}-description">${description}</small></span>${icon('arrow')}</a>`).join('')}</nav>` : ''}
+  const groups = libraryGroups();
+  return `<div class="atlas">
+    <section class="panorama"><canvas aria-hidden="true"></canvas>
+      <div><h1 id="home-title">知识工作台</h1>
+        <p><a href="#sources">${state.sources.length} 份资料</a>　/　<a href="#pages">${state.pages.length} 个知识页</a></p></div>
+    </section>
+    <section class="desk">${askForm()}${exampleQuestions(true)}</section>
+    <div class="reading-room">
+      <section><header><h2>资料集合</h2><a href="#sources">全部资料 ${icon('arrow')}</a></header>
+        <div class="shelves">${groups.map(group => `<a href="${group.href}"><i aria-hidden="true"></i><strong>${escape(group.name)}</strong><small>${group.count} 份资料</small></a>`).join('') || button('载入公开资料', 'demo', 'download')}</div>
+      </section>
+      <section><header><h2>近期更新</h2><a href="#pages">知识页 ${icon('arrow')}</a></header>
+        ${state.pages.slice(0, 5).map(item => `<a class="folio" href="#page/${item.id}">${icon('file')}<span>${escape(item.title)}</span><time>${item.updated.slice(5, 10)}</time></a>`).join('') || '<a href="#imports">导入第一份资料</a>'}
+      </section>
     </div>
-  </section>`;
-}
-
-function libraryPreview() {
-  const total = state.sources.length;
-  const featured = ['GraphRAG Global Search', 'Ollama 文本嵌入', 'Hugging Face Transformers · Accelerate']
-    .map(title => state.sources.find(source => source.title === title)).filter(Boolean);
-  for (const source of state.sources) {
-    if (featured.length >= 3) break;
-    if (!featured.includes(source)) featured.push(source);
-  }
-  return `<div class="app-frame library-preview">
-    <a class="library-preview-head" href="#sources"><span>${icon('book')} 资料库</span>${icon('arrow')}</a>
-    <div class="library-metrics"><div><strong>${total.toLocaleString('zh-CN')}</strong><span>归档资料</span></div><div><strong>${state.pages.length.toLocaleString('zh-CN')}</strong><span>知识页</span></div></div>
-    ${total ? `<div class="library-index"><p class="library-index-label">资料索引</p>${featured.map(source => `<a href="#source/${source.id}"><span class="library-file">${icon('file')}</span><span><strong>${escape(source.title)}</strong><small>${escape(source.collection)}</small></span>${icon('arrow')}</a>`).join('')}</div>`
-      : `<div class="library-onboard"><p class="library-index-label">还没有资料</p>${button('载入公开资料', 'demo', 'download')}</div>`}
+    <nav class="atlas-links">${[['entities','实体关系'],['topics','主题共现'],['projects','项目与主题']].map(([id,title]) => `<a href="#graph/${id}">${icon('graph')} ${title} ${icon('arrow')}</a>`).join('')}</nav>
   </div>`;
 }
 
-function queryStart(homePage = false) {
+function libraryGroups() {
+  const ordered = collections().sort((a, b) => b[1] - a[1]);
+  const groups = ordered.slice(0, 5).map(([name, count]) => ({ name, count, href: `#sources/${encodeURIComponent(name)}` }));
+  const rest = ordered.slice(5).reduce((sum, [, count]) => sum + count, 0);
+  if (rest) groups.push({ name: '其他集合', count: rest, href: '#sources' });
+  return groups;
+}
+
+function paintLandscape(canvas) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = 2400;
+  canvas.height = 560;
+  ctx.scale(2, 2);
+  let seed = 712;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const sky = ctx.createLinearGradient(0, 0, 0, 260);
+  sky.addColorStop(0, '#c6dfda');
+  sky.addColorStop(1, '#fff1cd');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1200, 280);
+  ctx.fillStyle = '#ee834d';
+  ctx.beginPath();
+  ctx.arc(880, 99, 55, 0, Math.PI * 2);
+  ctx.fill();
+  const ranges = [
+    ['#9bbfb5', [176,164,181,167,157,124,138,94,151,115,73,120,79]],
+    ['#699d95', [197,180,187,194,172,155,181,146,164,149,128,86,92]],
+    ['#347972', [201,217,213,226,208,187,205,192,174,189,140,155,95]],
+    ['#125452', [219,244,240,252,233,224,235,201,216,193,181,147,132]],
+    ['#093d40', [204,235,271,262,275,250,246,237,232,223,189,184,144]]
+  ];
+  ranges.forEach(([color, heights], layer) => {
+    ctx.fillStyle = color;
+    let noise = 0;
+    for (let x = 0; x < 1200; x++) {
+      const i = Math.floor(x / 100);
+      noise = noise * .95 + (random() - .5) * 3;
+      const y = heights[i] + (heights[i + 1] - heights[i]) * (x % 100) / 100 + noise + 4 * Math.sin(x / 13 + layer);
+      ctx.fillRect(x, y, 1.2, 280 - y);
+      if (layer < 3 || random() > .24) continue;
+      const height = (5 + random() ** 3 * (layer === 4 ? 55 : 19)) * (x > 1000 || x < 110 ? 1.5 : .65);
+      for (let branch = 0; branch < height; branch++) {
+        const spread = branch * (.04 + random() * .13);
+        ctx.fillRect(x - spread, y - height + branch, 1 + spread * 2, 1.5);
+      }
+    }
+  });
+  ctx.strokeStyle = '#184945';
+  ctx.lineWidth = 1.6;
+  for (const [x, y, size] of [[690,82,10],[727,63,7],[751,78,6],[668,98,5]]) {
+    ctx.beginPath();
+    ctx.moveTo(x - size, y - 3);
+    ctx.quadraticCurveTo(x - 3, y - 4, x, y + 2);
+    ctx.quadraticCurveTo(x + 2, y - 4, x + size, y - 6);
+    ctx.stroke();
+  }
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const grain = (random() - .5) * 17;
+    for (let channel = 0; channel < 3; channel++) pixels.data[i + channel] += grain;
+  }
+  ctx.putImageData(pixels, 0, 0);
+}
+
+function receiveClip(id) {
+  if (!/^[a-f0-9-]{36}$/.test(id || '')) return null;
+  const key = 'llm-wiki.clip.' + id;
+  const saved = sessionStorage.getItem(key);
+  if (!saved) return clipDraft?.id === id && clipDraft.expires > Date.now() ? clipDraft : null;
+  sessionStorage.removeItem(key);
+  try {
+    const draft = JSON.parse(saved);
+    if (typeof draft.title !== 'string' || typeof draft.url !== 'string' || typeof draft.text !== 'string' ||
+        !Number.isFinite(draft.expires) || draft.expires <= Date.now() || draft.expires > Date.now() + 300000) return null;
+    clipDraft = { ...draft, id };
+    clearTimeout(clipExpiry);
+    clipExpiry = setTimeout(() => {
+      clipDraft = null;
+      if (location.hash === `#clip/${id}`) void render();
+    }, draft.expires - Date.now());
+    return clipDraft;
+  } catch { return null; }
+}
+
+function exampleQuestions(disclosure = false) {
   const suggestions = state.sources.length ? `<div class="suggestions" aria-label="试一个问题">${questions.map(question =>
     `<button class="btn" type="button" data-question="${escape(question)}">${icon('arrow')}${escape(question)}</button>`).join('')}</div>` : '';
-  return `<div class="home-intro"><h1 ${homePage ? 'id="home-title" data-enter-whole' : ''}>${homePage ? '资料问答库' : '向资料提问'}</h1>
-    ${homePage ? '<p class="home-lead hero__lead">查询归档资料，核对回答引用的原文。</p>' : ''}${askForm()}
-    ${homePage && suggestions ? `<details class="question-examples" ${wideHome.matches ? 'open' : ''}><summary>试一个问题</summary>${suggestions}</details>` : suggestions}</div>`;
+  return disclosure && suggestions ? `<details class="question-examples" ${wideHome.matches ? 'open' : ''}><summary>试一个问题</summary>${suggestions}</details>` : suggestions;
+}
+
+function queryStart() {
+  return `<div class="home-intro"><h1>向资料提问</h1>${askForm()}${exampleQuestions()}</div>`;
 }
 
 function filterField(placeholder, value) {
@@ -367,18 +452,20 @@ function sources() {
   const matching = state.sources.filter(item => !currentCollection || item.collection === currentCollection);
   const topics = [...new Set(matching.flatMap(item => item.tags.filter(tag => tag !== item.collection)))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
   if (currentTopic && currentTopic !== 'untagged' && !topics.some(tag => currentTopic === 'tag:' + tag)) currentTopic = '';
-  return `${heading('资料库')}<section class="panel collection">${state.sources.length ? `<div class="collection-tools">
-    ${filterField('筛选标题或主题', listState.sources.query)}<label class="collection-select"><span class="sr-only">资料集合</span><select id="collection-filter" aria-label="资料集合"><option value="">全部集合</option>${categories.map(([name, count]) => `<option value="${escape(name)}" ${name === currentCollection ? 'selected' : ''}>${escape(name)}（${count}）</option>`).join('')}</select></label>
+  return `${heading('资料库', `${state.sources.length} 份归档资料`)}<section class="panel collection collection-layout catalog">${state.sources.length ? `
+    <nav class="collection-categories" aria-label="资料分类"><a href="#sources" ${!currentCollection ? 'aria-current="page"' : ''}>全部集合 <span>${state.sources.length}</span></a>${categories.map(([name, count]) => `<a href="#sources/${encodeURIComponent(name)}" ${name === currentCollection ? 'aria-current="page"' : ''}>${escape(name)} <span>${count}</span></a>`).join('')}</nav>
+    <div class="collection-content"><div class="collection-tools">
+    ${filterField('筛选标题或主题', listState.sources.query)}<label class="collection-select collection-switch"><span class="sr-only">资料集合</span><select id="collection-filter" aria-label="资料集合"><option value="">全部集合</option>${categories.map(([name, count]) => `<option value="${escape(name)}" ${name === currentCollection ? 'selected' : ''}>${escape(name)}（${count}）</option>`).join('')}</select></label>
     <label class="collection-select"><span class="sr-only">资料主题</span><select id="topic-filter" aria-label="资料主题"><option value="">全部主题</option><option value="untagged" ${currentTopic === 'untagged' ? 'selected' : ''}>未标注主题</option>${topics.map(tag => `<option value="tag:${escape(tag)}" ${currentTopic === 'tag:' + tag ? 'selected' : ''}>${escape(tag)}</option>`).join('')}</select></label></div>
-    <nav class="collection-categories" aria-label="资料分类"><a href="#sources" ${!currentCollection ? 'aria-current="page"' : ''}>全部 <span>${state.sources.length}</span></a>${categories.map(([name, count]) => `<a href="#sources/${encodeURIComponent(name)}" ${name === currentCollection ? 'aria-current="page"' : ''}>${escape(name)} <span>${count}</span></a>`).join('')}</nav><div id="collection-results"></div>` : empty('folder', '还没有资料', '可以导入 Markdown、TXT 或粘贴文本。', button('载入公开资料', 'demo', 'download'))}</section>`;
+    <div id="collection-results"></div></div>` : empty('folder', '还没有资料', '可以导入 Markdown、TXT 或粘贴文本。', button('载入公开资料', 'demo', 'download'))}</section>`;
 }
 
 function pages() {
-  return `${heading('知识页')}<section class="panel collection"><details class="page-types"><summary>三种知识页有什么区别？</summary><dl>
+  return `${heading('知识页', `${state.pages.length} 个知识页`)}<section class="panel collection collection-layout catalog"><div class="collection-side"><div class="filters" aria-label="知识页类型">${Object.entries({ all: '全部', ...kinds }).map(([key, title]) => `<button type="button" class="filter ${key === kindFilter ? 'active' : ''}" aria-pressed="${key === kindFilter}" data-filter="${key}">${title} <span>${state.pages.filter(page => key === 'all' || page.kind === key).length}</span></button>`).join('')}</div><details class="page-types"><summary>三种知识页有什么区别？</summary><dl>
     <dt>来源页</dt><dd>整理一份资料，记录它讲了什么，并链接回原件。</dd>
     <dt>主题页</dt><dd>围绕一个概念或方法汇总多份资料，例如把不同项目对向量检索的说明放在一起。</dd>
-    <dt>综合页</dt><dd>围绕一个具体问题组织答案和引用，包括保存的问答和预置导读。</dd></dl></details><div class="filters" aria-label="知识页类型">${Object.entries({ all: '全部', ...kinds }).map(([key, title]) => `<button type="button" class="filter ${key === kindFilter ? 'active' : ''}" aria-pressed="${key === kindFilter}" data-filter="${key}">${title} <span>${state.pages.filter(page => key === 'all' || page.kind === key).length}</span></button>`).join('')}</div>
-    <div class="collection-tools">${filterField('筛选知识页标题', listState.pages.query)}</div><div id="collection-results"></div></section>`;
+    <dt>综合页</dt><dd>围绕一个具体问题组织答案和引用，包括保存的问答和预置导读。</dd></dl></details></div>
+    <div class="collection-content"><div class="collection-tools">${filterField('筛选知识页标题', listState.pages.query)}</div><div id="collection-results"></div></div></section>`;
 }
 
 function updateList(kind) {
@@ -848,7 +935,7 @@ function inspectEvidence(number, { reveal = false, toggle = false, turnId } = {}
   }
   if (reveal && !mobile) setCitationCollapsed(false);
   const rail = main.querySelector('#answer-sources');
-  rail.querySelector('[data-evidence-count]').textContent = `${citations.length} 段`;
+  main.querySelector('[data-evidence-count]').textContent = `${citations.length} 段`;
   const desktop = main.querySelector('#answer-sources .evidence-panel-body');
   const desktopScroll = rail.scrollTop;
   desktop.innerHTML = evidencePanel();
@@ -868,8 +955,7 @@ function inspectEvidence(number, { reveal = false, toggle = false, turnId } = {}
   const control = target === null ? null : panel.querySelector(`[data-evidence-tab="${target}"]`);
   if (control && selectedEvidence !== null) {
     const card = control.closest('.citation-card');
-    const headerHeight = panel === rail ? rail.querySelector('.panel-head').offsetHeight : 0;
-    panel.scrollTop += card.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientTop - headerHeight - 8;
+    panel.scrollTop += card.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientTop - 8;
   }
   control?.focus({ preventScroll: true });
 }
@@ -1088,10 +1174,10 @@ function answerWorkspace(content) {
     <div class="answer-divider" role="separator" aria-label="调整回答与引用区宽度" aria-controls="answer-sources"
       aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="${Math.round(answerRatio * 100)}" tabindex="0"
       title="拖动调整宽度，双击恢复等宽"></div>
-    <aside class="answer-sidebar" aria-label="引用与反馈"><div class="answer-sidebar-tools">${reportAnswerButton(!result)}
+    <aside class="answer-sidebar" aria-label="引用与反馈"><header class="answer-sidebar-tools"><div class="answer-inspector-title"><h2 id="evidence-title">引用资料</h2><span data-evidence-count>${citationCount} 段</span></div><div class="answer-inspector-actions">${reportAnswerButton(!result)}
       <button type="button" class="icon-button citation-collapse" data-action="toggle-citations" aria-controls="answer-sources"
-        aria-expanded="${!citationsCollapsed}" aria-label="${collapseLabel}" title="${collapseLabel}">${icon('sidebar')}</button></div>
-      <section id="answer-sources" class="panel answer-sources" aria-label="引用资料"><div class="panel-head"><h2>引用资料</h2><span data-evidence-count>${citationCount} 段</span></div>
+        aria-expanded="${!citationsCollapsed}" aria-label="${collapseLabel}" title="${collapseLabel}">${icon('sidebar')}</button></div></header>
+      <section id="answer-sources" class="panel answer-sources" aria-labelledby="evidence-title">
         <div class="evidence-panel-body">${evidencePanel()}</div></section></aside></div>`;
 }
 
@@ -1222,7 +1308,7 @@ function importsView({ jobs, folderEnabled = false, layoutEnabled = false, conne
 
 function revisionsView({ jobs, drafts }) {
   const status = { queued: '待生成', running: '正在核对新版', done: '核对完成', failed: '生成失败', pending: '待审阅', approved: '已批准', rejected: '已驳回' };
-  return `${heading('版本修订', '', state.role !== 'viewer' ? button('运行待处理任务', 'run-revisions', 'clock') : '')}
+  return `${heading('版本修订', '', !state.role || state.role === 'admin' ? button('运行待处理任务', 'run-revisions', 'clock') : '')}
     <section class="panel notes"><h2>新版核对任务</h2><div class="list">${jobs.map(job => `<div class="list-row"><span class="row-text"><strong>${escape(job.new_title)}</strong><small>${status[job.state]} · 来自 ${escape(job.old_title)} ${escape(job.error)}</small></span>${['done','failed'].includes(job.state) && state.role !== 'viewer' ? `<button type="button" class="button secondary" data-revision-retry="${job.new_source}" data-old="${job.old_source}">${job.state === 'failed' ? '重试' : '重新核对'}</button>` : ''}</div>`).join('') || '<p>将一份资料标为旧资料的新版后，这里会出现修订任务。</p>'}</div></section>
     <section class="revision-list">${drafts.map(draft => {
       const target = draft.kind === 'fact' ? 'entry' : 'page';
@@ -1246,7 +1332,7 @@ function overviewView({ groups }) {
 function entriesView(data) {
   return `${heading('结构化词条')}<div id="entry-progress">${entryProgress(data.stats)}</div>
     <section class="panel notes"><form id="entry-search-form" class="form-grid"><label>搜索词条或别名<input name="q" maxlength="200"></label><button type="submit" class="button primary">搜索</button></form>
-    ${state.role !== 'viewer' && state.model ? `${button('补抽取或重试失败批次', 'run-entries', 'spark')}${button('抽查 20 条事实', 'audit-entries', 'check')}<div id="entry-audit"></div>` : ''}
+    ${state.role !== 'viewer' && state.model ? `${!state.role || state.role === 'admin' ? button('补抽取或重试失败批次', 'run-entries', 'spark') : ''}${button('抽查 20 条事实', 'audit-entries', 'check')}<div id="entry-audit"></div>` : ''}
     </section>
     <section class="panel collection"><h2>词条列表</h2><div id="entry-results" class="list">${entryRows(data.entries)}</div></section>
     <section class="panel collection"><h2>问答反馈</h2><div class="list">${data.feedback.map(item => `<a class="list-row" href="#feedback/${escape(item.id)}">${escape(item.question)} · ${({open:'待处理',reviewing:'处理中',resolved:'已解决'})[item.state]}</a>`).join('') || '<p>没有待处理记录。</p>'}</div></section>`;
@@ -1320,7 +1406,7 @@ function showLogin() {
 function models() {
   const status = modelCheck ? '模型已通过连接测试' : state.model ? '接口已配置，待测试' : '等待接入模型';
   return `<div class="model-content">${heading('模型接入')}
-    <section class="panel model-panel"><div class="panel-head"><div><h2>${status}</h2><p>${state.model ? escape(state.modelName) : '本地证据检索继续可用'}</p></div>${state.model ? button('测试模型连接', 'model-check', 'check', 'primary') : ''}</div>
+    <section class="panel model-panel"><div class="panel-head"><div><h2>${status}</h2><p>${state.model ? escape(state.modelName) : '本地证据检索继续可用'}</p></div>${state.model && (!state.workspace || state.role === 'admin') ? button('测试模型连接', 'model-check', 'check', 'primary') : ''}</div>
     <div class="prose">${state.model ? '<p>测试会向配置的模型发送一条固定消息。</p>' : '<p>用项目根目录的 <code>.env</code> 配置 OpenAI 兼容接口，然后重启工作台。</p><dl class="model-fields"><dt><code>WIKI_LLM_BASE_URL</code></dt><dd>服务商的 API 基础地址，应用会追加 <code>/chat/completions</code></dd><dt><code>WIKI_LLM_MODEL</code></dt><dd>服务商提供的模型 ID</dd><dt><code>WIKI_LLM_API_KEY</code></dt><dd>使用该接口所需的密钥，保存在服务端</dd></dl>'}${modelCheck ? `<p class="model-success" role="status">连接测试通过 · ${(modelCheck.elapsedMs / 1000).toFixed(1)} 秒</p>` : ''}<p id="model-error" class="form-error" role="alert" hidden></p></div></section>
     <section class="panel model-panel"><div class="panel-head"><h2>LLM 在 Wiki 里做什么</h2></div><div class="prose"><p><a href="#sources">整理资料</a>时，模型根据原文生成来源摘要，提取并更新主题页。每段主题证据链接到对应资料。</p><p><a href="#ask">知识问答</a>先检索证据，再由模型给出带引用的综合回答。可以把有价值的回答保存为综合页。</p></div></section></div>`;
 }
@@ -1341,7 +1427,6 @@ async function render(focus = false) {
   const readingPosition = !route && performance.getEntriesByType('navigation')[0]?.type === 'reload' ? readView('reading') : null;
   disposeGraph?.();
   disposeGraph = undefined;
-  unmountMoments(main);
   if (changed) {
     stopReading();
     citationWindows.replaceChildren();
@@ -1349,12 +1434,13 @@ async function render(focus = false) {
   route = current;
   document.body.dataset.role = state.role || '';
   const [kind, id, focusTarget] = current.split('/');
+  document.body.toggleAttribute('data-home', kind === 'home');
   const active = { source: 'sources', page: 'pages', passage: 'sources', entry: 'entries', feedback: 'entries' }[kind] || kind;
   clearTimeout(importsTimer);
   clearTimeout(entriesTimer);
   clearTimeout(revisionsTimer);
+  if (changed) document.querySelector('#sidebar').classList.remove('open');
   nav(active);
-  document.querySelector('#sidebar').classList.remove('open');
   const renderers = { home, sources, pages, ask, models, lint, activity };
   const renderView = Object.hasOwn(renderers, kind) ? renderers[kind] : null;
   main.dataset.route = kind;
@@ -1380,13 +1466,7 @@ async function render(focus = false) {
     if (changed && Object.hasOwn(listState, kind)) restoreListView(kind);
     stopReading();
     main.innerHTML = renderView();
-    if (kind === 'home') {
-      const hero = main.querySelector('.home-hero');
-      if (homeEntered) hero.classList.add('is-entered', 'is-still');
-      refreshMotion();
-      homeEntered = true;
-      void mountMoments(main);
-    }
+    if (kind === 'home') paintLandscape(main.querySelector('.panorama canvas'));
     if (kind === 'ask') {
       hydrateEvidence(main);
       if (queryJob) updateQueryProgress();
@@ -1404,12 +1484,14 @@ async function render(focus = false) {
     }
   }
   else if (kind === 'clip') {
-    const clip = new URLSearchParams(id || '');
-    main.innerHTML = `${heading('网页剪藏', '核对浏览器发来的正文，保存到当前工作区。')}
-      <form id="clip-form" class="panel notes"><label>标题<input name="title" maxlength="120" required value="${escape((clip.get('title') || '').slice(0, 120))}"></label>
-      <label>原文链接<input name="url" maxlength="2000" value="${escape((clip.get('url') || '').slice(0, 2000))}"></label>
-      <label>正文<textarea name="content" rows="12" maxlength="15000" required>${escape((clip.get('text') || '').slice(0, 15000))}</textarea></label>
-      <button type="submit" class="button primary">保存并整理</button><p class="form-error" role="alert" hidden></p></form>`;
+    if (id && !/^[a-f0-9-]{36}$/.test(id)) history.replaceState(null, '', '#clip');
+    const clip = receiveClip(id);
+    main.innerHTML = `${heading('网页剪藏')}${clip ? `
+      <form id="clip-form" class="panel notes"><label>标题<input name="title" maxlength="120" required value="${escape(clip.title.slice(0, 120))}"></label>
+      <label>原文链接<input name="url" maxlength="2000" value="${escape(clip.url.slice(0, 2000))}"></label>
+      <label>正文<textarea name="content" rows="12" maxlength="15000" required>${escape(clip.text.slice(0, 15000))}</textarea></label>
+      <button type="submit" class="button primary">保存并整理</button><p class="form-error" role="alert" hidden></p></form>` :
+      '<p class="prose" role="status">剪藏还未送达或已经过期。可从扩展重新发送。</p>'}`;
   }
   else if (['source', 'page', 'passage', 'imports', 'maintenance', 'entries', 'entry', 'feedback', 'revisions', 'overview'].includes(kind)) {
     main.innerHTML = '<p class="loading">正在读取…</p>';
@@ -1425,8 +1507,9 @@ async function render(focus = false) {
         entries: entriesView, entry: entryDetail, feedback: feedbackDetail, revisions: revisionsView, overview: overviewView };
       main.innerHTML = details[kind](item);
       if (kind === 'entries') trackEntries(item.stats);
-      if (kind === 'revisions' && state.model && item.jobs.some(job => ['queued', 'running'].includes(job.state)) &&
-          !item.drafts.some(draft => draft.state === 'pending')) revisionsTimer = setTimeout(() => void render(), 3500);
+      if (kind === 'revisions' && state.model && item.jobs.some(job => ['queued', 'running'].includes(job.state))) {
+        revisionsTimer = setTimeout(() => void render(), 3500);
+      }
       if (kind === 'imports' && item.jobs.some(job => ['queued', 'running'].includes(job.state))) {
         importsTimer = setTimeout(() => void refreshJobs(), 1500);
       }
@@ -1677,7 +1760,7 @@ document.addEventListener('click', event => {
     updateThemeButton(control);
   }
   if (action === 'toggle-sidebar') {
-    if (matchMedia('(max-width: 700px)').matches) {
+    if (document.body.hasAttribute('data-home') || matchMedia('(max-width: 700px)').matches) {
       sidebar.classList.remove('open');
       document.querySelector('[data-action="menu"]').setAttribute('aria-expanded', 'false');
       document.querySelector('[data-action="menu"]').focus();
@@ -1804,7 +1887,11 @@ document.addEventListener('click', event => {
     const { question } = result;
     void runQuery({ question, mode: 'model', scope: 'general', asOf: querySettings.asOf });
   }
-  if (action === 'menu') control.setAttribute('aria-expanded', String(sidebar.classList.toggle('open')));
+  if (action === 'menu') {
+    const open = sidebar.classList.toggle('open');
+    control.setAttribute('aria-expanded', String(open));
+    if (open) sidebar.querySelector('.sidebar-brand [data-action="toggle-sidebar"]').focus({ preventScroll: true });
+  }
   if (action === 'demo') void busy(control, async () => {
     await api('demo', {});
     await refresh();
@@ -1898,8 +1985,10 @@ document.addEventListener('submit', event => {
       dialog.close();
       await render();
     } else if (form.id === 'clip-form') {
-      const item = await api('sources', data);
-      await api(`sources/${item.id}/compile`, { mode: 'local' });
+      if (!clipDraft || clipDraft.expires <= Date.now()) throw new Error('剪藏草稿已过期，请重新发送。');
+      const item = await api('clips', data);
+      clipDraft = null;
+      clearTimeout(clipExpiry);
       await refresh();
       navigate(`source/${item.id}`);
       toast('剪藏已入库。');
@@ -2079,6 +2168,10 @@ window.addEventListener('hashchange', () => {
   if (pendingConversation && pendingConversation.hash !== location.hash) cancelConversationLoad();
   void render(true);
 });
+window.addEventListener('wiki-clip-ready', () => {
+  const id = location.hash.match(/^#clip\/([a-f0-9-]{36})$/)?.[1];
+  if (id && receiveClip(id) && route === `clip/${id}`) void render();
+});
 wideHome.addEventListener('change', event => {
   const examples = main.querySelector('.question-examples');
   if (examples) examples.open = event.matches;
@@ -2114,6 +2207,16 @@ document.addEventListener('keydown', event => {
     if (dialog.querySelector('.chat-manager-views #chat-delete-form:not([inert])')) showChatDeleteConfirmation(false);
     else dialog.close();
     return;
+  }
+  if (event.key === 'Escape' && !chatMenu.matches(':popover-open')) {
+    const sidebar = document.querySelector('#sidebar.open');
+    if (sidebar) {
+      sidebar.classList.remove('open');
+      const control = document.querySelector('[data-action="menu"]');
+      control.setAttribute('aria-expanded', 'false');
+      control.focus();
+      return;
+    }
   }
   if (event.key === 'ContextMenu' || event.shiftKey && event.key === 'F10') {
     const row = event.target.closest('.recent-chats [data-chat-id]');

@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
-from urllib.parse import urlencode
+from uuid import uuid4
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -50,21 +50,41 @@ server.listen(0, '127.0.0.1', () => console.log(server.address().port));
 """
 
 
+def check_team_drafts(base, browser):
+    page = browser.new_page()
+    try:
+        page.route(base + '/api/state', lambda route: route.fulfill(json={
+            'workspace': 'team', 'role': 'viewer', 'sources': [], 'pages': [], 'activity': [], 'model': False
+        }))
+        page.goto(base)
+        page.locator('#question').fill('private team draft')
+        assert 'private team draft' not in page.evaluate('JSON.stringify(sessionStorage)')
+        page.reload()
+        expect(page.locator('#question')).to_have_value('')
+    finally:
+        page.close()
+
+
 def test_browser(base, browser, output):
+    check_team_drafts(base, browser)
     page = browser.new_page(viewport={'width': 1440, 'height': 1080}, accept_downloads=True)
     page.set_default_timeout(8000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('console', lambda message: errors.append(message.text) if message.type == 'error' else None)
     page.goto(base)
-    expect(page.get_by_role('heading', name='资料问答库')).to_be_visible()
+    expect(page.locator('#home-title')).to_contain_text('知识工作台')
     expect(page.locator('#question')).to_be_visible()
+    expect(page.locator('#sidebar')).not_to_be_visible()
+    page.get_by_role('button', name='打开导航').click()
     expect(page.locator('#sidebar a[href="#sources"]')).to_have_text('资料库')
     expect(page.locator('#sidebar a[href="#models"]')).to_have_count(0)
     page.get_by_role('button', name='收起侧栏').click()
     expect(page.locator('#sidebar')).not_to_be_visible()
-    page.get_by_role('button', name='展开侧栏').click()
+    page.get_by_role('button', name='打开导航').click()
     expect(page.locator('#sidebar')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('#sidebar')).not_to_be_visible()
     expect(page.locator('.ai-note')).to_contain_text('AI 生成内容')
     assert page.locator('body').evaluate('el => ["Geist", "Microsoft YaHei UI"].every(font => getComputedStyle(el).fontFamily.includes(font))')
     assert page.locator('body').evaluate('el => parseFloat(getComputedStyle(el).fontSize) >= 18')
@@ -72,7 +92,11 @@ def test_browser(base, browser, output):
         page.screenshot(path=output / 'workstation.png', full_page=False)
     expect(page.locator('html')).to_have_attribute('data-theme', 'light')
     expect(page.get_by_role('button', name='切换到深色风格')).to_be_visible()
-    assert page.locator('.workspace').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(246, 247, 242)'
+    expect(page.locator('.shelves a').first).to_be_visible()
+    page.wait_for_function('''() => {
+        const el = document.querySelector('.panorama canvas');
+        return el?.getContext('2d').getImageData(0, 0, el.width, el.height).data.some((v, i) => i % 4 === 3 && v > 0);
+    }''')
     if output:
         page.screenshot(path=output / 'workstation-light.png', full_page=False)
     page.get_by_role('button', name='切换到深色风格').click()
@@ -80,7 +104,8 @@ def test_browser(base, browser, output):
     page.reload()
     expect(page.get_by_role('button', name='切换到浅色风格')).to_be_visible()
     for tab in ('sources', 'pages', 'graph'):
-        page.locator(f'#sidebar a[href="#{tab}"]').click()
+        navigation = '#masthead-links' if tab == 'sources' else '#sidebar'
+        page.locator(f'{navigation} a[href="#{tab}"]').click()
         expect(page.locator('#main')).to_have_attribute('data-route', tab)
         expect(page.get_by_role('button', name='切换到浅色风格')).to_be_visible()
     page.get_by_role('button', name='切换到浅色风格').click()
@@ -94,6 +119,7 @@ def test_browser(base, browser, output):
         page.screenshot(path=output / 'model-connect.png', full_page=False)
     page.locator('#sidebar a[href="#home"]').last.click()
 
+    page.get_by_role('button', name='打开导航').click()
     page.locator('#sidebar a[href="#overview"]').click()
     cards = page.locator('.overview-grid > article')
     first, neighbor = cards.nth(0), cards.nth(1)
@@ -110,7 +136,7 @@ def test_browser(base, browser, output):
 
     mobile = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     mobile.goto(base)
-    expect(mobile.get_by_role('heading', name='资料问答库')).to_be_visible()
+    expect(mobile.locator('#home-title')).to_be_visible()
     expect(mobile.get_by_role('button', name='切换到深色风格')).to_be_visible()
     assert mobile.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     if output:
@@ -197,13 +223,13 @@ def test_browser(base, browser, output):
     page.locator('#sidebar a[href="#sources"]').click()
     expect(page.locator('.source-row')).to_have_count(24)
     assert page.evaluate('scrollY === 0')
-    expect(page.get_by_role('navigation', name='资料分类').get_by_role('link', name='全部 426')).to_be_visible()
+    expect(page.get_by_role('navigation', name='资料分类').get_by_role('link', name='全部集合 426')).to_be_visible()
     expect(page.locator('.source-group-title').first).to_be_visible()
     page.get_by_role('button', name='下一页').click()
     expect(page.get_by_text('第 25–48 条，共 426 条')).to_be_visible()
     page.reload()
     expect(page.get_by_text('第 25–48 条，共 426 条')).to_be_visible()
-    page.get_by_label('资料集合', exact=True).select_option(label='GraphRAG（22）')
+    page.get_by_role('navigation', name='资料分类').get_by_role('link', name='GraphRAG 22').click()
     expect(page.locator('.source-row')).to_have_count(22)
     topic = page.get_by_label('资料主题', exact=True)
     topic_value = topic.locator('option[value^="tag:"]').first.get_attribute('value')
@@ -290,12 +316,16 @@ def test_browser(base, browser, output):
     page.get_by_role('button', name='确认同步所选文件').click()
     expect(page.get_by_text('sync-note.txt', exact=True)).to_be_visible()
     expect(page.get_by_text('已入库', exact=True)).to_have_count(2)
-    captured = {'title': 'Clipped source', 'url': 'https://example.com/guide', 'text': 'The selected browser excerpt remains associated with its original URL.'}
-    page.goto(base + '/#clip/' + urlencode(captured))
+    captured = {'title': 'Clipped source', 'url': 'https://example.com/guide?token=example-secret#private', 'text': 'The selected browser excerpt remains associated with its original URL.'}
+    clip_id = str(uuid4())
+    page.goto(base + '/#clip/' + clip_id)
+    page.evaluate('([id, draft]) => { sessionStorage.setItem(`llm-wiki.clip.${id}`, JSON.stringify({ ...draft, expires: Date.now() + 60000 })); window.dispatchEvent(new Event("wiki-clip-ready")); }', [clip_id, captured])
     expect(page.locator('#clip-form textarea[name=content]')).to_have_value(captured['text'])
     page.get_by_role('button', name='保存并整理').click()
     expect(page.get_by_role('heading', name=captured['title'])).to_be_visible()
     expect(page.locator('.article .prose')).to_contain_text(captured['text'])
+    assert 'example-secret' not in page.content()
+    assert page.evaluate('id => sessionStorage.getItem(`llm-wiki.clip.${id}`)', clip_id) is None
     assert not errors, errors
 
 
@@ -655,6 +685,7 @@ def check_latest_conversation_wins(page, base):
 def check_grouped_conversations(page, base):
     current = page.locator('#sidebar [data-chat-id][aria-current=true]').get_attribute('data-chat-id')
     page.locator('#sidebar a[href="#home"]').last.click()
+    page.get_by_role('button', name='打开导航').click()
     saved = page.locator(f'#sidebar [data-chat-id="{current}"]')
     saved.click(button='right')
     menu = page.locator('#chat-menu')
@@ -694,6 +725,7 @@ def check_grouped_conversations(page, base):
     page.clock.set_fixed_time(datetime.fromisoformat('2026-12-10T12:00:00+00:00'))
     page.route(base + '/api/conversations', group_dates)
     page.reload()
+    page.get_by_role('button', name='打开导航').click()
     expect(page.locator('.recent-chats [data-chat-id]')).to_have_count(previous_count + 100)
     for group in ('今天', '昨天', '7 天内', '30 天内', '2026.8'):
         expect(page.locator('#chat-scroll').get_by_role('heading', name=group, exact=True)).to_have_count(1)
