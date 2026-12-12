@@ -1196,28 +1196,29 @@ function citationTranslation(data) {
 
 async function translateCitation(control) {
   const excerpt = control.dataset.excerpt;
-  const target = control.closest('.evidence')?.querySelector('.citation-translation');
-  if (!target || !excerpt) return;
-  target.hidden = false;
-  target.textContent = '正在翻译引用…';
-  let entry = translatedCitations.get(excerpt);
-  if (!entry) {
-    entry = { pending: api('citations/translate', { excerpt }) };
-    translatedCitations.set(excerpt, entry);
-  }
-  control.disabled = true;
-  try {
-    entry.data ||= await entry.pending;
-    if (target.isConnected) {
-      target.innerHTML = citationTranslation(entry.data);
-      control.hidden = true;
+  if (!excerpt || translatedCitations.has(excerpt)) return;
+  const entry = {};
+  translatedCitations.set(excerpt, entry);
+  function updateCards(error) {
+    for (const button of document.querySelectorAll('[data-action="translate-citation"]')) {
+      if (button.dataset.excerpt !== excerpt) continue;
+      const target = button.closest('.evidence').querySelector('.citation-translation');
+      target.hidden = false;
+      if (entry.data) target.innerHTML = citationTranslation(entry.data);
+      else target.textContent = error || '正在翻译引用…';
+      button.hidden = Boolean(entry.data);
+      button.disabled = !error;
+      if (error) button.textContent = '重试翻译';
     }
+  }
+  updateCards();
+  try {
+    entry.data = await api('citations/translate', { excerpt });
+    if (translatedCitations.get(excerpt) === entry) updateCards();
   } catch (error) {
+    if (translatedCitations.get(excerpt) !== entry) return;
     translatedCitations.delete(excerpt);
-    target.textContent = error.message;
-    control.textContent = '重试翻译';
-  } finally {
-    control.disabled = false;
+    updateCards(error.message);
   }
 }
 function reportAnswerButton(disabled = false) {
@@ -1287,12 +1288,14 @@ function answerEvidence(item, heading = true) {
   const excerpt = item.excerpt || '';
   const passageId = item.passage?.id;
   const excerptData = passageId ? ` data-excerpt-passage="${escape(passageId)}" data-original-excerpt="${escape(excerpt)}"` : '';
-  const translated = translatedCitations.get(excerpt)?.data;
-  const translation = /\b[A-Za-z]{2,}\s+[A-Za-z]{2,}\b/.test(excerpt) &&
-    state.model && !translated ? `<button type="button" class="button secondary" data-action="translate-citation" data-excerpt="${escape(excerpt)}">翻译为中文</button>` : '';
+  const entry = translatedCitations.get(excerpt);
+  const translated = entry?.data;
+  const translation = !excerpt.trim() || translated ? '' : state.model
+    ? `<button type="button" class="button secondary" data-action="translate-citation" data-excerpt="${escape(excerpt)}" title="将此摘录发送给已接入的模型" ${entry ? 'disabled' : ''}>翻译为中文</button>`
+    : '<a class="text-link" href="#models">接入模型后翻译</a>';
   return `<section class="evidence">${heading ? `<a class="text-link evidence-title" href="#source/${item.id}">${icon('file')} [${item.number}] ${escape(item.title)}</a>` : ''}
     <p class="evidence-position">${position}</p><div class="evidence-excerpt"${excerptData}>${evidenceMarkdown(excerpt, item.id)}</div>
-    <section class="citation-translation prose" aria-live="polite" ${translated ? '' : 'hidden'}>${translated ? citationTranslation(translated) : ''}</section>
+    <section class="citation-translation prose" aria-live="polite" ${entry ? '' : 'hidden'}>${translated ? citationTranslation(translated) : entry ? '正在翻译引用…' : ''}</section>
     ${item.graphPath?.length ? `<p class="muted">关联主题 · ${item.graphPath.map(edge => escape(edge.topic)).join(' → ')}</p>` : ''}
     ${item.entityPath?.length ? `<p class="muted">实体关系 · ${item.entityPath.map(edge => [edge.from, edge.relation, edge.to].map(escape).join(' → ')).join('；')}</p>` : ''}
     <div class="evidence-links">${item.passage ? `<a class="text-link passage-link" href="#passage/${item.passage.id}${chat ? '/' + encodeURIComponent(chat.id) : ''}">打开引用段落 ${icon('arrow')}</a>` : `<a class="text-link" href="#source/${item.id}">打开资料 ${icon('arrow')}</a>`}
@@ -1467,7 +1470,7 @@ function models() {
     ${heading('自选模型', '使用自己的 OpenAI 兼容接口，费用由服务商按你的账号计收。')}
     <section class="panel notes">
       ${personalModel ? `<div class="panel-head"><h2>已连接 · 密钥已隐藏</h2>${button('清除配置', 'forget-model', '')}</div>
-        <a class="button primary" href="#home">返回提问</a>` : '<h2>连接模型</h2>'}
+        <a class="button primary" href="#${result ? 'ask' : 'home'}">${result ? '返回引用资料' : '返回提问'}</a>` : '<h2>连接模型</h2>'}
       ${state.byokKey ? `<form id="byok-form" autocomplete="off">
         <label>Base URL<input type="url" name="base" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" maxlength="800" required></label>
         <label>模型 ID<input name="model" placeholder="服务商提供的模型名称" autocomplete="off" spellcheck="false" maxlength="160" required></label>

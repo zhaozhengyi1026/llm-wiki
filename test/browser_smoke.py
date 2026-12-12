@@ -21,7 +21,10 @@ const wiki = openWiki(':memory:', { configured, name: configured ? 'progress-tes
         return { answer: [input.question, '', '```python', 'def bubble_sort(values):', '    for i in range(len(values) - 1, 0, -1):', '        for j in range(i):', '            if values[j] > values[j + 1]:', '                values[j], values[j + 1] = values[j + 1], values[j]', '    return values', '```'].join('\\n') };
     }
     if (input.question === '冒泡排序代码') return { answer: '' };
-    if (input.excerpts) return { translations: input.excerpts.map(() => '社区报告用于全局搜索。') };
+    if (input.excerpts) {
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return { translations: input.excerpts.map(() => '社区报告用于全局搜索。') };
+    }
     if (input.title && input.passages) return { facts: [{ name: 'Global Search', type: 'method', kind: 'definition',
         value: 'Global Search uses community reports.', passage: 1, quote: input.passages[0].text.trim().slice(0, 35) }] };
     if (input.lines) return { supported: true, keep: [1], issues: [] };
@@ -248,6 +251,7 @@ def test_browser(base, browser, output):
     page.get_by_role('button', name='开始查询').click()
     expect(page.get_by_role('article', name='检索到的证据')).to_be_visible()
     page.locator('#answer-sources [data-evidence-tab]').first.click()
+    expect(page.get_by_role('link', name='接入模型后翻译').first).to_be_visible()
     page.get_by_role('link', name='打开引用段落').first.click()
     expect(page.get_by_role('heading', name='引用段落', exact=True)).to_be_visible()
     page.go_back()
@@ -584,7 +588,9 @@ def check_citation_workspace(page, base, output):
     first_citation.click()
     expect(first_citation).to_have_attribute('aria-expanded', 'true')
     second_citation = evidence.locator('[data-evidence-tab="2"]')
+    evidence.get_by_role('button', name='翻译为中文').click()
     second_citation.click()
+    expect(evidence.locator('.citation-translation:visible')).to_contain_text('社区报告用于全局搜索。')
     expect(evidence.locator('.evidence-selected')).to_have_count(2)
     page.locator('#question').fill('Unsent follow-up')
     page.reload()
